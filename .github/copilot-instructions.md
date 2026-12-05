@@ -1,0 +1,3 @@
+# Copilot repository instructions
+
+For travel-video tasks, follow [`AGENTS.md`](../AGENTS.md) and [`../docs/reference-video-guidelines.md`](../docs/reference-video-guidelines.md). The intended style sample is `assets/reference-video.mp4`; it must be uploaded separately. If it is unavailable, rely on the written brief and tell the user rather than claiming to have viewed it. Do not invent the user's watermark or use unlicensed music/footage.
