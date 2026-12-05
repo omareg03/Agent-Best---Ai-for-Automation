@@ -42,12 +42,13 @@ YT_RED = (230, 18, 18)
 
 
 # ------------------------------------------------------------------ layers
-def _text_block(lines: list[str], px: int, stroke: int, fill=(255, 255, 255)) -> Image.Image:
-    font = ImageFont.truetype(FONT, px)
+def _text_block(lines: list[str], px: int, stroke: int, fill=(255, 255, 255), font_path: str = FONT,
+                lh_k: float = 1.16) -> Image.Image:
+    font = ImageFont.truetype(font_path, px)
     tmp = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     widths = [tmp.textlength(l, font=font) for l in lines]
-    lh = int(px * 1.16)
-    bw, bh = int(max(widths)) + 2 * stroke + 10, lh * len(lines) + 2 * stroke + 10
+    lh = int(px * lh_k)
+    bw, bh = int(max(widths)) + 2 * stroke + 10, lh * len(lines) + 2 * stroke + 10 + int(px * 0.2)
     im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for i, (l, lw) in enumerate(zip(lines, widths)):
@@ -56,8 +57,8 @@ def _text_block(lines: list[str], px: int, stroke: int, fill=(255, 255, 255)) ->
     return im
 
 
-def _wrap(text: str, px: int, maxw: int) -> list[str]:
-    font = ImageFont.truetype(FONT, px)
+def _wrap(text: str, px: int, maxw: int, font_path: str = FONT) -> list[str]:
+    font = ImageFont.truetype(font_path, px)
     tmp = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -120,12 +121,44 @@ def _smooth(u: float) -> float:
 
 
 class EndCard:
-    def __init__(self, hook: str, cta: str = "Comment below", seconds: float = CARD_S):
+    def __init__(self, hook: str, cta: str = "Comment below", seconds: float = CARD_S, style: dict | None = None):
+        """style (optional, reference-video look): font (repo-relative), uppercase, title_px, hook_px,
+        dim (background brightness), type_hook (hook types itself in, letter by letter)."""
+        st = style or {}
         self.seconds = seconds
         self.hook, self.cta = hook, cta
-        self.title = _text_block(["THANK YOU", "FOR WATCHING"], 92, 7)
+        repo = Path(__file__).resolve().parents[2]
+        self.font = str(repo / st["font"]) if st.get("font") else FONT
+        self.dim = st.get("dim", BG_DIM)
+        up = (lambda x: x.upper()) if st.get("uppercase") else (lambda x: x)
+        tpx, hpx = st.get("title_px", 92), st.get("hook_px", 60)
+        lh_k = 1.08 if st.get("font") else 1.16
+        self.title = _text_block(["THANK YOU", "FOR WATCHING"], tpx, 7, font_path=self.font, lh_k=lh_k)
         self.button = _subscribe_button()
-        self.hook_im = _text_block(_wrap(hook, 60, 920) + [cta], 60, 6)
+        self.hook_lines = _wrap(up(hook), hpx, 900, self.font) + [up(cta)]
+        self.hook_px, self.lh_k = hpx, lh_k
+        self.hook_im = _text_block(self.hook_lines, hpx, 6, font_path=self.font, lh_k=lh_k)
+        self.type_hook = bool(st.get("type_hook"))
+        self._typed: dict[int, Image.Image] = {}
+
+    def _typed_hook(self, n: int) -> Image.Image:
+        """The hook block with only its first n letters drawn, each line keeping its final centred position."""
+        if n not in self._typed:
+            full = self.hook_im
+            font = ImageFont.truetype(self.font, self.hook_px)
+            tmp = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+            im = Image.new("RGBA", full.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            lh, left = int(self.hook_px * self.lh_k), n
+            for i, l in enumerate(self.hook_lines):
+                if left <= 0:
+                    break
+                lw = tmp.textlength(l, font=font)
+                d.text(((full.width - lw) / 2, 6 + 5 + i * lh), l[:left], font=font, fill=(255, 255, 255, 255),
+                       stroke_width=6, stroke_fill=(0, 0, 0, 255))
+                left -= len(l)
+            self._typed[n] = im
+        return self._typed[n]
 
     # -- background: blur + dim the moving picture behind the card
     def background(self, frame: np.ndarray, tc: float) -> np.ndarray:
@@ -134,7 +167,7 @@ class EndCard:
             return frame
         small = Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8)).resize((W // 2, H // 2), Image.BILINEAR)
         bl = small.filter(ImageFilter.GaussianBlur(BG_BLUR)).resize((W, H), Image.BILINEAR)
-        bg = np.asarray(bl, np.float32) * BG_DIM
+        bg = np.asarray(bl, np.float32) * self.dim
         return frame * (1 - k) + bg * k
 
     @staticmethod
@@ -159,6 +192,12 @@ class EndCard:
         pulse = 1 + 0.035 * math.sin(2 * math.pi * 1.6 * max(t2 - 0.35, 0)) if t2 > 0.35 else 1.0
         self._paste(frame, self.button, BUTTON_Y, (0.6 + 0.4 * _ease_out_back(t2 / 0.35)) * pulse, _smooth(t2 / 0.18))
         t3 = tc - 0.65
+        if self.type_hook:  # reference video: the question types itself in (done ~1.1 s after it starts)
+            total = sum(len(l) for l in self.hook_lines)
+            n = int(min(max(t3, 0) * max(22.0, total / 1.1), total))  # fully typed ~1.1 s after it starts
+            if t3 > 0 and n > 0:
+                self._paste(frame, self._typed_hook(n), HOOK_TOP, 1.0, 1.0, top=True)
+            return
         self._paste(frame, self.hook_im, HOOK_TOP, 1.0, _smooth(t3 / 0.3), dy=36 * (1 - _smooth(t3 / 0.3)), top=True)
 
 

@@ -39,6 +39,32 @@ WATERMARK_MIN_CORR = 0.8   # calibrated: logo frames 0.92-1.00, logo-free area <
 
 BANNED = re.compile(r"\b(?:envato|music by|song|track:|stock|footage|credit|courtesy|pexels|pixabay|storyblocks|"
                     r"capcut|x264|lavf|lavc|ffmpeg|midjourney|generated|ai tool)\b", re.I)
+# signatures that real tools write into the media payload (case-sensitive, long enough that random
+# compressed bytes do not hit them - a plain "song" can and did appear by chance in 22 Mbps H.264 data)
+PAYLOAD_SIGS = re.compile(rb"x264 - core|Lavf\d|Lavc\d|Envato|envato|ENVATO|CapCut|Midjourney")
+
+
+def file_has_credit_text(video: Path) -> bool:
+    """True if the MP4 carries credit/tool/source text. All boxes except the media payload (mdat) -
+    i.e. every place metadata, tags, encoder names and handler names live - are scanned with the
+    full case-insensitive BANNED list; the mdat payload is scanned for real tool signatures."""
+    data = video.read_bytes()
+    meta, payload, i = bytearray(), b"", 0
+    while i + 8 <= len(data):
+        size = int.from_bytes(data[i:i + 4], "big")
+        kind = data[i + 4:i + 8]
+        hdr = 8
+        if size == 1:
+            size, hdr = int.from_bytes(data[i + 8:i + 16], "big"), 16
+        elif size == 0:
+            size = len(data) - i
+        if kind == b"mdat":
+            payload = data[i + hdr:i + size]
+        else:
+            meta += data[i:i + size]
+        i += max(size, 8)
+    text = re.findall(rb"[\x20-\x7e]{4,}", bytes(meta))
+    return bool(BANNED.search(" ".join(t.decode() for t in text))) or bool(PAYLOAD_SIGS.search(payload))
 
 
 def probe(path: Path) -> str:
@@ -68,12 +94,14 @@ def qa(storyboard: Path, video: Path) -> dict:
     res["file_name_exact"] = video.name == sb["output_filename"]
     res["1080x1920"] = "1080x1920" in info
     res["30fps"] = " 30 fps" in info
-    res["duration_20_25"] = 20.0 <= dur <= 25.0
+    # MASTER SPEC 20-25 s; the storyboard may widen it only on the owner's request (schema caps at 35 s)
+    res["duration_in_spec"] = sb.get("duration_min_s", 20.0) <= dur <= sb.get("duration_max_s", 25.0)
     res["h264_aac_stereo_48k"] = "Video: h264" in info and "Audio: aac" in info and "48000 Hz, stereo" in info
     res["high_bitrate_>=12Mbps"] = br >= 12000
     res["4_5_clips_or_owner_shot_list"] = 4 <= len(render["clips_used"]) <= sb.get("max_clips", 5)
     seg = render["segment_lengths_s"]
-    res["cuts_every_2_3s"] = all(1.9 <= s <= 3.1 for s in seg)
+    lo, hi = sb.get("cut_spacing_s", [1.9, 3.1])
+    res["cut_spacing_on_beat"] = all(lo <= s <= hi for s in seg)  # default 2-3 s; owner-set for slow edits
     tl = render["captions_timeline"]
     res["captions_exact_in_order"] = [c["caption"] for c in tl] == sb["captions"]
     res["hook_caption_under_1s"] = tl[0]["start_s"] < 1.0
@@ -93,8 +121,7 @@ def qa(storyboard: Path, video: Path) -> dict:
     import hashlib
     logo_file = Path(__file__).resolve().parents[2] / sb["logo"]["path"]
     res["logo_is_official_file"] = hashlib.md5(logo_file.read_bytes()).hexdigest() == sb["logo"].get("md5")
-    res["no_credit_strings_in_file"] = not BANNED.search(
-        subprocess.run(["strings", "-n", "6", str(video)], capture_output=True, text=True).stdout[:20_000_000])
+    res["no_credit_strings_in_file"] = not file_has_credit_text(video)
     seo = sb["seo"]
     seo_text = " ".join([seo["title"], seo["description"], seo["pinned_comment"], *seo["hashtags"]])
     res["no_credit_lines_in_seo"] = not BANNED.search(seo_text)
@@ -167,8 +194,7 @@ def qa_delivered(storyboard: Path, video: Path, hook: str) -> dict:
            "30fps": " 30 fps" in info, "duration_20_25": 20.0 <= dur <= 25.0,
            "h264_aac_stereo_48k": "Video: h264" in info and "Audio: aac" in info and "48000 Hz, stereo" in info,
            "high_bitrate_>=12Mbps": br >= 12000,
-           "no_credit_strings_in_file": not BANNED.search(subprocess.run(["strings", "-n", "6", str(video)],
-                                                                         capture_output=True, text=True).stdout)}
+           "no_credit_strings_in_file": not file_has_credit_text(video)}
     steady = music_steady.analyse(music_steady.load_mono(video), tail_s=0.4)
     res["music_steady_no_pauses"] = steady["steady"]
     d = sb["logo"]["diameter_px"]

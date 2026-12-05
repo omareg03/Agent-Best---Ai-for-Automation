@@ -59,7 +59,8 @@
     },
     "duration_max_s": {
       "type": "number",
-      "maximum": 25
+      "maximum": 35,
+      "description": "MASTER SPEC is 20-25 s. Up to 35 s only when the owner asks for it (Meteora redo, Dec 5: \"sweet spot from 22-35 seconds\")."
     },
     "voiceover": {
       "const": false
@@ -104,6 +105,11 @@
           "minimum": 60,
           "maximum": 200,
           "description": "Known tempo of the bed; locks the beat tracker for syncopated tracks."
+        },
+        "last_seg_beats": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "beats for the final (loop) shot before the end card, if shorter than beats_per_cut"
         }
       }
     },
@@ -127,7 +133,8 @@
         "font_px": {
           "type": "integer",
           "minimum": 36,
-          "maximum": 80
+          "maximum": 120,
+          "description": "DejaVu Bold: 54-66. Condensed display fonts (Anton, reference-video style) need ~100 for the same visual size."
         },
         "stroke_px": {
           "type": "integer",
@@ -140,6 +147,28 @@
         },
         "background_box": {
           "const": false
+        },
+        "font": {
+          "type": "string",
+          "description": "repo-relative font file (default DejaVu Sans Bold)"
+        },
+        "uppercase": {
+          "type": "boolean",
+          "description": "draw the exact brief line in capitals (reference video style); the words never change"
+        },
+        "reveal": {
+          "enum": [
+            "none",
+            "words"
+          ],
+          "description": "words = word-by-word reveal like the reference video"
+        },
+        "shadow_px": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line_height": {
+          "type": "number"
         }
       }
     },
@@ -192,8 +221,7 @@
       "additionalProperties": {
         "type": "object",
         "required": [
-          "path",
-          "prompt"
+          "path"
         ],
         "properties": {
           "path": {
@@ -202,8 +230,28 @@
           "prompt": {
             "type": "string",
             "minLength": 40
+          },
+          "source": {
+            "type": "string",
+            "minLength": 10,
+            "description": "owner-supplied photo/clip (instead of an AI prompt)"
+          },
+          "note": {
+            "type": "string"
           }
-        }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "prompt"
+            ]
+          },
+          {
+            "required": [
+              "source"
+            ]
+          }
+        ]
       }
     },
     "segments": {
@@ -255,6 +303,12 @@
               "zoom_blur"
             ],
             "description": "Transition INTO this segment (ignored on the first). crossfade = soft dissolve; zoom_blur = reference-video whoosh. No hard cuts."
+          },
+          "base_zoom": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "description": "static framing zoom for the whole shot (push/pull then moves base -> base*motion_zoom)"
           }
         }
       }
@@ -327,9 +381,55 @@
           "minimum": 2.5,
           "maximum": 3.5,
           "default": 3.0
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string"
+            },
+            "uppercase": {
+              "type": "boolean"
+            },
+            "title_px": {
+              "type": "integer"
+            },
+            "hook_px": {
+              "type": "integer"
+            },
+            "dim": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.0
+            },
+            "type_hook": {
+              "type": "boolean"
+            }
+          }
         }
       },
       "description": "Owner rule: finish with THANK YOU FOR WATCHING + SUBSCRIBE button + hook (scripts/shorts/end_card.py)."
+    },
+    "cut_spacing_s": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max] shot length in s. Default [1.9, 3.1] (2-3 s beat cuts). Owner-requested slower edits (Meteora redo) use longer holds like the reference video."
+    },
+    "motion_zoom": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.2,
+      "description": "push-in amount per shot (default 1.14). Lower = slower camera."
+    },
+    "pan_span": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "description": "total pan travel as a fraction of the image (default 0.12)."
     }
   }
 }

@@ -62,7 +62,8 @@ def load_storyboard(path: Path) -> dict:
 
 # ----------------------------------------------------------------- beat grid
 def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first: int | None = None,
-              cut_beats: list[int] | None = None, bpm_hint: float | None = None) -> tuple[list[float], float]:
+              cut_beats: list[int] | None = None, bpm_hint: float | None = None,
+              spacing: tuple[float, float] = (1.9, 3.1), last_beats: int | None = None) -> tuple[list[float], float]:
     import librosa
 
     y, sr = librosa.load(str(music), sr=22050, mono=True)
@@ -80,10 +81,10 @@ def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first:
     if cut_beats:
         if len(cut_beats) != nseg - 1:
             raise SystemExit(f"cut_beats needs {nseg - 1} entries")
-        need = cut_beats[-1] + bpc
+        need = cut_beats[-1] + (last_beats or bpc)
     else:
         cut_beats = [first + (k - 1) * bpc for k in range(1, nseg)]
-        need = cut_beats[-1] + bpc
+        need = cut_beats[-1] + (last_beats or bpc)
     if len(bt) <= need:
         # extend the grid at the detected tempo; the final cut is capped at the track end
         step = float(np.median(np.diff(bt)))
@@ -96,28 +97,33 @@ def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first:
         raise SystemExit(f"beat-aligned duration {end:.2f}s outside {dmin}-{dmax}s")
     bounds = [0.0] + cuts + [end]
     seglens = np.diff(bounds)
-    if seglens.min() < 1.9 or seglens.max() > 3.1:
-        raise SystemExit(f"cut spacing {seglens.round(2).tolist()} violates 2-3 s rule")
+    if seglens.min() < spacing[0] or seglens.max() > spacing[1]:
+        raise SystemExit(f"cut spacing {seglens.round(2).tolist()} outside {spacing[0]}-{spacing[1]} s")
     return bounds, end
 
 
 # ----------------------------------------------------------------- motion
-def motion_params(seg: dict) -> tuple[tuple, tuple]:
+def motion_params(seg: dict, zoom: float = ZOOM, pan: float = 0.12) -> tuple[tuple, tuple]:
+    """Start/end (zoom, cx, cy) of a shot. `zoom` = push-in amount, `pan` = total pan travel as a
+    fraction of the image (default 0.12 = 0.56 -> 0.44). A shot's own "zoom" sets its base framing;
+    for push/pull the move is base -> base*(zoom), so a framing zoom never speeds the camera up."""
     m = seg["motion"]
     cx, cy = seg.get("center", [0.5, 0.5])
-    z = seg.get("zoom", ZOOM)  # optional per-shot zoom, e.g. to move a subject clear of the caption band
+    base = seg.get("base_zoom", 1.0)
+    z = seg.get("zoom", zoom)  # optional per-shot zoom, e.g. to move a subject clear of the caption band
+    h = pan / 2
     if m == "push_in":
-        return (1.0, cx, cy), (z, cx, cy)
+        return (base, cx, cy), (base * z, cx, cy)
     if m == "pull_out":
-        return (z, cx, cy), (1.0, cx, cy)
+        return (base * z, cx, cy), (base, cx, cy)
     if m == "pan_left":
-        return (z, 0.56, cy), (z, 0.44, cy)
+        return (z, cx + h, cy), (z, cx - h, cy)
     if m == "pan_right":
-        return (z, 0.44, cy), (z, 0.56, cy)
+        return (z, cx - h, cy), (z, cx + h, cy)
     if m == "rise":
-        return (z, cx, 0.56), (z, cx, 0.44)
+        return (z, cx, cy + h), (z, cx, cy - h)
     if m == "sink":
-        return (z, cx, 0.44), (z, cx, 0.56)
+        return (z, cx, cy - h), (z, cx, cy + h)
     raise ValueError(m)
 
 
@@ -158,24 +164,63 @@ def wrap(text: str, font, maxw: int, draw) -> list[str]:
     return lines
 
 
-def caption_layer(text: str, style: dict) -> tuple[np.ndarray, int, int]:
-    """Return (premultiplied RGBA float array, x, y) for the caption block."""
+def caption_layer(text: str, style: dict) -> tuple:
+    """Return (RGBA float array, x, y, word_map, n_words) for the caption block.
+    word_map gives every pixel the index of the word it belongs to (for the word-by-word reveal).
+    The words are always the exact brief line; style "uppercase" only changes how they are drawn."""
     fpx, stroke = style.get("font_px", 60), style.get("stroke_px", 6)
-    font = ImageFont.truetype(FONT, fpx)
+    font = ImageFont.truetype(str(REPO / style["font"]) if style.get("font") else FONT, fpx)
+    shown = text.upper() if style.get("uppercase") else text
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
-    lines = wrap(text, font, style.get("max_width_px", 900), tmp)
-    lh = int(fpx * 1.18)
+    lines = wrap(shown, font, style.get("max_width_px", 900), tmp)
+    lh = int(fpx * style.get("line_height", 1.18))
     widths = [tmp.textlength(l, font=font) for l in lines]
-    bw = int(max(widths)) + 2 * stroke + 8
-    bh = lh * len(lines) + 2 * stroke + 8
+    shadow = style.get("shadow_px", 0)
+    pad = stroke + 8 + shadow
+    bw = int(max(widths)) + 2 * pad
+    bh = lh * len(lines) + 2 * pad + int(fpx * 0.25)
     im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    wmap = np.zeros((bh, bw), np.int16)
     d = ImageDraw.Draw(im)
+    if shadow:  # soft drop shadow like the reference video's captions
+        sh = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sh)
+        for i, (l, lw) in enumerate(zip(lines, widths)):
+            sd.text(((bw - lw) / 2 + shadow * 0.5, pad + i * lh + shadow), l, font=font, fill=(0, 0, 0, 170),
+                    stroke_width=stroke, stroke_fill=(0, 0, 0, 170))
+        im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(shadow * 0.6)))
+        d = ImageDraw.Draw(im)
+    wi = 0
     for i, (l, lw) in enumerate(zip(lines, widths)):
-        d.text(((bw - lw) / 2, stroke + 4 + i * lh), l, font=font, fill=(255, 255, 255, 255),
-               stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+        x = (bw - lw) / 2
+        y = pad + i * lh
+        d.text((x, y), l, font=font, fill=(255, 255, 255, 255), stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+        for w in l.split(" "):
+            ww = tmp.textlength(w, font=font)
+            x0 = int(x - stroke - shadow - 2)
+            wmap[int(i * lh):int(i * lh + lh + 2 * pad), max(x0, 0):int(x + ww + stroke + shadow + 4)] = wi
+            x += ww + tmp.textlength(" ", font=font)
+            wi += 1
     a = np.asarray(im).astype(np.float32) / 255.0
     cy = style.get("center_y_frac", 0.375) * H
-    return a, int((W - bw) / 2), int(cy - bh / 2)
+    return a, int((W - bw) / 2), int(cy - bh / 2), wmap, wi
+
+
+REVEAL_STEP_S = 0.09   # word-by-word reveal: delay between words
+REVEAL_FADE_S = 0.16   # each word fades in over this long
+
+
+def reveal_layer(cap: tuple, t_rel: float) -> tuple | None:
+    """Caption with words faded in one after another (t_rel = seconds since the caption started)."""
+    a, x, y, wmap, n = cap
+    if t_rel >= (n - 1) * REVEAL_STEP_S + REVEAL_FADE_S:
+        return a, x, y
+    k = np.clip((t_rel - np.arange(n) * REVEAL_STEP_S) / REVEAL_FADE_S, 0, 1).astype(np.float32)
+    if k.max() <= 0:
+        return None
+    b = a.copy()
+    b[..., 3] *= k[wmap]
+    return b, x, y
 
 
 def logo_layer(cfg: dict) -> tuple[np.ndarray, int, int]:
@@ -194,7 +239,7 @@ def logo_layer(cfg: dict) -> tuple[np.ndarray, int, int]:
 
 
 def composite(frame: np.ndarray, layer: tuple, opacity: float = 1.0) -> None:
-    a, x, y = layer
+    a, x, y = layer[:3]
     h, w = a.shape[:2]
     region = frame[y:y + h, x:x + w]
     al = a[..., 3:4] * opacity
@@ -237,9 +282,11 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     # the end card is a 3 s hold appended to the last (loop) shot, so the content itself keeps its
     # 2-3 s beat cuts and the total still lands inside the 20-25 s spec
     card_s = float(sb["end_card"].get("seconds", 3.0)) if sb.get("end_card") else 0.0
+    spacing = tuple(sb.get("cut_spacing_s", [1.9, 3.1]))
     bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"] - card_s,
                             sb["duration_max_s"] - card_s, sb["music"].get("first_cut_beat"),
-                            sb["music"].get("cut_beats"), sb["music"].get("bpm_hint"))
+                            sb["music"].get("cut_beats"), sb["music"].get("bpm_hint"), spacing,
+                            sb["music"].get("last_seg_beats"))
     if card_s:
         import soundfile as sf
         if dur + card_s > sf.info(str(music)).duration - 0.05:
@@ -253,7 +300,8 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     # owner rule: finish with "Thank you for watching" + SUBSCRIBE button + hook (end_card.py)
     from end_card import EndCard, BG_RAMP_S, _smooth
     ec_cfg = sb.get("end_card")
-    card = EndCard(ec_cfg["hook"], ec_cfg.get("cta", "Comment below"), ec_cfg.get("seconds", 3.0)) if ec_cfg else None
+    card = (EndCard(ec_cfg["hook"], ec_cfg.get("cta", "Comment below"), ec_cfg.get("seconds", 3.0), ec_cfg.get("style"))
+            if ec_cfg else None)
     sharpen = ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2)
 
     # One transition per cut. Segment k (k >= 1) may set "transition": "crossfade" | "zoom_blur";
@@ -270,7 +318,18 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         s = bounds[i] - (trans[i - 1]["dur"] / 2 if i > 0 else 0)
         e = bounds[i + 1] + (trans[i]["dur"] / 2 if i < len(segs) - 1 else 0)
         spans.append((s, e))
-    params = [motion_params(s) for s in segs]
+    params = [motion_params(s, sb.get("motion_zoom", ZOOM), sb.get("pan_span", 0.12)) for s in segs]
+    reveal = style.get("reveal") == "words"
+    # each caption "starts" when the transition into its first shot begins (or at 0 s)
+    cap_t0 = {}
+    for k, sg in enumerate(segs):
+        if sg["caption"] not in cap_t0:
+            # word reveal: the new caption starts at the cut, after the old one has faded out
+            cap_t0[sg["caption"]] = 0.0 if k == 0 else (bounds[k] if reveal else bounds[k] - trans[k - 1]["dur"] / 2)
+
+    def c_is_new(ci: int, mix: list) -> bool:
+        # the incoming (or only) caption: reveal it word by word; an outgoing caption just fades
+        return ci == mix[-1][0]
 
     def seg_frame(i: int, t: float) -> np.ndarray:
         (z0, x0, y0), (z1, x1, y1) = params[i]
@@ -324,7 +383,12 @@ def build(sb_path: Path, out_dir: Path) -> dict:
                 frame = seg_frame(act - 1, t) * (1 - a) + seg_frame(act, t) * a
             c_old, c_new = segs[act - 1]["caption"], segs[act]["caption"]
             # captions cross-dissolve with the pictures (no pop-off / pop-on)
-            cap_mix = [(c_new, 1.0)] if c_old == c_new else [(c_old, 1 - a), (c_new, a)]
+            if c_old == c_new:
+                cap_mix = [(c_new, 1.0)]
+            elif reveal:  # old caption clears in the first half, new one types in from the cut: never overlapping
+                cap_mix = [(c_old, 1 - smoothstep(u * 2)), (c_new, 1.0)]
+            else:
+                cap_mix = [(c_old, 1 - a), (c_new, a)]
         tc = t - (nframes / FPS - card.seconds) if card else -1.0
         if tc >= 0:  # end card: picture blurs/dims, the last caption fades out under it
             frame = card.background(frame, tc)
@@ -332,7 +396,12 @@ def build(sb_path: Path, out_dir: Path) -> dict:
             cap_mix = [(c, op * fade) for c, op in cap_mix]
         for ci, op in cap_mix:
             if op > 0.002:
-                composite(frame, caps[ci], op)
+                if reveal and c_is_new(ci, cap_mix):
+                    lay = reveal_layer(caps[ci], t - cap_t0[ci])
+                    if lay is not None:
+                        composite(frame, lay, op if tc >= 0 else 1.0)
+                else:
+                    composite(frame, caps[ci], op)
         if tc >= 0:
             card.overlay(frame, tc)
         if logo:  # the owner's watermark, on top of every single frame (incl. transitions)
@@ -361,6 +430,7 @@ def build(sb_path: Path, out_dir: Path) -> dict:
                       "title": "THANK YOU FOR WATCHING", "button": "SUBSCRIBE", "hook": card.hook, "cta": card.cta}
                      if card else None),
         "caption_center_y_px": int(style.get("center_y_frac", 0.375) * H),
+        "cut_spacing_s": list(spacing),
     }
     (out_dir / (sb["slug"] + ".render.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False))
     return report
