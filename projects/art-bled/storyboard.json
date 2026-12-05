@@ -1,0 +1,150 @@
+{
+  "slug": "art-bled",
+  "topic": "Lake Bled",
+  "output_filename": "Lake Bled.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Friday Dec 5, 5:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-bled/audio/music.wav",
+    "beats_per_cut": 6,
+    "cut_beats": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "source_reference": "Music bed of the finished 'China Wall.mp4' / 'Great Wall of China' Short (current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published."
+  },
+  "captions": [
+    "LAKE BLED, SLOVENIA",
+    "A church on its own island",
+    "99 steps climb to its door",
+    "A castle watches from the cliff"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Lake Bled in Slovenia holds a small island with a church reached by wooden pletna boats. Pilgrims climb 99 stone steps to the church door, and a medieval castle stands on the cliff about 130 meters above the lake."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2 add-on, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-bled/keyframes/k1.png",
+      "prompt": "Classic elevated view: Bled Island church in a turquoise lake, Bled Castle on its cliff, Julian Alps."
+    },
+    "k2": {
+      "path": "projects/art-bled/keyframes/k2.png",
+      "prompt": "Bled Island church and bell tower from the water, mirror reflection."
+    },
+    "k3": {
+      "path": "projects/art-bled/keyframes/k3.png",
+      "prompt": "Stone staircase rising from the boat landing to the island church (hand-cropped to 9:16, boat lettering removed)."
+    },
+    "k4": {
+      "path": "projects/art-bled/keyframes/k4.png",
+      "prompt": "Bled Castle on a sheer cliff above the lake, seen from the shore."
+    },
+    "k5": {
+      "path": "projects/art-bled/keyframes/k5.png",
+      "prompt": "Wooden pletna boats with striped canopies, island church behind."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "push_in",
+      "caption": 1,
+      "center": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 1,
+      "center": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "pan_right",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.85
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "Lake Bled: A Church on an Island in a Lake #shorts",
+    "description": "Lake Bled in Slovenia looks like a fairytale, a turquoise lake with a church on its own tiny island. Wooden pletna boats carry visitors across, 99 stone steps climb to the church, and a medieval castle watches from the cliff above. Would you ring the church bell? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#LakeBled",
+      "#Slovenia",
+      "#Bled",
+      "#FairytalePlaces",
+      "#TravelShorts",
+      "#UnrealPlaces",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Most fairytale place you have ever seen, is this it? 🏰 Tell me and your country 💬"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "slug": "art-cappadocia",
+  "topic": "Cappadocia",
+  "output_filename": "Cappadocia.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Friday Dec 5, 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-cappadocia/audio/music.wav",
+    "beats_per_cut": 4,
+    "source_reference": "Music bed of the finished 'Jeddah Tower.mp4' (current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published.",
+    "first_cut_beat": 3
+  },
+  "captions": [
+    "CAPPADOCIA, TURKEY",
+    "A town of rock chimneys",
+    "100 balloons rise every sunrise",
+    "People live inside the rocks"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "In Cappadocia, Turkey, ancient volcanic rock was carved into homes, churches and whole underground cities. Every clear morning, more than 100 hot air balloons rise over the fairy chimneys of Goreme, a UNESCO World Heritage site."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2 add-on, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-cappadocia/keyframes/k1.png",
+      "prompt": "Sunrise, dozens of hot air balloons over the fairy chimney valley near Goreme."
+    },
+    "k2": {
+      "path": "projects/art-cappadocia/keyframes/k2.png",
+      "prompt": "Goreme town with cave houses carved into rock chimneys, balloons above."
+    },
+    "k3": {
+      "path": "projects/art-cappadocia/keyframes/k3.png",
+      "prompt": "Cluster of fairy chimneys with carved doorways and windows."
+    },
+    "k4": {
+      "path": "projects/art-cappadocia/keyframes/k4.png",
+      "prompt": "Aerial from a balloon over many balloons and pink rock valleys at sunrise."
+    },
+    "k5": {
+      "path": "projects/art-cappadocia/keyframes/k5.png",
+      "prompt": "Cave hotel terrace with carpets and lanterns, balloons rising at dawn."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k3",
+      "motion": "push_in",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "image": "k5",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "Cappadocia: Where Balloons Fill the Sky #shorts",
+    "description": "Cappadocia in Turkey is a real town built inside rock chimneys, and every sunrise more than 100 hot air balloons fill its sky. Ancient people carved homes and churches into the soft volcanic rock of Goreme, and families still live in cave houses today. Would you ride a balloon over it? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Cappadocia",
+      "#Turkey",
+      "#Goreme",
+      "#HotAirBalloon",
+      "#TravelShorts",
+      "#UnrealPlaces",
+      "#UNESCO",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you ride the balloon at sunrise, or watch from a cave hotel? 🎈 Tell me and your country 💬"
+  }
+}
