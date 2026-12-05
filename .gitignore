@@ -58,3 +58,7 @@ scout-report.json
 # --- OS --------------------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# A.R.T Shorts: Drive downloads and local QA grabs are scratch
+google_drive/
+projects/qa_*.jpg

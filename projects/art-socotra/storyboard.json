@@ -1,0 +1,155 @@
+{
+  "slug": "art-socotra",
+  "topic": "Socotra",
+  "output_filename": "Socotra.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Saturday 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-socotra/audio/music.wav",
+    "beats_per_cut": 4,
+    "source_reference": "Music bed of the finished 'Hutt Lagoon.mp4' (current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published."
+  },
+  "captions": [
+    "SOCOTRA, YEMEN",
+    "The most alien place on Earth",
+    "1 in 3 plants here exist nowhere else",
+    "Those umbrella trees are real"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "corner": "top-right",
+    "diameter_px": 132,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Socotra is an island off Yemen famous for its dragon blood trees.",
+    "About a third of its plant life is found nowhere else on Earth.",
+    "It is a UNESCO World Heritage site."
+  ],
+  "fact_sources": [
+    "Brief (channel owner)",
+    "https://whc.unesco.org/en/list/1263"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-socotra/keyframes/k1.png",
+      "prompt": "Golden hour aerial view of a forest of dragon's blood trees (Dracaena cinnabari) on the rocky limestone Dixam plateau of Socotra, umbrella-shaped canopies, long shadows."
+    },
+    "k3": {
+      "path": "projects/art-socotra/keyframes/k3.png",
+      "prompt": "Socotra desert rose bottle trees (Adenium obesum socotranum) with swollen trunks and pink flowers on rugged limestone hillsides, warm light."
+    },
+    "k4": {
+      "path": "projects/art-socotra/keyframes/k4.png",
+      "prompt": "Aerial view of the Socotra coastline: white sand dunes meeting turquoise Arabian Sea water with jagged granite mountains behind."
+    },
+    "k5": {
+      "path": "projects/art-socotra/keyframes/k5.png",
+      "prompt": "Sunset over a deep canyon on Socotra with silhouettes of umbrella-shaped dragon's blood trees on the rim, dramatic orange clouds."
+    }
+  },
+  "segments": [
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "rise",
+      "caption": 0
+    },
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 1,
+      "center": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "push_in",
+      "caption": 2,
+      "center": [
+        0.45,
+        0.6
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pan_right",
+      "caption": 2
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pan_left",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "image": "k5",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "Socotra: The Most Alien Place on Earth? #shorts",
+    "description": "Socotra is an island off Yemen that looks like another planet. It is famous for its dragon blood trees, the giant umbrella-shaped trees you see here, and about a third of its plant life is found nowhere else on Earth. It is also a UNESCO World Heritage site.\n\nWould you visit? Follow Amazing Random Things for more unreal places on our planet.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Socotra",
+      "#Yemen",
+      "#AlienPlace",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#Nature",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you visit an island that looks like another planet? 🌍👽 Tell me YES or NO and your country 💬"
+  }
+}

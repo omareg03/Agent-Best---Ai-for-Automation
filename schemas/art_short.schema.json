@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/art-short.schema.json",
+  "title": "A.R.T (Amazing Random Things) music-only YouTube Short package",
+  "description": "Storyboard contract for 20-25 s vertical, music-only Shorts. Enforces the A.R.T MASTER SPEC before any rendering happens.",
+  "type": "object",
+  "required": [
+    "slug",
+    "topic",
+    "output_filename",
+    "channel",
+    "format",
+    "width",
+    "height",
+    "fps",
+    "duration_min_s",
+    "duration_max_s",
+    "music",
+    "captions",
+    "facts",
+    "keyframes",
+    "segments",
+    "seo"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_filename": {
+      "type": "string",
+      "pattern": "\\.mp4$"
+    },
+    "channel": {
+      "const": "Amazing Random Things"
+    },
+    "format": {
+      "const": "YouTube Short"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "width": {
+      "const": 1080
+    },
+    "height": {
+      "const": 1920
+    },
+    "fps": {
+      "const": 30
+    },
+    "duration_min_s": {
+      "type": "number",
+      "minimum": 20
+    },
+    "duration_max_s": {
+      "type": "number",
+      "maximum": 25
+    },
+    "voiceover": {
+      "const": false
+    },
+    "music": {
+      "type": "object",
+      "required": [
+        "path",
+        "beats_per_cut",
+        "license_note"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "beats_per_cut": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "license_note": {
+          "type": "string",
+          "minLength": 10
+        },
+        "source_reference": {
+          "type": "string"
+        },
+        "first_cut_beat": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    },
+    "caption_style": {
+      "type": "object",
+      "properties": {
+        "center_y_frac": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 0.4
+        },
+        "font_px": {
+          "type": "integer",
+          "minimum": 36,
+          "maximum": 80
+        },
+        "stroke_px": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "max_width_px": {
+          "type": "integer",
+          "maximum": 960
+        },
+        "background_box": {
+          "const": false
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "corner": {
+          "const": "top-right"
+        },
+        "diameter_px": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 200
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.9
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "fact_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keyframes": {
+      "type": "object",
+      "minProperties": 4,
+      "maxProperties": 5,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path",
+          "prompt"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 40
+          }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "image",
+          "motion",
+          "caption"
+        ],
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "motion": {
+            "enum": [
+              "push_in",
+              "pull_out",
+              "pan_left",
+              "pan_right",
+              "rise",
+              "sink"
+            ]
+          },
+          "caption": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "center": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "crossfade_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.6
+    },
+    "seo": {
+      "type": "object",
+      "required": [
+        "title",
+        "description",
+        "hashtags",
+        "pinned_comment"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string"
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#"
+          }
+        },
+        "pinned_comment": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

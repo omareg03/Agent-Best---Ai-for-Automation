@@ -1,0 +1,34 @@
+# A.R.T Shorts pipeline (music-only, 20-25 s vertical)
+
+Use this for Amazing Random Things Shorts. The long-form `video_pipeline` targets
+narrated films. These are short music beds with a few clips, so this pipeline is
+much smaller.
+
+```
+projects/<slug>/storyboard.json   # brief -> storyboard (validated by schemas/art_short.schema.json)
+projects/<slug>/keyframes/*.png   # 4-5 source shots (git-ignored)
+projects/<slug>/audio/music.wav   # claim-cleared Envato bed licensed to the channel (git-ignored)
+projects/<slug>/renders/          # final MP4 + render report (git-ignored)
+```
+
+```bash
+python scripts/shorts/make_art_logo.py                      # only if assets/art/art_logo.png is missing
+python scripts/shorts/build_art_short.py projects/art-socotra/storyboard.json
+python scripts/shorts/qa_art_short.py projects/art-socotra/storyboard.json "projects/art-socotra/renders/Socotra.mp4"
+```
+
+What the builder enforces (MASTER SPEC):
+- 1080x1920, 30 fps, 20-25 s, H.264 at about 20 Mb/s plus AAC 320k at 48 kHz.
+- Cuts snap to the detected musical beat grid, every 2-3 s.
+- 0.36 s smoothstep crossfades between shots.
+- The opening shot is the strongest, and the last segment resolves back to the
+  opening frame so the Short loops.
+- Captions are burned in, white DejaVu Sans Bold with a black outline and no box.
+  They are centred 37.5 % down the frame, and each one fades in over 120 ms.
+  The first caption is on screen from frame 0.
+- The round logo goes top-right at 72 % opacity.
+- No x264 SEI, encoder tags or metadata are written. QA greps the file for
+  credit, tool and music strings.
+
+Every caption string comes from the brief word for word. Never edit captions or
+facts in the storyboard without a source.

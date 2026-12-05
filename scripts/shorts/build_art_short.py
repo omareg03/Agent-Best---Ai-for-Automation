@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Build an A.R.T (Amazing Random Things) music-only vertical Short.
+
+Flow (mirrors the repo pipeline, sized for 20-25 s Shorts):
+  storyboard JSON -> schema + spec validation -> keyframes/clips -> beat grid
+  -> per-frame render (motion, crossfades, captions, logo) -> FFmpeg encode/mux
+  -> QA report.
+
+Usage:
+  python scripts/shorts/build_art_short.py projects/art-socotra/storyboard.json \
+      --out-dir /path/to/renders
+
+MASTER SPEC enforced here:
+  * 1080x1920, 30 fps, 20-25 s, high-bitrate H.264 + AAC 48 kHz stereo
+  * 4-5 source clips, cuts on the musical beat every 2-3 s, smooth crossfades
+  * strongest shot first, last shot resolves back to the opening frame (loop)
+  * burned-in captions: white bold, black outline, no box, centred 35-40 % down
+  * small semi-transparent round logo, top-right
+  * no credit/tool/music lines in the picture or container metadata
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+REPO = Path(__file__).resolve().parents[2]
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+W, H, FPS = 1080, 1920, 30
+ZOOM = 1.14
+
+
+# ----------------------------------------------------------------- validate
+def load_storyboard(path: Path) -> dict:
+    sb = json.loads(path.read_text())
+    try:
+        import jsonschema
+
+        schema = json.loads((REPO / "schemas/art_short.schema.json").read_text())
+        jsonschema.validate(sb, schema)
+    except ImportError:  # pragma: no cover
+        print("warning: jsonschema not installed, skipping schema validation", file=sys.stderr)
+    caps = [s["caption"] for s in sb["segments"]]
+    if caps[0] != 0 or any(b < a for a, b in zip(caps, caps[1:])) or sorted(set(caps)) != list(range(len(sb["captions"]))):
+        raise SystemExit("segments must use every caption, in brief order")
+    used = {s["image"] for s in sb["segments"]}
+    if not 4 <= len(used) <= 5:
+        raise SystemExit(f"spec needs 4-5 clips, storyboard uses {len(used)}")
+    if sb["segments"][0]["image"] != sb["segments"][-1]["image"]:
+        raise SystemExit("last segment must return to the opening shot (loop)")
+    return sb
+
+
+# ----------------------------------------------------------------- beat grid
+def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first: int | None = None) -> tuple[list[float], float]:
+    import librosa
+
+    y, sr = librosa.load(str(music), sr=22050, mono=True)
+    _, beats = librosa.beat.beat_track(y=y, sr=sr)
+    bt = librosa.frames_to_time(beats, sr=sr)
+    track_len = len(y) / sr
+    first = bpc if first is None else first
+    need = first + (nseg - 1) * bpc
+    if len(bt) <= need:
+        # extend the grid at the detected tempo; the final cut is capped at the track end
+        step = float(np.median(np.diff(bt)))
+        bt = np.concatenate([bt, bt[-1] + step * np.arange(1, need - len(bt) + 2)])
+    cuts = [float(bt[first + (k - 1) * bpc]) for k in range(1, nseg)]
+    end = float(bt[need])
+    if end > track_len - 0.05:
+        end = track_len - 0.05
+    if not dmin <= end <= dmax:
+        raise SystemExit(f"beat-aligned duration {end:.2f}s outside {dmin}-{dmax}s")
+    bounds = [0.0] + cuts + [end]
+    seglens = np.diff(bounds)
+    if seglens.min() < 1.9 or seglens.max() > 3.1:
+        raise SystemExit(f"cut spacing {seglens.round(2).tolist()} violates 2-3 s rule")
+    return bounds, end
+
+
+# ----------------------------------------------------------------- motion
+def motion_params(seg: dict) -> tuple[tuple, tuple]:
+    m = seg["motion"]
+    cx, cy = seg.get("center", [0.5, 0.5])
+    if m == "push_in":
+        return (1.0, cx, cy), (ZOOM, cx, cy)
+    if m == "pull_out":
+        return (ZOOM, cx, cy), (1.0, cx, cy)
+    if m == "pan_left":
+        return (ZOOM, 0.56, cy), (ZOOM, 0.44, cy)
+    if m == "pan_right":
+        return (ZOOM, 0.44, cy), (ZOOM, 0.56, cy)
+    if m == "rise":
+        return (ZOOM, cx, 0.56), (ZOOM, cx, 0.44)
+    if m == "sink":
+        return (ZOOM, cx, 0.44), (ZOOM, cx, 0.56)
+    raise ValueError(m)
+
+
+def render_view(img: Image.Image, z: float, cx: float, cy: float) -> Image.Image:
+    iw, ih = img.size
+    bw = min(iw, ih * W / H)
+    cw = bw / z
+    ch = cw * H / W
+    x0 = min(max(cx * iw - cw / 2, 0), iw - cw)
+    y0 = min(max(cy * ih - ch / 2, 0), ih - ch)
+    s = cw / W
+    return img.transform((W, H), Image.AFFINE, (s, 0, x0, 0, s, y0), resample=Image.BICUBIC)
+
+
+# ----------------------------------------------------------------- overlays
+def wrap(text: str, font, maxw: int, draw) -> list[str]:
+    if draw.textlength(text, font=font) <= maxw:
+        return [text]
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=font) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    # balance two-line captions so they look compact
+    if len(lines) == 2:
+        best = None
+        for i in range(1, len(words)):
+            a, b = " ".join(words[:i]), " ".join(words[i:])
+            wmax = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
+            if wmax <= maxw and (best is None or wmax < best[0]):
+                best = (wmax, [a, b])
+        if best:
+            lines = best[1]
+    return lines
+
+
+def caption_layer(text: str, style: dict) -> tuple[np.ndarray, int, int]:
+    """Return (premultiplied RGBA float array, x, y) for the caption block."""
+    fpx, stroke = style.get("font_px", 60), style.get("stroke_px", 6)
+    font = ImageFont.truetype(FONT, fpx)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    lines = wrap(text, font, style.get("max_width_px", 900), tmp)
+    lh = int(fpx * 1.18)
+    widths = [tmp.textlength(l, font=font) for l in lines]
+    bw = int(max(widths)) + 2 * stroke + 8
+    bh = lh * len(lines) + 2 * stroke + 8
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, (l, lw) in enumerate(zip(lines, widths)):
+        d.text(((bw - lw) / 2, stroke + 4 + i * lh), l, font=font, fill=(255, 255, 255, 255),
+               stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+    a = np.asarray(im).astype(np.float32) / 255.0
+    cy = style.get("center_y_frac", 0.375) * H
+    return a, int((W - bw) / 2), int(cy - bh / 2)
+
+
+def logo_layer(cfg: dict) -> tuple[np.ndarray, int, int]:
+    dia = cfg.get("diameter_px", 132)
+    im = Image.open(REPO / cfg["path"]).convert("RGBA").resize((dia, dia), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32) / 255.0
+    a[..., 3] *= cfg.get("opacity", 0.72)
+    margin_x, margin_y = 44, 96
+    return a, W - dia - margin_x, margin_y
+
+
+def composite(frame: np.ndarray, layer: tuple, opacity: float = 1.0) -> None:
+    a, x, y = layer
+    h, w = a.shape[:2]
+    region = frame[y:y + h, x:x + w]
+    al = a[..., 3:4] * opacity
+    region[:] = region * (1 - al) + a[..., :3] * 255.0 * al
+
+
+# ----------------------------------------------------------------- build
+def smoothstep(u: float) -> float:
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3 - 2 * u)
+
+
+def build(sb_path: Path, out_dir: Path) -> dict:
+    sb = load_storyboard(sb_path)
+    segs = sb["segments"]
+    music = REPO / sb["music"]["path"]
+    bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"], sb["duration_max_s"],
+                           sb["music"].get("first_cut_beat"))
+    xf = sb.get("crossfade_s", 0.36)
+    style = sb.get("caption_style", {})
+    imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()}
+    caps = [caption_layer(c, style) for c in sb["captions"]]
+    logo = logo_layer(sb["logo"]) if sb.get("logo") else None
+    sharpen = ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2)
+
+    # extended (with crossfade overlap) time span for each segment
+    spans = []
+    for i in range(len(segs)):
+        s = bounds[i] - (xf / 2 if i > 0 else 0)
+        e = bounds[i + 1] + (xf / 2 if i < len(segs) - 1 else 0)
+        spans.append((s, e))
+    params = [motion_params(s) for s in segs]
+
+    def seg_frame(i: int, t: float) -> np.ndarray:
+        (z0, x0, y0), (z1, x1, y1) = params[i]
+        s, e = spans[i]
+        u = min(max((t - s) / (e - s), 0), 1)
+        v = render_view(imgs[segs[i]["image"]], z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
+        return np.asarray(v.filter(sharpen)).astype(np.float32)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / sb["output_filename"]
+    nframes = int(round(dur * FPS))
+    vf = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+    cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-i", str(music),
+        "-map", "0:v", "-map", "1:a", "-t", f"{nframes / FPS:.3f}",
+        "-vf", vf,
+        "-af", f"afade=t=out:st={nframes / FPS - 0.35:.3f}:d=0.35",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high",
+        "-maxrate", "24M", "-bufsize", "48M", "-g", "60",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-bsf:v", "filter_units=remove_types=6,h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0",
+        "-metadata:s:v:0", "encoder=", "-metadata:s:a:0", "encoder=",
+        "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2",
+        "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
+        "-movflags", "+faststart", str(out),
+    ]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    caption_track = []
+    last_cap = -1
+    for f in range(nframes):
+        t = f / FPS
+        i = max(k for k in range(len(segs)) if bounds[k] <= t) if t < dur else len(segs) - 1
+        frame = seg_frame(i, t)
+        # crossfade into the next segment around its cut
+        if i + 1 < len(segs) and t >= bounds[i + 1] - xf / 2:
+            a = smoothstep((t - (bounds[i + 1] - xf / 2)) / xf)
+            frame = frame * (1 - a) + seg_frame(i + 1, t) * a
+        elif i > 0 and t < bounds[i] + xf / 2:
+            a = smoothstep((t - (bounds[i] - xf / 2)) / xf)
+            frame = seg_frame(i - 1, t) * (1 - a) + frame * a
+        ci = segs[i]["caption"]
+        cap_start = bounds[next(k for k in range(len(segs)) if segs[k]["caption"] == ci)]
+        op = 1.0 if ci == 0 else smoothstep((t - cap_start) / 0.12)
+        composite(frame, caps[ci], op)
+        if logo:
+            composite(frame, logo)
+        if ci != last_cap:
+            caption_track.append({"caption": sb["captions"][ci], "start_s": round(cap_start, 3)})
+            last_cap = ci
+        proc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise SystemExit("ffmpeg failed")
+    report = {
+        "output": str(out),
+        "duration_s": round(nframes / FPS, 3),
+        "cuts_s": [round(b, 3) for b in bounds[1:-1]],
+        "segment_lengths_s": [round(x, 3) for x in np.diff(bounds)],
+        "clips_used": sorted({s["image"] for s in segs}),
+        "captions_timeline": caption_track,
+        "caption_center_y_px": int(style.get("center_y_frac", 0.375) * H),
+    }
+    (out_dir / (sb["slug"] + ".render.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    return report
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("storyboard", type=Path)
+    ap.add_argument("--out-dir", type=Path, default=None)
+    a = ap.parse_args()
+    od = a.out_dir or a.storyboard.parent / "renders"
+    print(json.dumps(build(a.storyboard, od), indent=2, ensure_ascii=False))
