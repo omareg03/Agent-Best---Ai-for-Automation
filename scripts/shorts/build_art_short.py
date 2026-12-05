@@ -15,7 +15,7 @@ MASTER SPEC enforced here:
   * 4-5 source clips, cuts on the musical beat every 2-3 s, smooth crossfades
   * strongest shot first, last shot resolves back to the opening frame (loop)
   * burned-in captions: white bold, black outline, no box, centred 35-40 % down
-  * small semi-transparent round logo, top-right
+  * official A.R.T logo file (md5-pinned), small and semi-transparent, top-right
   * no credit/tool/music lines in the picture or container metadata
 """
 from __future__ import annotations
@@ -58,7 +58,8 @@ def load_storyboard(path: Path) -> dict:
 
 
 # ----------------------------------------------------------------- beat grid
-def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first: int | None = None) -> tuple[list[float], float]:
+def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first: int | None = None,
+              cut_beats: list[int] | None = None) -> tuple[list[float], float]:
     import librosa
 
     y, sr = librosa.load(str(music), sr=22050, mono=True)
@@ -66,12 +67,18 @@ def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first:
     bt = librosa.frames_to_time(beats, sr=sr)
     track_len = len(y) / sr
     first = bpc if first is None else first
-    need = first + (nseg - 1) * bpc
+    if cut_beats:
+        if len(cut_beats) != nseg - 1:
+            raise SystemExit(f"cut_beats needs {nseg - 1} entries")
+        need = cut_beats[-1] + bpc
+    else:
+        cut_beats = [first + (k - 1) * bpc for k in range(1, nseg)]
+        need = cut_beats[-1] + bpc
     if len(bt) <= need:
         # extend the grid at the detected tempo; the final cut is capped at the track end
         step = float(np.median(np.diff(bt)))
         bt = np.concatenate([bt, bt[-1] + step * np.arange(1, need - len(bt) + 2)])
-    cuts = [float(bt[first + (k - 1) * bpc]) for k in range(1, nseg)]
+    cuts = [float(bt[b]) for b in cut_beats]
     end = float(bt[need])
     if end > track_len - 0.05:
         end = track_len - 0.05
@@ -161,8 +168,14 @@ def caption_layer(text: str, style: dict) -> tuple[np.ndarray, int, int]:
 
 
 def logo_layer(cfg: dict) -> tuple[np.ndarray, int, int]:
-    dia = cfg.get("diameter_px", 132)
-    im = Image.open(REPO / cfg["path"]).convert("RGBA").resize((dia, dia), Image.LANCZOS)
+    import hashlib
+
+    path = REPO / cfg["path"]
+    digest = hashlib.md5(path.read_bytes()).hexdigest()
+    if cfg.get("md5") and digest != cfg["md5"]:
+        raise SystemExit(f"logo {path} is not the official A.R.T file (md5 {digest} != {cfg['md5']})")
+    dia = cfg.get("diameter_px", 140)
+    im = Image.open(path).convert("RGBA").resize((dia, dia), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32) / 255.0
     a[..., 3] *= cfg.get("opacity", 0.72)
     margin_x, margin_y = 44, 96
@@ -188,7 +201,7 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     segs = sb["segments"]
     music = REPO / sb["music"]["path"]
     bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"], sb["duration_max_s"],
-                           sb["music"].get("first_cut_beat"))
+                           sb["music"].get("first_cut_beat"), sb["music"].get("cut_beats"))
     xf = sb.get("crossfade_s", 0.36)
     style = sb.get("caption_style", {})
     imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()}

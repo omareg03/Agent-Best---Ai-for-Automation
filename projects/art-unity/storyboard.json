@@ -1,0 +1,158 @@
+{
+  "slug": "art-unity",
+  "topic": "Statue of Unity",
+  "output_filename": "Statue of Unity.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Sunday 5:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-unity/audio/music.wav",
+    "beats_per_cut": 4,
+    "source_reference": "Music bed of the finished 'Pink Lake, Spotted Lake & Pink Beach' Short (same song as Hutt Lagoon, current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published."
+  },
+  "captions": [
+    "STATUE OF UNITY, INDIA",
+    "The tallest statue in the world",
+    "182 meters tall",
+    "Nearly twice the Statue of Liberty"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "The Statue of Unity in Gujarat, India honors Sardar Vallabhbhai Patel.",
+    "It stands 182 meters tall, making it the tallest statue in the world, nearly twice the height of the Statue of Liberty."
+  ],
+  "fact_sources": [
+    "Brief (channel owner)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-unity/keyframes/k1.png",
+      "prompt": "Golden hour low angle of the Statue of Unity, colossal bronze statue of Sardar Vallabhbhai Patel in dhoti and shawl on its pedestal."
+    },
+    "k2": {
+      "path": "projects/art-unity/keyframes/k2.png",
+      "prompt": "Aerial drone view of the Statue of Unity on its island in the Narmada river with the pedestal complex and bridge."
+    },
+    "k3": {
+      "path": "projects/art-unity/keyframes/k3.png",
+      "prompt": "From the plaza at the base of the Statue of Unity with tiny visitors for scale, the statue rising into a blue sky."
+    },
+    "k4": {
+      "path": "projects/art-unity/keyframes/k4.png",
+      "prompt": "Night view of the floodlit Statue of Unity with reflections on the Narmada river."
+    },
+    "k5": {
+      "path": "projects/art-unity/keyframes/k5.png",
+      "prompt": "Sunrise view of the Statue of Unity across the Narmada river above morning mist and green hills."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k2",
+      "motion": "sink",
+      "caption": 0
+    },
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 1,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "push_in",
+      "caption": 2,
+      "center": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "image": "k2",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "Statue of Unity: The Tallest Statue on Earth #shorts",
+    "description": "The Statue of Unity in Gujarat, India honors Sardar Vallabhbhai Patel and stands 182 meters tall, making it the tallest statue in the world, nearly twice the height of the Statue of Liberty.\n\nWhich one wins? Follow Amazing Random Things for more record-breaking places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#StatueOfUnity",
+      "#India",
+      "#TallestStatue",
+      "#WorldRecords",
+      "#Megastructures",
+      "#TravelShorts",
+      "#Landmarks",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Which statue wins, Statue of Unity 🗽 or Statue of Liberty? Vote and tell me your country 💬"
+  }
+}

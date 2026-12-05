@@ -91,6 +91,13 @@
           "type": "integer",
           "minimum": 2,
           "maximum": 8
+        },
+        "cut_beats": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
         }
       }
     },
@@ -148,8 +155,16 @@
           "type": "number",
           "minimum": 0.4,
           "maximum": 0.9
+        },
+        "md5": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
         }
-      }
+      },
+      "required": [
+        "path",
+        "md5"
+      ]
     },
     "facts": {
       "type": "array",

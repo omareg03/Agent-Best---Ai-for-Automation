@@ -32,8 +32,9 @@
   },
   "logo": {
     "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
     "corner": "top-right",
-    "diameter_px": 132,
+    "diameter_px": 140,
     "opacity": 0.72
   },
   "facts": [

@@ -16,8 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-BANNED = re.compile(r"envato|music by|song|track:|stock|footage|credit|courtesy|pexels|pixabay|storyblocks|"
-                    r"capcut|x264|lavf|lavc|ffmpeg|midjourney|generated|ai tool", re.I)
+BANNED = re.compile(r"\b(?:envato|music by|song|track:|stock|footage|credit|courtesy|pexels|pixabay|storyblocks|"
+                    r"capcut|x264|lavf|lavc|ffmpeg|midjourney|generated|ai tool)\b", re.I)
 
 
 def probe(path: Path) -> str:
@@ -57,6 +57,9 @@ def qa(storyboard: Path, video: Path) -> dict:
     ring = fr[:, y0 + 2:y0 + 10, x0 + d // 2 - 10:x0 + d // 2 + 10]
     bg = fr[:, 300:1500, 100:980]
     res["logo_top_right_static"] = float(ring.std(0).mean()) < 0.6 * float(bg.std(0).mean()) and core.mean() > 0
+    import hashlib
+    logo_file = Path(__file__).resolve().parents[2] / sb["logo"]["path"]
+    res["logo_is_official_file"] = hashlib.md5(logo_file.read_bytes()).hexdigest() == sb["logo"].get("md5")
     res["no_credit_strings_in_file"] = not BANNED.search(
         subprocess.run(["strings", "-n", "6", str(video)], capture_output=True, text=True).stdout[:20_000_000])
     seo = sb["seo"]

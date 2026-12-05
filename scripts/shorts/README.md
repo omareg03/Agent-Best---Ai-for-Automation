@@ -12,7 +12,6 @@ projects/<slug>/renders/          # final MP4 + render report (git-ignored)
 ```
 
 ```bash
-python scripts/shorts/make_art_logo.py                      # only if assets/art/art_logo.png is missing
 python scripts/shorts/build_art_short.py projects/art-socotra/storyboard.json
 python scripts/shorts/qa_art_short.py projects/art-socotra/storyboard.json "projects/art-socotra/renders/Socotra.mp4"
 ```
@@ -26,7 +25,9 @@ What the builder enforces (MASTER SPEC):
 - Captions are burned in, white DejaVu Sans Bold with a black outline and no box.
   They are centred 37.5 % down the frame, and each one fades in over 120 ms.
   The first caption is on screen from frame 0.
-- The round logo goes top-right at 72 % opacity.
+- The logo is the official `assets/art/art_logo.png` (the file from the Drive upload
+  folder, md5-pinned in each storyboard; the build refuses any other file). It goes
+  top-right, 140 px, at 72 % opacity.
 - No x264 SEI, encoder tags or metadata are written. QA greps the file for
   credit, tool and music strings.
 

@@ -1,0 +1,159 @@
+{
+  "slug": "art-petronas",
+  "topic": "Petronas Towers",
+  "output_filename": "Petronas Towers.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Sunday 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-petronas/audio/music.wav",
+    "beats_per_cut": 5,
+    "cut_beats": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      31,
+      37
+    ],
+    "source_reference": "Music bed of the finished 'China Wall.mp4' / 'Great Wall of China' Short (current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published."
+  },
+  "captions": [
+    "PETRONAS TOWERS, MALAYSIA",
+    "The tallest twin towers in the world",
+    "452 meters tall",
+    "That skybridge floats 170 meters up"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "The Petronas Towers in Kuala Lumpur, Malaysia stand 452 meters tall and are still the tallest twin towers in the world.",
+    "Their double decker skybridge connects the 41st and 42nd floors.",
+    "The skybridge is 170 m above the ground (caption 4)."
+  ],
+  "fact_sources": [
+    "Brief (channel owner)",
+    "https://www.petronastwintowers.com.my/the-towers/design-structure/"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-petronas/keyframes/k1.png",
+      "prompt": "Night low-angle view of the illuminated Petronas Twin Towers in Kuala Lumpur with the double-decker skybridge between them, palm-lined plaza below."
+    },
+    "k2": {
+      "path": "projects/art-petronas/keyframes/k2.png",
+      "prompt": "Close-up looking up at the double-decker skybridge between the Petronas Twin Towers, supported by angled steel legs forming an inverted V."
+    },
+    "k4": {
+      "path": "projects/art-petronas/keyframes/k4.png",
+      "prompt": "Daytime view of the Petronas Twin Towers from KLCC Park with the lake, fountains and palm trees in the foreground."
+    },
+    "k5": {
+      "path": "projects/art-petronas/keyframes/k5.png",
+      "prompt": "Dusk view from the base between the Petronas Twin Towers looking up at the skybridge, lights coming on."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "rise",
+      "caption": 0
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 1,
+      "center": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 2,
+      "center": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "image": "k2",
+      "motion": "pan_left",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "image": "k5",
+      "motion": "pan_left",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "Petronas Towers: The Tallest Twins on Earth #shorts",
+    "description": "The Petronas Towers in Kuala Lumpur, Malaysia stand 452 meters tall and are still the tallest twin towers in the world. Their double decker skybridge connects the 41st and 42nd floors.\n\nWould you walk across it? Follow Amazing Random Things for more record-breaking places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#PetronasTowers",
+      "#Malaysia",
+      "#KualaLumpur",
+      "#TwinTowers",
+      "#Megastructures",
+      "#TravelShorts",
+      "#Skyline",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you walk across that skybridge between the towers? 🌆😮 YES or NO, and your country 💬"
+  }
+}
