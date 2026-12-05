@@ -35,7 +35,8 @@ BODY = [
     "has satisfactorily completed the Course of Study prescribed for Graduation",
     "from this High School and is therefore entitled to this",
 ]
-SIGNERS = ["Head of School", "Principal"]
+# (printed name, title) — name may be "" to print the title only
+SIGNERS = [("Nilda Rivera", "Director"), ("", "Principal")]
 
 # ------------------------------------------------------------------ canvas --
 DPI = 300
@@ -458,12 +459,17 @@ def main():
     d = ImageDraw.Draw(img)
     line_y = 2055
     half_w = 330
-    f_title = font(SERIF, 50)
-    for i, (x, title) in enumerate(zip((CX - 920, CX + 920), SIGNERS)):
+    f_name = font(SERIF, 50)
+    f_title = font(SERIF_I, 46)
+    for i, (x, (name, title)) in enumerate(zip((CX - 920, CX + 920), SIGNERS)):
         sig = signature(560, 210, seed=17 + i * 31)
         img.paste(sig, (x - 280 + (i * 20 - 10), line_y - 205), sig)
         d.line([(x - half_w, line_y), (x + half_w, line_y)], fill=INK, width=3)
-        d.text((x, line_y + 62), title, font=f_title, fill=INK, anchor="ms")
+        if name:
+            d.text((x, line_y + 62), name, font=f_name, fill=INK, anchor="ms")
+            d.text((x, line_y + 118), title, font=f_title, fill=INK, anchor="ms")
+        else:
+            d.text((x, line_y + 62), title, font=f_name, fill=INK, anchor="ms")
 
     # --- gold seal
     seal = gold_seal(450, logo)
