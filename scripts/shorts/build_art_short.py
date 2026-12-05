@@ -3,7 +3,7 @@
 
 Flow (mirrors the repo pipeline, sized for 20-25 s Shorts):
   storyboard JSON -> schema + spec validation -> keyframes/clips -> beat grid
-  -> per-frame render (motion, crossfades, captions, logo) -> FFmpeg encode/mux
+  -> per-frame render (motion, smooth transitions, captions, watermark) -> FFmpeg encode/mux
   -> QA report.
 
 Usage:
@@ -12,10 +12,12 @@ Usage:
 
 MASTER SPEC enforced here:
   * 1080x1920, 30 fps, 20-25 s, high-bitrate H.264 + AAC 48 kHz stereo
-  * 4-5 source clips, cuts on the musical beat every 2-3 s, smooth crossfades
+  * 4-5 source clips, cuts on the musical beat every 2-3 s, smooth transitions only
+    (0.6 s dissolve or 0.7 s zoom-blur whoosh; captions cross-dissolve too; no hard cuts)
+  * steady upbeat music with no pauses (bed chosen with music_steady.py; QA re-checks it)
   * strongest shot first, last shot resolves back to the opening frame (loop)
   * burned-in captions: white bold, black outline, no box, centred 35-40 % down
-  * official A.R.T logo file (md5-pinned), small and semi-transparent, top-right
+  * ONLY the owner's watermark (official A.R.T logo, md5-pinned), top-right, on every frame
   * no credit/tool/music lines in the picture or container metadata
 """
 from __future__ import annotations
@@ -59,11 +61,14 @@ def load_storyboard(path: Path) -> dict:
 
 # ----------------------------------------------------------------- beat grid
 def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first: int | None = None,
-              cut_beats: list[int] | None = None) -> tuple[list[float], float]:
+              cut_beats: list[int] | None = None, bpm_hint: float | None = None) -> tuple[list[float], float]:
     import librosa
 
     y, sr = librosa.load(str(music), sr=22050, mono=True)
-    _, beats = librosa.beat.beat_track(y=y, sr=sr)
+    if bpm_hint:  # syncopated beds can fool the tracker; lock it to the known tempo with a tight, even grid
+        _, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=bpm_hint, tightness=400)
+    else:
+        _, beats = librosa.beat.beat_track(y=y, sr=sr)
     bt = librosa.frames_to_time(beats, sr=sr)
     track_len = len(y) / sr
     # the tracker can need a few seconds to lock on; back-fill the grid to 0 s at the detected tempo
@@ -196,6 +201,29 @@ def composite(frame: np.ndarray, layer: tuple, opacity: float = 1.0) -> None:
 
 
 # ----------------------------------------------------------------- build
+CROSSFADE_S = 0.6        # soft dissolve length (owner rule: smooth transitions)
+ZOOM_BLUR_S = 0.7        # reference-video style "whoosh" (zoom punch + radial blur)
+ZOOM_BLUR_PUNCH = 0.08   # extra zoom at the middle of a zoom_blur transition
+ZOOM_BLUR_STRENGTH = 0.14
+END_FADE_S = 0.15        # de-click only; the music plays at full level to the last frame
+
+
+def zoom_blur(frame: np.ndarray, punch: float, strength: float, taps: int = 14) -> np.ndarray:
+    """Zoom the frame by (1+punch) about its centre and add a radial zoom blur by averaging
+    `taps` copies scaled progressively further (up to +strength). Mimics the whoosh in
+    assets/reference-video.mp4 at 3.6 s."""
+    if punch < 1e-3 and strength < 1e-3:
+        return frame
+    img = Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8))
+    acc = np.zeros_like(frame)
+    for k in range(taps):
+        f = 1 + punch + strength * k / (taps - 1)
+        w, h = int(W * f + 0.5), int(H * f + 0.5)
+        x0, y0 = (w - W) // 2, (h - H) // 2
+        acc += np.asarray(img.resize((w, h), Image.BILINEAR).crop((x0, y0, x0 + W, y0 + H)), np.float32)
+    return acc / taps
+
+
 def smoothstep(u: float) -> float:
     u = min(max(u, 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -206,26 +234,33 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     segs = sb["segments"]
     music = REPO / sb["music"]["path"]
     bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"], sb["duration_max_s"],
-                           sb["music"].get("first_cut_beat"), sb["music"].get("cut_beats"))
-    xf = sb.get("crossfade_s", 0.36)
+                           sb["music"].get("first_cut_beat"), sb["music"].get("cut_beats"), sb["music"].get("bpm_hint"))
     style = sb.get("caption_style", {})
     imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()}
     caps = [caption_layer(c, style) for c in sb["captions"]]
     logo = logo_layer(sb["logo"]) if sb.get("logo") else None
     sharpen = ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2)
 
-    # extended (with crossfade overlap) time span for each segment
+    # One transition per cut. Segment k (k >= 1) may set "transition": "crossfade" | "zoom_blur";
+    # the owner rule (Dec 5) is smooth transitions only - there is deliberately no hard-cut option.
+    trans = []
+    for k in range(1, len(segs)):
+        kind = segs[k].get("transition", "crossfade")
+        d = sb.get("zoom_blur_s", ZOOM_BLUR_S) if kind == "zoom_blur" else sb.get("crossfade_s", CROSSFADE_S)
+        trans.append({"at": bounds[k], "type": kind, "dur": d})
+
+    # extended time span for each segment (it keeps moving through both of its transitions)
     spans = []
     for i in range(len(segs)):
-        s = bounds[i] - (xf / 2 if i > 0 else 0)
-        e = bounds[i + 1] + (xf / 2 if i < len(segs) - 1 else 0)
+        s = bounds[i] - (trans[i - 1]["dur"] / 2 if i > 0 else 0)
+        e = bounds[i + 1] + (trans[i]["dur"] / 2 if i < len(segs) - 1 else 0)
         spans.append((s, e))
     params = [motion_params(s) for s in segs]
 
     def seg_frame(i: int, t: float) -> np.ndarray:
         (z0, x0, y0), (z1, x1, y1) = params[i]
         s, e = spans[i]
-        u = min(max((t - s) / (e - s), 0), 1)
+        u = min(max((t - s) / (e - s), 0), 1)  # linear = constant camera speed, no stall at the cuts
         v = render_view(imgs[segs[i]["image"]], z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
         return np.asarray(v.filter(sharpen)).astype(np.float32)
 
@@ -239,7 +274,8 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         "-i", str(music),
         "-map", "0:v", "-map", "1:a", "-t", f"{nframes / FPS:.3f}",
         "-vf", vf,
-        "-af", f"afade=t=out:st={nframes / FPS - 0.35:.3f}:d=0.35",
+        # only a very short de-click fade at the loop point: the music must not dip or pause
+        "-af", f"afade=t=out:st={nframes / FPS - END_FADE_S:.3f}:d={END_FADE_S}",
         "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high",
         "-maxrate", "24M", "-bufsize", "48M", "-g", "60",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
@@ -255,21 +291,33 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     for f in range(nframes):
         t = f / FPS
         i = max(k for k in range(len(segs)) if bounds[k] <= t) if t < dur else len(segs) - 1
-        frame = seg_frame(i, t)
-        # crossfade into the next segment around its cut
-        if i + 1 < len(segs) and t >= bounds[i + 1] - xf / 2:
-            a = smoothstep((t - (bounds[i + 1] - xf / 2)) / xf)
-            frame = frame * (1 - a) + seg_frame(i + 1, t) * a
-        elif i > 0 and t < bounds[i] + xf / 2:
-            a = smoothstep((t - (bounds[i] - xf / 2)) / xf)
-            frame = seg_frame(i - 1, t) * (1 - a) + frame * a
-        ci = segs[i]["caption"]
-        cap_start = bounds[next(k for k in range(len(segs)) if segs[k]["caption"] == ci)]
-        op = 1.0 if ci == 0 else smoothstep((t - cap_start) / 0.12)
-        composite(frame, caps[ci], op)
-        if logo:
+        # is a transition (centred on cut k) active right now?
+        act = next((k for k in range(1, len(segs)) if abs(t - trans[k - 1]["at"]) < trans[k - 1]["dur"] / 2), None)
+        if act is None:
+            frame = seg_frame(i, t)
+            cap_mix = [(segs[i]["caption"], 1.0)]
+        else:
+            tr = trans[act - 1]
+            u = (t - (tr["at"] - tr["dur"] / 2)) / tr["dur"]          # 0 -> 1 across the transition
+            if tr["type"] == "zoom_blur":
+                a = smoothstep((u - 0.2) / 0.6)                       # swap images under the blur
+                frame = seg_frame(act - 1, t) * (1 - a) + seg_frame(act, t) * a
+                bump = np.sin(np.pi * u) ** 2                         # 0 -> 1 -> 0, eases in AND out
+                frame = zoom_blur(frame, ZOOM_BLUR_PUNCH * bump, ZOOM_BLUR_STRENGTH * bump)
+            else:
+                a = smoothstep(u)
+                frame = seg_frame(act - 1, t) * (1 - a) + seg_frame(act, t) * a
+            c_old, c_new = segs[act - 1]["caption"], segs[act]["caption"]
+            # captions cross-dissolve with the pictures (no pop-off / pop-on)
+            cap_mix = [(c_new, 1.0)] if c_old == c_new else [(c_old, 1 - a), (c_new, a)]
+        for ci, op in cap_mix:
+            if op > 0.002:
+                composite(frame, caps[ci], op)
+        if logo:  # the owner's watermark, on top of every single frame (incl. transitions)
             composite(frame, logo)
+        ci = segs[i]["caption"]
         if ci != last_cap:
+            cap_start = bounds[next(k for k in range(len(segs)) if segs[k]["caption"] == ci)]
             caption_track.append({"caption": sb["captions"][ci], "start_s": round(cap_start, 3)})
             last_cap = ci
         proc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
@@ -283,6 +331,8 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         "segment_lengths_s": [round(x, 3) for x in np.diff(bounds)],
         "clips_used": sorted({s["image"] for s in segs}),
         "captions_timeline": caption_track,
+        "transitions": [{"at_s": round(x["at"], 3), "type": x["type"], "duration_s": x["dur"]} for x in trans],
+        "audio_end_fade_s": END_FADE_S,
         "caption_center_y_px": int(style.get("center_y_frac", 0.375) * H),
     }
     (out_dir / (sb["slug"] + ".render.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False))

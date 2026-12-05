@@ -98,6 +98,12 @@
             "type": "integer",
             "minimum": 1
           }
+        },
+        "bpm_hint": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 200,
+          "description": "Known tempo of the bed; locks the beat tracker for syncopated tracks."
         }
       }
     },
@@ -242,14 +248,22 @@
             "minimum": 1.0,
             "maximum": 1.6,
             "description": "Optional per-shot zoom (default 1.14). Use with center to keep the subject clear of the caption band."
+          },
+          "transition": {
+            "enum": [
+              "crossfade",
+              "zoom_blur"
+            ],
+            "description": "Transition INTO this segment (ignored on the first). crossfade = soft dissolve; zoom_blur = reference-video whoosh. No hard cuts."
           }
         }
       }
     },
     "crossfade_s": {
       "type": "number",
-      "minimum": 0.1,
-      "maximum": 0.6
+      "minimum": 0.5,
+      "maximum": 0.9,
+      "description": "Dissolve length. Owner rule (Dec 5): smooth transitions, so at least 0.5 s. Default 0.6."
     },
     "seo": {
       "type": "object",
@@ -287,6 +301,12 @@
     },
     "max_clips_reason": {
       "type": "string"
+    },
+    "zoom_blur_s": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.8,
+      "description": "Length of zoom_blur transitions (default 0.7)."
     }
   }
 }
