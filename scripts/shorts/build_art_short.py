@@ -17,6 +17,7 @@ MASTER SPEC enforced here:
   * steady upbeat music with no pauses (bed chosen with music_steady.py; QA re-checks it)
   * strongest shot first, last shot resolves back to the opening frame (loop)
   * burned-in captions: white bold, black outline, no box, centred 35-40 % down
+  * ends with "THANK YOU FOR WATCHING" + SUBSCRIBE button + the brief's comment hook (end_card.py)
   * ONLY the owner's watermark (official A.R.T logo, md5-pinned), top-right, on every frame
   * no credit/tool/music lines in the picture or container metadata
 """
@@ -233,12 +234,26 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     sb = load_storyboard(sb_path)
     segs = sb["segments"]
     music = REPO / sb["music"]["path"]
-    bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"], sb["duration_max_s"],
-                           sb["music"].get("first_cut_beat"), sb["music"].get("cut_beats"), sb["music"].get("bpm_hint"))
+    # the end card is a 3 s hold appended to the last (loop) shot, so the content itself keeps its
+    # 2-3 s beat cuts and the total still lands inside the 20-25 s spec
+    card_s = float(sb["end_card"].get("seconds", 3.0)) if sb.get("end_card") else 0.0
+    bounds, dur = beat_grid(music, len(segs), sb["music"]["beats_per_cut"], sb["duration_min_s"] - card_s,
+                            sb["duration_max_s"] - card_s, sb["music"].get("first_cut_beat"),
+                            sb["music"].get("cut_beats"), sb["music"].get("bpm_hint"))
+    if card_s:
+        import soundfile as sf
+        if dur + card_s > sf.info(str(music)).duration - 0.05:
+            raise SystemExit("music bed too short for the end card")
+        bounds[-1] += card_s
+        dur += card_s
     style = sb.get("caption_style", {})
     imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()}
     caps = [caption_layer(c, style) for c in sb["captions"]]
     logo = logo_layer(sb["logo"]) if sb.get("logo") else None
+    # owner rule: finish with "Thank you for watching" + SUBSCRIBE button + hook (end_card.py)
+    from end_card import EndCard, BG_RAMP_S, _smooth
+    ec_cfg = sb.get("end_card")
+    card = EndCard(ec_cfg["hook"], ec_cfg.get("cta", "Comment below"), ec_cfg.get("seconds", 3.0)) if ec_cfg else None
     sharpen = ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=2)
 
     # One transition per cut. Segment k (k >= 1) may set "transition": "crossfade" | "zoom_blur";
@@ -310,9 +325,16 @@ def build(sb_path: Path, out_dir: Path) -> dict:
             c_old, c_new = segs[act - 1]["caption"], segs[act]["caption"]
             # captions cross-dissolve with the pictures (no pop-off / pop-on)
             cap_mix = [(c_new, 1.0)] if c_old == c_new else [(c_old, 1 - a), (c_new, a)]
+        tc = t - (nframes / FPS - card.seconds) if card else -1.0
+        if tc >= 0:  # end card: picture blurs/dims, the last caption fades out under it
+            frame = card.background(frame, tc)
+            fade = 1 - _smooth(tc / BG_RAMP_S)
+            cap_mix = [(c, op * fade) for c, op in cap_mix]
         for ci, op in cap_mix:
             if op > 0.002:
                 composite(frame, caps[ci], op)
+        if tc >= 0:
+            card.overlay(frame, tc)
         if logo:  # the owner's watermark, on top of every single frame (incl. transitions)
             composite(frame, logo)
         ci = segs[i]["caption"]
@@ -328,11 +350,16 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         "output": str(out),
         "duration_s": round(nframes / FPS, 3),
         "cuts_s": [round(b, 3) for b in bounds[1:-1]],
-        "segment_lengths_s": [round(x, 3) for x in np.diff(bounds)],
+        # content shots only (the end-card hold on the last shot is reported separately)
+        "segment_lengths_s": [round(x, 3) for x in np.diff(bounds) - np.r_[np.zeros(len(segs) - 1), card_s]],
+        "end_card_hold_s": card_s,
         "clips_used": sorted({s["image"] for s in segs}),
         "captions_timeline": caption_track,
         "transitions": [{"at_s": round(x["at"], 3), "type": x["type"], "duration_s": x["dur"]} for x in trans],
         "audio_end_fade_s": END_FADE_S,
+        "end_card": ({"start_s": round(nframes / FPS - card.seconds, 3), "seconds": card.seconds,
+                      "title": "THANK YOU FOR WATCHING", "button": "SUBSCRIBE", "hook": card.hook, "cta": card.cta}
+                     if card else None),
         "caption_center_y_px": int(style.get("center_y_frac", 0.375) * H),
     }
     (out_dir / (sb["slug"] + ".render.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False))

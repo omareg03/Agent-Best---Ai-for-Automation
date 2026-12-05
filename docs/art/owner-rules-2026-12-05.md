@@ -18,4 +18,15 @@ Notes from the reference video (29.2 s, 720x1280):
 - There is one track at a steady level all the way through.
 - The circular A.R.T logo sits top right and is the only mark.
 - Long, continuously moving shots are joined by a zoom-blur whoosh or by cuts in motion.
-- Its end card ("Thank you for watching" plus a subscribe button) and 22–45 s length come from a separate creative brief. They are not part of the batch 2 MASTER SPEC, which requires 20–25 s and loops back to the opening shot.
+- Its 22–45 s length comes from a separate creative brief. Batch 2 stays at 20–25 s.
+
+## End card (owner correction, Dec 5): mandatory on every video
+
+> "You didn't follow the rules of the subscribe options at the end."
+
+Every video must end the way `docs/reference-video-guidelines.md` says: **"Thank you for watching" + a SUBSCRIBE
+button + a hook**. This is a rule to apply, not something to ask about.
+
+| Rule | Build | QA gate |
+|---|---|---|
+| End card on every video | `end_card.py` draws a 3.0 s card over the final shot. The picture blurs and dims, then three things pop in: "THANK YOU / FOR WATCHING", a red SUBSCRIBE pill with a play icon and bell, and the hook plus "Comment below". The hook is the question from the video's own pinned comment. `build_art_short.py` adds the card as a hold on the loop shot, so the content still has 2–3 s beat cuts and the total stays 20–25 s. The music plays on under the card. The watermark is still composited last. For a video that has already shipped, `end_card.py in.mp4 out.mp4 --hook "..."` re-encodes only the card frames. The audio is stream-copied bit for bit and the duration does not change. | Check 21, `end_card_thank_you_subscribe`: the hook must be a verbatim substring of `seo.pinned_comment`. The card must last 2.5–3.5 s. The last caption must get at least 2 s on screen before the card. At 0.5 s from the end, at least 15 000 SUBSCRIBE-red pixels must be measured in the 46–60 % band (real cards measure about 52 700; a video with no card measures 0). Files that shipped before this rule are re-checked with `qa_art_short.py <sb> <mp4> --delivered "<hook>"`, which runs every check that can be measured from the file. The end card's own 1 s build-in is measured like a transition in check 19. |

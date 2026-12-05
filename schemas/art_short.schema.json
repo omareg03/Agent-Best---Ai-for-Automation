@@ -307,6 +307,29 @@
       "minimum": 0.6,
       "maximum": 0.8,
       "description": "Length of zoom_blur transitions (default 0.7)."
+    },
+    "end_card": {
+      "type": "object",
+      "required": [
+        "hook"
+      ],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "description": "The brief's pinned-comment question, verbatim minus emoji (no invented facts)."
+        },
+        "cta": {
+          "type": "string",
+          "default": "Comment below"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 3.5,
+          "default": 3.0
+        }
+      },
+      "description": "Owner rule: finish with THANK YOU FOR WATCHING + SUBSCRIBE button + hook (scripts/shorts/end_card.py)."
     }
   }
 }

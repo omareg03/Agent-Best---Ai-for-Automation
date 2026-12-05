@@ -146,5 +146,10 @@
       "#ExploreEarth"
     ],
     "pinned_comment": "Most fairytale place you have ever seen, is this it? 🏰 Tell me and your country 💬"
+  },
+  "end_card": {
+    "hook": "Most fairytale place you have ever seen, is this it?",
+    "cta": "Comment below",
+    "seconds": 3.0
   }
 }

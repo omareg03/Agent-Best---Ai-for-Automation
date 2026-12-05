@@ -182,5 +182,10 @@
       "#ExploreEarth"
     ],
     "pinned_comment": "Would you climb a rope ladder to sleep up there? ⛪ YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you climb a rope ladder to sleep up there?",
+    "cta": "Comment below",
+    "seconds": 3.0
   }
 }

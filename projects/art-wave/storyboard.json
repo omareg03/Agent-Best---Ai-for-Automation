@@ -149,5 +149,10 @@
       "#ExploreEarth"
     ],
     "pinned_comment": "Would you enter a lottery just to see this place? 🎟️ YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you enter a lottery just to see this place?",
+    "cta": "Comment below",
+    "seconds": 3.0
   }
 }

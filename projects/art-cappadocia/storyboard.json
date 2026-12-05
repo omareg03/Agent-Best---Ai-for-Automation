@@ -149,5 +149,10 @@
       "#ExploreEarth"
     ],
     "pinned_comment": "Would you ride the balloon at sunrise, or watch from a cave hotel? 🎈 Tell me and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you ride the balloon at sunrise, or watch from a cave hotel?",
+    "cta": "Comment below",
+    "seconds": 3.0
   }
 }

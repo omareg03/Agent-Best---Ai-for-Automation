@@ -149,5 +149,10 @@
     "pinned_comment": "Would you watch the sunset from Oia? 🌅 YES or NO, and your country 💬"
   },
   "max_clips": 6,
-  "max_clips_reason": "Owner instruction (batch 2, Video 10): reuse Santorini_test_01 to _06 in this order, then loop to the Oia domes shot."
+  "max_clips_reason": "Owner instruction (batch 2, Video 10): reuse Santorini_test_01 to _06 in this order, then loop to the Oia domes shot.",
+  "end_card": {
+    "hook": "Would you watch the sunset from Oia?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
 }
