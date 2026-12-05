@@ -36,7 +36,9 @@ BODY = [
     "from this High School and is therefore entitled to this",
 ]
 # (printed name, title) — name may be "" to print the title only
-SIGNERS = [("Nilda Rivera", "Director"), ("", "Principal")]
+SIGNERS = [("Nilda Rivera", "Director"), ("Raul Ramos", "Principal")]
+SIG_STYLES = ["round", "sharp"]  # a different hand for each signer
+ADDRESS = "Carretera 8176, Km 2.9 · Cupey Alto, San Juan, Puerto Rico 00926"
 
 # ------------------------------------------------------------------ canvas --
 DPI = 300
@@ -230,75 +232,105 @@ def catmull_rom(pts, n=24):
     return np.vstack(out)
 
 
-def signature(width, height, seed, ink=(26, 28, 48)):
-    """Procedural, illegible cursive pen signature (not any real person's)."""
+def _pen(d, s, curve, w_max, w_min):
+    """Draw a stroke whose width varies with pen speed and tapers at both ends."""
+    curve = np.asarray(curve, np.float64)
+    seg = np.linalg.norm(np.diff(curve, axis=0), axis=1)
+    speed = ndimage.uniform_filter1d(seg, 15)
+    wv = w_max - (w_max - w_min) * np.clip((speed - speed.min()) / (np.ptp(speed) + 1e-6), 0, 1)
+    n = len(curve)
+    idx = np.arange(n - 1)
+    wv = wv * np.minimum(1, np.minimum(idx / 25 + 0.3, (n - 1 - idx) / 40 + 0.15))
+    for i in range(n - 1):
+        w = max(0.7, wv[i]) * s
+        (x0, y0), (x1, y1) = curve[i] * s, curve[i + 1] * s
+        d.line([(x0, y0), (x1, y1)], fill=255, width=max(1, int(w)))
+        d.ellipse([x1 - w / 2, y1 - w / 2, x1 + w / 2, y1 + w / 2], fill=255)
+
+
+def _slant(P, base, k):
+    P = np.asarray(P, np.float64).copy()
+    P[:, 0] += (base - P[:, 1]) * k
+    return P
+
+
+def signature(width, height, style, seed, ink=(26, 28, 48)):
+    """Procedural, illegible pen signature (not a reproduction of anyone's
+    real signature). `style` selects a distinct hand:
+      "round"  - upright, wide rounded letters, big oval capital, looped paraph
+      "sharp"  - strongly slanted, tall narrow spiky letters, angular capital,
+                 finished with a rising slash and short double underline
+    """
     r = random.Random(seed)
     s = 3
     im = Image.new("L", (width * s, height * s), 0)
     d = ImageDraw.Draw(im)
-    base = height * 0.64
-    xh = height * 0.17          # x-height
+    base = height * 0.62
 
-    def ink_stroke(curve, w_max, w_min):
-        seg = np.linalg.norm(np.diff(curve, axis=0), axis=1)
-        speed = ndimage.uniform_filter1d(seg, 15)
-        wv = w_max - (w_max - w_min) * np.clip((speed - speed.min()) / (np.ptp(speed) + 1e-6), 0, 1)
-        n = len(curve)
-        taper = np.minimum(1, np.minimum(np.arange(n - 1) / 25 + 0.25, (n - 1 - np.arange(n - 1)) / 40 + 0.15))
-        wv = wv * taper
-        for i in range(n - 1):
-            w = max(0.6, wv[i]) * s
-            (x0, y0), (x1, y1) = curve[i] * s, curve[i + 1] * s
-            d.line([(x0, y0), (x1, y1)], fill=255, width=max(1, int(w)))
-            d.ellipse([x1 - w / 2, y1 - w / 2, x1 + w / 2, y1 + w / 2], fill=255)
+    if style == "round":
+        xh, k = height * 0.20, 0.12
+        x = width * 0.05
+        # big open oval capital that runs straight into the name
+        # start top-right, sweep over the top, down the left, round the bottom
+        a = np.linspace(-0.25 * math.pi, -2.05 * math.pi, 240)
+        ocx, ocy, rx, ry = x + 62, base - height * 0.22, 60, height * 0.25
+        cap = np.stack([ocx + rx * np.cos(a), ocy + ry * np.sin(a)], 1)
+        tail = catmull_rom([tuple(cap[-1]), (x + 135, base - xh * 0.2), (x + 150, base - xh * 0.5)], 20)
+        _pen(d, s, _slant(np.vstack([cap, tail]), base, k), 4.4, 1.6)
+        # rounded body: wide arches and open loops, one connected stroke
+        x += 150
+        pts = [(x, base - xh * 0.4)]
+        step = (width * 0.80 - x) / 8
+        for li in range(8):
+            kind = r.random()
+            if li == 3:                          # tall rounded ascender
+                pts += [(x + step * 0.5, base - height * 0.44), (x + step * 0.15, base - xh),
+                        (x + step * 0.55, base)]
+            elif kind < 0.5:                      # wide arch
+                pts += [(x + step * 0.3, base - xh * r.uniform(0.95, 1.2)),
+                        (x + step * 0.7, base - xh * r.uniform(0.9, 1.1)), (x + step, base - 3)]
+            else:                                  # round open loop (o / a)
+                pts += [(x + step * 0.7, base - xh * 1.1), (x + step * 0.15, base - xh * 0.7),
+                        (x + step * 0.45, base), (x + step, base - xh * 0.5)]
+            x += step
+        _pen(d, s, _slant(catmull_rom(pts, 24), base, k), 3.8, 1.4)
+        # looped paraph: underline that swings back in a loop
+        para = [(width * 0.86, base - xh * 0.2), (width * 0.95, base + height * 0.10),
+                (width * 0.80, base + height * 0.22), (width * 0.40, base + height * 0.20),
+                (width * 0.12, base + height * 0.14), (width * 0.18, base + height * 0.24),
+                (width * 0.55, base + height * 0.26)]
+        _pen(d, s, catmull_rom(para, 50), 3.0, 1.2)
 
-    def slant(P, k=0.35):
-        P = P.copy()
-        P[:, 0] += (base - P[:, 1]) * k
-        return P
-
-    # word 1: a tall looped capital initial
-    x = width * 0.06
-    cap = [(x + 10, base), (x + 2, base - height * 0.30), (x + 28, base - height * 0.52),
-           (x + 52, base - height * 0.40), (x + 30, base - height * 0.18), (x + 8, base - xh * 0.6),
-           (x + 46, base - xh * 1.3), (x + 72, base - height * 0.30), (x + 66, base - 4),
-           (x + 88, base - xh * 0.8), (x + 98, base)]
-    sc = r.uniform(0.85, 1.1)
-    cap = [(px + r.uniform(-9, 9), base - (base - py) * sc + r.uniform(-8, 8)) for px, py in cap]
-    ink_stroke(slant(catmull_rom(cap, 30)), 4.2, 1.6)
-
-    # word 2: initial + scribbled surname as one connected stroke
-    x = width * 0.30
-    pts = [(x, base - xh * 0.2)]
-    # capital
-    pts += [(x + 6, base - height * 0.46), (x + 30, base - height * 0.50), (x + 18, base - xh * 0.5),
-            (x + 4, base)]
-    x += 22
-    letters = r.randint(7, 9)
-    span = width * 0.88 - x
-    step = span / letters
-    for li in range(letters):
-        kind = r.random()
-        if kind < 0.18:      # ascender loop
-            pts += [(x + step * 0.2, base - height * r.uniform(0.38, 0.48)),
-                    (x + step * 0.05, base - xh * 0.9), (x + step * 0.5, base)]
-        elif kind < 0.30:    # descender loop
-            pts += [(x + step * 0.3, base - xh), (x + step * 0.5, base + height * 0.22),
-                    (x + step * 0.15, base + height * 0.1), (x + step * 0.7, base - xh * 0.4)]
-        elif kind < 0.55:    # small loop (e, l-ish)
-            pts += [(x + step * 0.6, base - xh * r.uniform(0.9, 1.25)),
-                    (x + step * 0.2, base - xh * 0.8), (x + step * 0.5, base)]
-        else:                # arch (n, m, u)
-            pts += [(x + step * 0.25, base - xh * r.uniform(0.8, 1.15)), (x + step * 0.5, base - 2),
-                    (x + step * 0.75, base - xh * r.uniform(0.7, 1.1))]
-        x += step
-    pts += [(x + 10, base - xh * 0.2)]
-    ink_stroke(slant(catmull_rom(pts, 22)), 3.6, 1.2)
-
-    # flourish: a long underline sweep finishing upward
-    fl = [(width * 0.10, base + height * r.uniform(0.14, 0.2)), (width * r.uniform(0.4, 0.55), base + height * 0.24),
-          (width * 0.78, base + height * 0.16), (width * 0.96, base - height * 0.05)]
-    ink_stroke(catmull_rom(fl, 60), 3.0, 1.3)
+    else:  # "sharp"
+        xh, k = height * 0.14, 0.55
+        x = width * 0.10
+        # angular capital: tall downstroke, top loop, kicked leg
+        cap = [(x + 30, base - height * 0.50), (x + 22, base - height * 0.20), (x + 14, base + 4),
+               (x + 8, base - height * 0.30), (x + 40, base - height * 0.52), (x + 66, base - height * 0.38),
+               (x + 30, base - height * 0.22), (x + 64, base - 2), (x + 84, base - xh * 0.6)]
+        _pen(d, s, _slant(catmull_rom(cap, 26), base, k), 4.0, 1.3)
+        # compact spiky body with tall narrow peaks
+        x += 100
+        pts = [(x, base - xh * 0.5)]
+        n = 11
+        step = (width * 0.78 - x) / n
+        for li in range(n):
+            if li in (2, 7):                       # tall spike (l / t)
+                pts += [(x + step * 0.4, base - height * r.uniform(0.40, 0.48)), (x + step * 0.6, base)]
+            elif li == 5:                          # deep descender
+                pts += [(x + step * 0.4, base - xh), (x + step * 0.5, base + height * 0.26),
+                        (x + step * 0.2, base + height * 0.12), (x + step * 0.9, base - xh * 0.6)]
+            else:                                  # narrow zig-zag minims
+                pts += [(x + step * 0.45, base - xh * r.uniform(0.9, 1.3)), (x + step * 0.9, base - 1)]
+            x += step
+        _pen(d, s, _slant(catmull_rom(pts, 14), base, k), 3.2, 1.0)
+        # rising slash finish + short double underline
+        _pen(d, s, catmull_rom([(width * 0.70, base + height * 0.06), (width * 0.84, base - height * 0.10),
+                                (width * 0.97, base - height * 0.36)], 40), 3.0, 1.0)
+        _pen(d, s, catmull_rom([(width * 0.20, base + height * 0.17), (width * 0.48, base + height * 0.15),
+                                (width * 0.70, base + height * 0.12)], 40), 2.8, 1.2)
+        _pen(d, s, catmull_rom([(width * 0.30, base + height * 0.24), (width * 0.52, base + height * 0.22),
+                                (width * 0.64, base + height * 0.20)], 30), 2.2, 1.0)
 
     im = im.filter(ImageFilter.GaussianBlur(0.5 * s)).resize((width, height), Image.LANCZOS)
     out = Image.new("RGBA", (width, height), ink + (0,))
@@ -439,21 +471,24 @@ def main():
     text_center(img, 855, SCHOOL, font(OLD_ENGLISH, 176))
 
     # --- "This certifies that"
-    text_center(img, 1008, "This Certifies That", font(SCRIPT, 92))
+    text_center(img, 935, ADDRESS, font(SERIF, 40), fill=(60, 56, 50), tracking=1)
+
+    # --- "This certifies that"
+    text_center(img, 1050, "This Certifies That", font(SCRIPT, 92))
 
     # --- recipient
-    text_center(img, 1208, RECIPIENT, fit_font(OLD_ENGLISH, RECIPIENT, 2100, 168))
+    text_center(img, 1240, RECIPIENT, fit_font(OLD_ENGLISH, RECIPIENT, 2100, 168))
 
     # --- conferral wording
     f_body = font(SERIF_I, 60)
-    text_center(img, 1330, BODY[0], f_body)
-    text_center(img, 1405, BODY[1], f_body)
+    text_center(img, 1356, BODY[0], f_body)
+    text_center(img, 1428, BODY[1], f_body)
 
     # --- the word Diploma
-    text_center(img, 1580, "Diploma", font(OLD_ENGLISH, 158))
+    text_center(img, 1598, "Diploma", font(OLD_ENGLISH, 158))
 
     # --- date line
-    text_center(img, 1695, DATE_LINE, font(SERIF_I, 54))
+    text_center(img, 1708, DATE_LINE, font(SERIF_I, 54))
 
     # --- signatures
     d = ImageDraw.Draw(img)
@@ -462,7 +497,7 @@ def main():
     f_name = font(SERIF, 50)
     f_title = font(SERIF_I, 46)
     for i, (x, (name, title)) in enumerate(zip((CX - 920, CX + 920), SIGNERS)):
-        sig = signature(560, 210, seed=17 + i * 31)
+        sig = signature(560, 210, SIG_STYLES[i], seed=17 + i * 31)
         img.paste(sig, (x - 280 + (i * 20 - 10), line_y - 205), sig)
         d.line([(x - half_w, line_y), (x + half_w, line_y)], fill=INK, width=3)
         if name:

@@ -17,8 +17,8 @@ python remove_background.py   # assets/logo_original.webp -> assets/logo_transpa
 python make_diploma.py        # writes output/
 ```
 
-Edit the constants at the top of `make_diploma.py` (`RECIPIENT`, `DATE_LINE`,
-`SIGNERS` — currently Nilda Rivera, Director, and Principal, …) to change the wording. The signatures are generated, unreadable pen strokes
+Edit the constants at the top of `make_diploma.py` (`RECIPIENT`, `ADDRESS`, `DATE_LINE`,
+`SIGNERS` — currently Nilda Rivera (Director) and Raul Ramos (Principal), each with a distinct generated hand via `SIG_STYLES`, …) to change the wording. The signatures are generated, unreadable pen strokes
 and are not the signatures of any real person.
 
 Fonts (SIL Open Font License, via Fontsource): UnifrakturMaguntia, Pinyon Script,
