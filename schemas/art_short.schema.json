@@ -182,7 +182,7 @@
     "keyframes": {
       "type": "object",
       "minProperties": 4,
-      "maxProperties": 5,
+      "maxProperties": 6,
       "additionalProperties": {
         "type": "object",
         "required": [
@@ -236,6 +236,12 @@
             },
             "minItems": 2,
             "maxItems": 2
+          },
+          "zoom": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 1.6,
+            "description": "Optional per-shot zoom (default 1.14). Use with center to keep the subject clear of the caption band."
           }
         }
       }
@@ -272,6 +278,15 @@
           "type": "string"
         }
       }
+    },
+    "max_clips": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 6,
+      "description": "Spec is 4-5 source images. Set 6 only when the owner dictates the shot list (e.g. Santorini reuses the 6 approved test images); explain in max_clips_reason."
+    },
+    "max_clips_reason": {
+      "type": "string"
     }
   }
 }

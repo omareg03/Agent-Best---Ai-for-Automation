@@ -50,7 +50,7 @@ def load_storyboard(path: Path) -> dict:
     if caps[0] != 0 or any(b < a for a, b in zip(caps, caps[1:])) or sorted(set(caps)) != list(range(len(sb["captions"]))):
         raise SystemExit("segments must use every caption, in brief order")
     used = {s["image"] for s in sb["segments"]}
-    if not 4 <= len(used) <= 5:
+    if not 4 <= len(used) <= sb.get("max_clips", 5):
         raise SystemExit(f"spec needs 4-5 clips, storyboard uses {len(used)}")
     if sb["segments"][0]["image"] != sb["segments"][-1]["image"]:
         raise SystemExit("last segment must return to the opening shot (loop)")
@@ -66,6 +66,10 @@ def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first:
     _, beats = librosa.beat.beat_track(y=y, sr=sr)
     bt = librosa.frames_to_time(beats, sr=sr)
     track_len = len(y) / sr
+    # the tracker can need a few seconds to lock on; back-fill the grid to 0 s at the detected tempo
+    step0 = float(np.median(np.diff(bt)))
+    while bt[0] - step0 > -0.05:
+        bt = np.concatenate([[max(bt[0] - step0, 0.0)], bt])
     first = bpc if first is None else first
     if cut_beats:
         if len(cut_beats) != nseg - 1:
@@ -95,18 +99,19 @@ def beat_grid(music: Path, nseg: int, bpc: int, dmin: float, dmax: float, first:
 def motion_params(seg: dict) -> tuple[tuple, tuple]:
     m = seg["motion"]
     cx, cy = seg.get("center", [0.5, 0.5])
+    z = seg.get("zoom", ZOOM)  # optional per-shot zoom, e.g. to move a subject clear of the caption band
     if m == "push_in":
-        return (1.0, cx, cy), (ZOOM, cx, cy)
+        return (1.0, cx, cy), (z, cx, cy)
     if m == "pull_out":
-        return (ZOOM, cx, cy), (1.0, cx, cy)
+        return (z, cx, cy), (1.0, cx, cy)
     if m == "pan_left":
-        return (ZOOM, 0.56, cy), (ZOOM, 0.44, cy)
+        return (z, 0.56, cy), (z, 0.44, cy)
     if m == "pan_right":
-        return (ZOOM, 0.44, cy), (ZOOM, 0.56, cy)
+        return (z, 0.44, cy), (z, 0.56, cy)
     if m == "rise":
-        return (ZOOM, cx, 0.56), (ZOOM, cx, 0.44)
+        return (z, cx, 0.56), (z, cx, 0.44)
     if m == "sink":
-        return (ZOOM, cx, 0.44), (ZOOM, cx, 0.56)
+        return (z, cx, 0.44), (z, cx, 0.56)
     raise ValueError(m)
 
 

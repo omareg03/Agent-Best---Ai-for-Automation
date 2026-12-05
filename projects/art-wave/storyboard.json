@@ -1,0 +1,153 @@
+{
+  "slug": "art-wave",
+  "topic": "The Wave",
+  "output_filename": "The Wave.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Monday Dec 8, 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-wave/audio/music.wav",
+    "beats_per_cut": 5,
+    "source_reference": "Dance (HeartDrumMachine, Envato 'Electronic'), excerpt from the 0:15.2 drop",
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by owner Dec 5 2026). Internal note only, never published."
+  },
+  "captions": [
+    "THE WAVE, ARIZONA",
+    "A rock wave frozen in stone",
+    "Wind and water carved it for millions of years",
+    "Only 64 people a day may enter"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "The Wave is a swirling sandstone formation in Coyote Buttes, Arizona, colored by iron oxide. Access is limited by lottery to 64 visitors a day to protect it."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-wave/keyframes/k1.png",
+      "prompt": "Swirling striped sandstone walls of The Wave, golden light."
+    },
+    "k2": {
+      "path": "projects/art-wave/keyframes/k2.png",
+      "prompt": "Inside the U-shaped sandstone trough, stripes curling like a breaking wave."
+    },
+    "k3": {
+      "path": "projects/art-wave/keyframes/k3.png",
+      "prompt": "Close-up of thin red, orange and white sandstone laminations."
+    },
+    "k4": {
+      "path": "projects/art-wave/keyframes/k4.png",
+      "prompt": "Aerial of the swirling Coyote Buttes sandstone landscape."
+    },
+    "k5": {
+      "path": "projects/art-wave/keyframes/k5.png",
+      "prompt": "Tiny lone hiker seen from behind on The Wave at sunrise."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 2,
+      "center": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 3,
+      "center": [
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "image": "k3",
+      "motion": "pull_out",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.55
+      ]
+    }
+  ],
+  "crossfade_s": 0.36,
+  "seo": {
+    "title": "The Wave, Arizona: Does This Place Look Fake? #shorts",
+    "description": "The Wave in Arizona is one of the most unreal places in the USA. This sandstone wave in Coyote Buttes was carved from ancient dunes, and its red and orange stripes come from iron oxide in the rock. It is so fragile that only 64 people a day are allowed in, and only by lottery permit. Would you enter the lottery? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#TheWave",
+      "#Arizona",
+      "#CoyoteButtes",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#USA",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you enter a lottery just to see this place? 🎟️ YES or NO, and your country 💬"
+  }
+}

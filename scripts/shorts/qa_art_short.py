@@ -38,7 +38,7 @@ def qa(storyboard: Path, video: Path) -> dict:
     res["duration_20_25"] = 20.0 <= dur <= 25.0
     res["h264_aac_stereo_48k"] = "Video: h264" in info and "Audio: aac" in info and "48000 Hz, stereo" in info
     res["high_bitrate_>=12Mbps"] = br >= 12000
-    res["4_5_clips"] = 4 <= len(render["clips_used"]) <= 5
+    res["4_5_clips_or_owner_shot_list"] = 4 <= len(render["clips_used"]) <= sb.get("max_clips", 5)
     seg = render["segment_lengths_s"]
     res["cuts_every_2_3s"] = all(1.9 <= s <= 3.1 for s in seg)
     tl = render["captions_timeline"]
