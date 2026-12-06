@@ -135,7 +135,7 @@ class EndCard:
         lh_k = 1.08 if st.get("font") else 1.16
         self.title = _text_block(["THANK YOU", "FOR WATCHING"], tpx, 7, font_path=self.font, lh_k=lh_k)
         self.button = _subscribe_button()
-        self.hook_lines = _wrap(up(hook), hpx, 900, self.font) + [up(cta)]
+        self.hook_lines = _wrap(up(hook), hpx, st.get("hook_max_width_px", 900), self.font) + [up(cta)]
         self.hook_px, self.lh_k = hpx, lh_k
         self.hook_im = _text_block(self.hook_lines, hpx, 6, font_path=self.font, lh_k=lh_k)
         self.type_hook = bool(st.get("type_hook"))

@@ -1,0 +1,225 @@
+{
+  "slug": "art-waitomo",
+  "topic": "Waitomo Caves, New Zealand",
+  "output_filename": "Waitomo Caves.mp4",
+  "channel": "Amazing Random Things",
+  "schedule": "Tuesday Dec 9, 8:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "parts": 3,
+  "part_seconds": 10,
+  "captions_per_part": 3,
+  "handle_frames": [
+    4,
+    5
+  ],
+  "scene_crossfade_s": 0.8,
+  "voiceover": false,
+  "watermark": null,
+  "music": {
+    "path": "projects/art-waitomo/audio/music.wav",
+    "bpm": 123,
+    "source_reference": "Journey (full version) from the owner's 'airport' Envato zip, steady excerpt from 1:43.491 (phrase downbeat lands on the Part 3 start), 123 BPM",
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, uploaded by owner Dec 5 2026, assigned to Waitomo). Internal note only, never published."
+  },
+  "caption_style": {
+    "font": "assets/fonts/Anton-Regular.woff",
+    "font_px": 116,
+    "min_font_px": 76,
+    "stroke_px": 9,
+    "shadow_px": 6,
+    "shear": 0.12,
+    "line_height": 1.08,
+    "max_width_px": 960,
+    "center_y_frac": 0.5,
+    "in_s": 0.35,
+    "out_s": 0.3,
+    "slide_px": 70,
+    "lead_s": 0.2,
+    "tail_s": 0.2,
+    "background_box": false
+  },
+  "scenes": [
+    {
+      "caption": "WAITOMO CAVES, NEW ZEALAND",
+      "image": "projects/art-waitomo/keyframes/s1_grotto.png",
+      "note": "Glowworm grotto ceiling mirrored in the underground river (hero hook shot), slow push in",
+      "from": [
+        1.04,
+        0.5,
+        0.5
+      ],
+      "to": [
+        1.12,
+        0.5,
+        0.47
+      ]
+    },
+    {
+      "caption": "IN WAIKATO, NORTH ISLAND",
+      "image": "projects/art-waitomo/keyframes/s2_waikato.png",
+      "note": "Drone over misty green Waikato hills and limestone outcrops, slow fly forward",
+      "from": [
+        1.05,
+        0.5,
+        0.52
+      ],
+      "to": [
+        1.14,
+        0.5,
+        0.47
+      ]
+    },
+    {
+      "caption": "WAI MEANS WATER, TOMO MEANS HOLE",
+      "image": "projects/art-waitomo/keyframes/s3_tomo.png",
+      "note": "Stream disappearing into a cave mouth in native bush, slow push toward the hole",
+      "from": [
+        1.04,
+        0.5,
+        0.5
+      ],
+      "to": [
+        1.13,
+        0.53,
+        0.46
+      ]
+    },
+    {
+      "caption": "300 PLUS LIMESTONE CAVES",
+      "image": "projects/art-waitomo/keyframes/s4_chamber.png",
+      "note": "Limestone show-cave chamber with stalactites and visitors, slow tilt up",
+      "from": [
+        1.16,
+        0.5,
+        0.565
+      ],
+      "to": [
+        1.16,
+        0.5,
+        0.44
+      ]
+    },
+    {
+      "caption": "CARVED OVER 30 MILLION YEARS",
+      "image": "projects/art-waitomo/keyframes/s5_bridge.png",
+      "note": "Limestone natural arch over a stream (Mangapohue-style), slow pull out reveal",
+      "from": [
+        1.15,
+        0.5,
+        0.46
+      ],
+      "to": [
+        1.05,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "caption": "MILLIONS OF GLOWWORMS, ONLY IN NEW ZEALAND",
+      "image": "projects/art-waitomo/keyframes/s6_glowworms.png",
+      "note": "Macro of glowworms and their glowing silk threads, slow tilt down",
+      "from": [
+        1.16,
+        0.5,
+        0.44
+      ],
+      "to": [
+        1.16,
+        0.5,
+        0.56
+      ],
+      "lines": [
+        "MILLIONS OF GLOWWORMS,",
+        "ONLY IN NEW ZEALAND"
+      ]
+    },
+    {
+      "caption": "SILENT BOAT RIDE UNDER THE STARS",
+      "image": "projects/art-waitomo/keyframes/s7_boat.png",
+      "note": "Boat with silhouetted visitors under the glowworm 'stars', slow push in",
+      "from": [
+        1.04,
+        0.5,
+        0.52
+      ],
+      "to": [
+        1.1,
+        0.5,
+        0.54
+      ],
+      "weight": 0.9
+    },
+    {
+      "caption": "BLACK WATER RAFTING THROUGH UNDERGROUND RIVER",
+      "image": "projects/art-waitomo/keyframes/s8_rafting.png",
+      "note": "Tubers with headlamps floating through the cave river, slow push in",
+      "from": [
+        1.04,
+        0.5,
+        0.52
+      ],
+      "to": [
+        1.1,
+        0.49,
+        0.545
+      ],
+      "weight": 1.15,
+      "lines": [
+        "BLACK WATER RAFTING",
+        "THROUGH UNDERGROUND RIVER"
+      ],
+      "caption_y": 0.42
+    },
+    {
+      "caption": "BEST TIME: YEAR ROUND, CAVES ARE 14C",
+      "image": "projects/art-waitomo/keyframes/s9_entrance.png",
+      "note": "Looking out of the cave entrance to the fern forest; continues under the end card",
+      "from": [
+        1.04,
+        0.515,
+        0.5
+      ],
+      "to": [
+        1.14,
+        0.56,
+        0.45
+      ],
+      "weight": 0.95,
+      "lines": [
+        "BEST TIME: YEAR ROUND,",
+        "CAVES ARE 14C"
+      ],
+      "caption_y": 0.4
+    }
+  ],
+  "end_card": {
+    "seconds": 3.0,
+    "hook": "Would you live here for a month?",
+    "cta": "Comment below",
+    "style": {
+      "font": "assets/fonts/Anton-Regular.woff",
+      "uppercase": true,
+      "title_px": 132,
+      "hook_px": 74,
+      "dim": 0.5,
+      "hook_max_width_px": 640
+    }
+  },
+  "facts": [
+    "Waitomo is in the Waikato region of New Zealand's North Island.",
+    "Maori: wai = water, tomo = hole or shaft.",
+    "Around 300 known limestone caves in the Waitomo region, formed over the last 30 million years.",
+    "Glowworm Arachnocampa luminosa is found only in New Zealand.",
+    "Glowworm Cave tour ends with a silent boat ride under the glowworm ceiling; black water rafting tours run through the caves.",
+    "Caves are open year round; cave temperature commonly given as a constant 14 C (some sources say mid-teens)."
+  ],
+  "fact_sources": [
+    "Owner prompt (Dec 6 2026) captions",
+    "https://en.wikipedia.org/wiki/Waitomo_Glowworm_Caves (300 caves, 30 million years, endemic glowworm, boat ride)",
+    "https://waitomocavestour.com/guides/waitomo-glowworm-caves/ (mid-teens C year round, glowworms year round)",
+    "https://www.animalsaroundtheglobe.com/where-to-visit-glowworm-caves-and-bioluminescent-creatures-5-357592/ (constant 14 C, millions of glowworms)"
+  ],
+  "visuals": "AI-generated stills (generate_image, Dec 6) animated with slow drone-style camera moves; AI disclosure ON"
+}
