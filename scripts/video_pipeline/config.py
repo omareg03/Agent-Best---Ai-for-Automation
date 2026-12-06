@@ -38,16 +38,23 @@ AUDIO_CHANNELS = 2
 DEFAULT_TRANSITION = "cut"  # cut | fade(0.25s) -- fades only where continuity fails
 
 # ---------------------------------------------------------------------------
-# Model ids (verified 2026-10-26 against registry/tools.json; see PLAN.md)
+# Model ids (verified 2026-12-06 against registry/tools.json & aistudio.google.com/docs)
 # ---------------------------------------------------------------------------
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com"
 GEMINI_API_VERSION = "v1"
 # Nano Banana 2.1 -- GA 2026-10-06, $0.0336/img @1K. NO free API tier for images.
 DEFAULT_IMAGE_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-nano-banana-2.1")
-# Nano Banana 2 is deprecated and shuts down 2026-10-29. Kept only to detect+refuse.
+# Shut-down preview image endpoints + scheduled legacy deprecations (aistudio.google.com/docs/deprecations).
+# Note: gemini-3.1-flash-image (Nano Banana 2 GA) has no shutdown date announced, though superseded by 2.1.
+SHUTDOWN_IMAGE_MODELS = {
+    "gemini-3.1-flash-image-preview": "2026-06-25",
+    "gemini-3-pro-image-preview": "2026-06-25",
+    "gemini-2.5-flash-image-preview": "2026-01-15",
+    "gemini-2.0-flash-preview-image-generation": "2025-11-14",
+}
 DEPRECATED_IMAGE_MODELS = {
-    "gemini-3.1-flash-image": "2026-10-29",
-    "gemini-2.5-flash-image": "unscheduled (legacy)",
+    **SHUTDOWN_IMAGE_MODELS,
+    "gemini-2.5-flash-image": "2027-03-15",
 }
 IMAGE_MODEL_COSTS_USD = {  # per image, standard tier, 1K
     "gemini-nano-banana-2.1": 0.0336,
@@ -57,8 +64,10 @@ IMAGE_MODEL_COSTS_USD = {  # per image, standard tier, 1K
     "gemini-2.5-flash-image": 0.039,
 }
 
-DEFAULT_VIDEO_MODEL = os.environ.get("GEMINI_VIDEO_MODEL", "gemini-omni-1.1-flash")
-VIDEO_MODEL_COST_USD_PER_SECOND = 0.10  # 720p, standard
+# Gemini Omni 1.2 Flash -- GA 2026-11-05 (~$0.07/s 720p @ 5,792 tok/s, $12/1M video output tokens).
+# gemini-omni-1.1-flash auto-routes to gemini-omni-1.2-flash since 2026-12-03.
+DEFAULT_VIDEO_MODEL = os.environ.get("GEMINI_VIDEO_MODEL", "gemini-omni-1.2-flash")
+VIDEO_MODEL_COST_USD_PER_SECOND = 0.07  # 720p, standard
 
 DEFAULT_TTS_VOICE = os.environ.get("PIPELINE_TTS_VOICE", "af_heart")  # Kokoro voice
 DEFAULT_EDGE_VOICE = os.environ.get("PIPELINE_EDGE_VOICE", "en-US-AriaNeural")

@@ -172,6 +172,57 @@ def test_registry_markdown_render_is_deterministic_for_a_source_snapshot():
     assert render_markdown(data) == render_markdown(data)
 
 
+def test_registry_staleness_gate_and_checked_in_markdown_sync():
+    from scripts.video_pipeline.registry_update import MARKDOWN_PATH, read_history, staleness_gate
+
+    data = load_registry()
+    ok, problems = staleness_gate(data, strict=True)
+    assert ok, f"registry failed staleness gate: {problems}"
+    expected = render_markdown(data, history=read_history())
+    actual = MARKDOWN_PATH.read_text(encoding="utf-8")
+    assert actual == expected, "AI_TOOL_REGISTRY.md is out of sync with registry/tools.json + history.jsonl"
+
+
+def test_registry_update_appends_history_before_rendering_markdown(tmp_path, monkeypatch):
+    import shutil
+
+    from scripts.video_pipeline import registry_update as reg
+
+    tools_copy = tmp_path / "tools.json"
+    hist_copy = tmp_path / "history.jsonl"
+    md_copy = tmp_path / "AI_TOOL_REGISTRY.md"
+    shutil.copyfile(reg.TOOLS_PATH, tools_copy)
+    monkeypatch.setattr(reg, "TOOLS_PATH", tools_copy)
+    monkeypatch.setattr(reg, "HISTORY_PATH", hist_copy)
+    monkeypatch.setattr(reg, "MARKDOWN_PATH", md_copy)
+
+    reg.update(github=False, render=True, record=True, source="unit-test-sync")
+    rerendered = reg.render_markdown(reg.load_registry(tools_copy), history=reg.read_history())
+    assert md_copy.read_text(encoding="utf-8") == rerendered
+    assert "unit-test-sync" in md_copy.read_text(encoding="utf-8")
+
+
+def test_cli_registry_refresh_flags_and_model_guards(tmp_path):
+    import pytest
+
+    from scripts.video_pipeline.cli import build_parser
+    from scripts.video_pipeline.config import DEFAULT_IMAGE_MODEL, DEFAULT_VIDEO_MODEL
+    from scripts.video_pipeline.errors import EngineError
+    from scripts.video_pipeline.keyframes import GeminiImageClient
+
+    parser = build_parser()
+    args_gh = parser.parse_args(["registry", "refresh", "--github", "--allow-stale", "--source", "cron"])
+    assert args_gh.github is True and args_gh.allow_stale is True and args_gh.source == "cron"
+    args_no_gh = parser.parse_args(["registry", "refresh", "--no-github"])
+    assert args_no_gh.github is False and args_no_gh.allow_stale is False
+
+    assert DEFAULT_IMAGE_MODEL == "gemini-nano-banana-2.1"
+    assert DEFAULT_VIDEO_MODEL == "gemini-omni-1.2-flash"
+    client = GeminiImageClient(model="gemini-3.1-flash-image-preview", api_key="dummy-key")
+    with pytest.raises(EngineError, match="shut down"):
+        client.generate("test prompt", tmp_path / "out.png")
+
+
 def test_runner_command_uses_allowlists_and_never_a_shell():
     assert PIPELINE_PROJECTS == {"example"}
     assert "flannan-coat" in ASSEMBLY_PROJECTS

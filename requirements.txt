@@ -14,8 +14,10 @@ jsonschema>=4.23          # validate Abacus Studio package storyboards
 #   whisperx>=3.8.4   -- 3.8.2/3.8.3 were yanked. Heavy (torch) -> requirements-gpu.txt
 #   kokoro / kokoro-fastapi -- served over HTTP by the Kokoro server, not the client
 #
-# Note: imageio-ffmpeg's static build has NO libass and NO ffprobe. Burn-ins and
-# accurate probing need a system ffmpeg:
+# Note: imageio-ffmpeg's Linux x86_64 static build (v9.0.2) includes libass,
+# loudnorm, sidechaincompress, and tpad, though it has NO separate ffprobe binary
+# (probe() falls back to parsing `ffmpeg -i`). System ffmpeg + fonts remain
+# recommended on minimal hosts:
 #   Debian/Ubuntu:  sudo apt-get install -y ffmpeg fonts-dejavu-core
 #   macOS:          brew install ffmpeg
 # ---------------------------------------------------------------------------

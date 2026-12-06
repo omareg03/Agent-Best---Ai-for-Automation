@@ -313,7 +313,7 @@ def cmd_registry(args: argparse.Namespace) -> int:
         data = reg.load_registry()
         markdown = reg.render_markdown(data, history=reg.read_history())
         reg.MARKDOWN_PATH.write_text(markdown, encoding="utf-8")
-        print(f"rendered {reg.MARKDOWN_PATH} ({len(markdown)} bytes)")
+        print(f"rendered {reg.MARKDOWN_PATH} ({len(markdown.encode('utf-8'))} bytes)")
         return 0
     if args.action == "check":
         data = reg.load_registry()
@@ -325,8 +325,11 @@ def cmd_registry(args: argparse.Namespace) -> int:
         print("PASS" if ok else f"FAIL: {len(messages)} stale tool(s)")
         return 0 if ok else 1
     if args.action == "refresh":
-        result = reg.update(github=not args.no_github, token=args.token, source=args.source)
+        use_github = getattr(args, "github", not getattr(args, "no_github", False))
+        result = reg.update(github=use_github, token=args.token, source=args.source)
         _print_json(result)
+        if getattr(args, "allow_stale", False):
+            return 0
         return 0 if result["stale_ok"] else 1
     if args.action == "show":
         data = reg.load_registry()
@@ -439,7 +442,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     registry = sub.add_parser("registry", help="living AI tool registry")
     registry.add_argument("action", choices=["refresh", "render", "check", "show"])
-    registry.add_argument("--no-github", action="store_true")
+    gh_group = registry.add_mutually_exclusive_group()
+    gh_group.add_argument(
+        "--github",
+        dest="github",
+        action="store_true",
+        default=True,
+        help="refresh GitHub repo liveness and cross-check licences (default)",
+    )
+    gh_group.add_argument(
+        "--no-github",
+        dest="github",
+        action="store_false",
+        help="skip GitHub API calls",
+    )
+    registry.add_argument(
+        "--allow-stale",
+        action="store_true",
+        help="exit 0 from refresh even when tools are stale (used by cron before separate check gate)",
+    )
     registry.add_argument("--token", default=None)
     registry.add_argument("--source", default="cli")
     registry.add_argument("--category", default=None)

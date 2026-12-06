@@ -146,3 +146,15 @@ downstream re-renders. Nothing silently mixes stale footage with new footage.
 - GitHub-hosted runners are CPU-only: they assemble, schedule and refresh the registry. **Diffusion happens
   on a GPU box** (local / Kaggle / Colab / RunPod) that reports back into the same state DB.
 - `projects/**/renders` are **artifacts, not git objects** (see `.gitignore`).
+
+---
+
+## 5. Verification Addendum — 2026-12-06
+
+Live primary-source re-audit across all 24 tracked tools (`aistudio.google.com/docs`, GitHub API, PyPI, Hugging Face, FFmpeg, n8n):
+- **Gemini Omni 1.2 Flash** (`gemini-omni-1.2-flash`, GA 2026-11-05, ~$0.07/s 720p) replaced `gemini-omni-1.1-flash`, which retired/auto-routed on 2026-12-03 (`config.DEFAULT_VIDEO_MODEL` updated).
+- **Nano Banana 2** (`gemini-3.1-flash-image`) remains stable with no announced shutdown date; only `gemini-3.1-flash-image-preview` shut down (2026-06-25). `gemini-nano-banana-2.1` remains primary at half the 1K cost ($0.0336 vs $0.067).
+- **Chatterbox** (`resemble-ai/chatterbox`) was retired as research by Resemble AI in August 2026 (MIT archive, unmaintained -> marked `legacy`).
+- **n8n 3.0** reached GA as `3.4.1` on 2026-11-26 (latest `n8n@3.4.4`, 2026-12-04); Docker-only deployment and Function/Cron removal confirmed.
+- **Registry refresh pipeline bugs fixed**: added `--github` and `--allow-stale` flags to `cli.py` (fixing the daily `registry-refresh.yml` `argparse` exit-2 crash) and recorded `history.jsonl` prior to Markdown rendering in `registry_update.update()` so CI `git diff --exit-code AI_TOOL_REGISTRY.md` stays deterministic.
+

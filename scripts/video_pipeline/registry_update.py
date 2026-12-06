@@ -72,18 +72,20 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def load_registry(path: Path = TOOLS_PATH) -> dict[str, Any]:
-    if not path.exists():
-        raise PipelineError(f"registry not found: {path}", stage="registry")
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_registry(path: Path | None = None) -> dict[str, Any]:
+    target = path or TOOLS_PATH
+    if not target.exists():
+        raise PipelineError(f"registry not found: {target}", stage="registry")
+    return json.loads(target.read_text(encoding="utf-8"))
 
 
-def save_registry(data: dict[str, Any], path: Path = TOOLS_PATH) -> Path:
+def save_registry(data: dict[str, Any], path: Path | None = None) -> Path:
+    target = path or TOOLS_PATH
     data["generated_at"] = utcnow().isoformat(timespec="seconds")
     interval = int(data.get("policy", {}).get("refresh_interval_hours", 24))
     data["next_refresh_due"] = (utcnow() + timedelta(hours=interval)).isoformat(timespec="seconds")
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return path
+    target.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return target
 
 
 def get_tool(data: dict[str, Any], tool_id: str) -> dict[str, Any] | None:
@@ -439,11 +441,6 @@ def update(
     result["stale_ok"] = ok
     result["stale_problems"] = problems
     save_registry(data)
-    if render:
-        markdown = render_markdown(data, history=read_history())
-        MARKDOWN_PATH.write_text(markdown, encoding="utf-8")
-        result["markdown"] = str(MARKDOWN_PATH)
-        result["bytes"] = MARKDOWN_PATH.stat().st_size
     if record:
         append_history(
             {
@@ -455,6 +452,11 @@ def update(
                 "warnings": len(result.get("github", {}).get("warnings", [])),
             }
         )
+    if render:
+        markdown = render_markdown(data, history=read_history())
+        MARKDOWN_PATH.write_text(markdown, encoding="utf-8")
+        result["markdown"] = str(MARKDOWN_PATH)
+        result["bytes"] = MARKDOWN_PATH.stat().st_size
     return result
 
 
