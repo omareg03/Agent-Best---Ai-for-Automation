@@ -1,9 +1,11 @@
-"""Hosted fallback: Gemini Omni 1.1 Flash (`gemini-omni-1.1-flash`).
+"""Hosted fallback: Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`).
 
-Verified facts (2026-10-26): GA 2026-08-27, 3-10 s clips extendable to ~40 s,
-24 fps, 360p/720p/1080p/4K, native synchronised audio, first/last-frame control
-shipped with the GA release, ~$0.10 per second of 720p, SynthID on every output.
-The preview id `gemini-omni-flash-preview` was retired 2026-09-30 -- never use it.
+Verified facts (2026-12-06, https://aistudio.google.com/docs/models/gemini-omni-flash):
+GA 2026-11-05, 3-15 s clips (3-10 s for first/last-frame interpolation, per-turn
+extension up to 30 s total), 24 fps, 360p/720p/1080p/4K, native synchronised audio,
+~$0.07 per second of 720p ($12/1M video output tokens @ 5,792 tokens/s).
+`gemini-omni-1.1-flash` auto-routes to `gemini-omni-1.2-flash` since 2026-12-03;
+the preview id `gemini-omni-flash-preview` shut down 2026-10-22 -- never use it.
 
 UNVERIFIED: the exact long-running video response envelope. Google's public docs
 describe the capability, not the wire format we consume here, and no API key was

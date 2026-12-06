@@ -77,7 +77,7 @@ Naive chaining (`ffmpeg -sseof -0.04`) fails in practice because clips often end
 | `wan22_flf2v` | 16–24 GB (FP8/GGUF) | 81 frames @ 16 fps | **Apache-2.0** | **Primary** — true first/last-frame conditioning |
 | `wan22_ti2v_5b` | 8–12 GB | 121 frames @ 24 fps | **Apache-2.0** | Low-VRAM (Kaggle T4, RTX 3060, laptop) |
 | `framepack_long_i2v` | 6 GB | 60–120 s single take | Apache-2.0 | Legacy; upstream is unmaintained — pin your models |
-| `gemini_omni` | hosted | 3–10 s → 40 s | Paid API (~$0.10/s) | Hosted fallback, **probe-gated** (see limitations) |
+| `gemini_omni` | hosted | 3–15 s → 30 s | Paid API (~$0.07/s) | Hosted fallback (`gemini-omni-1.2-flash`), **probe-gated** (see limitations) |
 | `mock` | none | any | — | CI / offline proof, real FFmpeg, honours first/last frame |
 
 Engines are swappable by name: `--engine wan22_ti2v_5b`. The orchestrator has no knowledge of any specific backend.
@@ -86,16 +86,16 @@ Engines are swappable by name: `--engine wan22_ti2v_5b`. The orchestrator has no
 
 ## Verified facts, and the folklore this repo rejects
 
-Live-verified **2026-10-26**; full table with sources in [`AI_TOOL_REGISTRY.md`](AI_TOOL_REGISTRY.md).
+Live-verified **2026-12-06**; full table with sources in [`AI_TOOL_REGISTRY.md`](AI_TOOL_REGISTRY.md).
 
 | Widely repeated claim | Reality |
 |---|---|
 | "Nano Banana has a free API tier" | **No free tier for API image output.** $0.0336 per 1K image (Nano Banana 2.1, GA 2026-10-06). Free access exists only in consumer surfaces that can't be automated |
-| "Use `gemini-3.1-flash-image`" | **Nano Banana 2 shuts down 2026-10-29.** The pipeline refuses to start new work on it |
-| "Kling/Hailuo free daily tiers are automatable" | Kling: 66 credits/day, **web only**, watermarked, **non-commercial**. Hailuo: one-time welcome grant, no recurring daily credits |
-| "FramePack is state of the art" | Still the cheapest path to 120 s takes on 6 GB, but upstream is **unmaintained** → legacy, not default |
-| "edge-tts just works" | **Broke on 2026-10-12** (Sec-MS-GEC rotation → HTTP 403 on every request). Needs ≥ 7.3.1, and it 403s from GitHub runners, so it is not a CI engine |
-| "Open weights = Apache-2.0" | HunyuanVideo 1.5's licence **excludes the EU, UK and South Korea**. LTX-2.x is free only below $10M revenue. F5-TTS weights are CC-BY-NC. n8n is source-available, not open source |
+| "Use `gemini-3.1-flash-image-preview` or `gemini-omni-1.1-flash`" | **`gemini-3.1-flash-image-preview` shut down 2026-06-25** (`gemini-3.1-flash-image` GA remains up at 2× the 1K cost of `gemini-nano-banana-2.1`), and **`gemini-omni-1.1-flash` retired/auto-routed 2026-12-03** → default is now `gemini-omni-1.2-flash` (~$0.07/s 720p) |
+| "Kling/Hailuo free daily tiers are automatable" | Kling Basic ($0): **no daily login credits** (promotional/trial only), **web only**, watermarked, **non-commercial** (ToS §4.6). Hailuo: one-time 3-day welcome grant, 0 monthly credits |
+| "FramePack is state of the art" | Still the cheapest path to 60–120 s takes on 6 GB, but upstream is **unmaintained** → legacy, not default |
+| "edge-tts just works" | **Broke around 2026-10-10** (Sec-MS-GEC change → HTTP 403 before 7.3.0; latest 7.4.2). Needs ≥ 7.3.1, and it 403s from GitHub runners, so it is not a CI engine |
+| "Open weights = Apache-2.0" | HunyuanVideo 1.5's licence **excludes the EU, UK and South Korea**. LTX-2.x is free only below $10M revenue. F5-TTS weights are CC-BY-NC. Chatterbox retired upstream Aug 2026. n8n is source-available, not open source |
 
 The registry is enforced, not decorative: `registry check` fails CI when a tool goes 30 days without re-verification, and a daily Action opens an issue instead of silently rotting.
 

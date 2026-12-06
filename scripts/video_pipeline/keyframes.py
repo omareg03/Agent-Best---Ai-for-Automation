@@ -35,6 +35,7 @@ from .config import (
     HTTP_RETRIES,
     HTTP_TIMEOUT,
     IMAGE_MODEL_COSTS_USD,
+    SHUTDOWN_IMAGE_MODELS,
     get_secret,
 )
 from .errors import EngineError
@@ -143,10 +144,10 @@ class GeminiImageClient:
         # `size` / `stage_label` are mock-only hints; the real API controls output
         # through generationConfig.imageConfig (aspect ratio + 1K/2K/4K).
         del size, stage_label
-        if self.model in ("gemini-3.1-flash-image",):
+        if self.model in SHUTDOWN_IMAGE_MODELS:
+            shutdown_date = SHUTDOWN_IMAGE_MODELS[self.model]
             raise EngineError(
-                "gemini-3.1-flash-image (Nano Banana 2) shuts down 2026-10-29 -- refusing to "
-                "start new work on it",
+                f"{self.model} was shut down on {shutdown_date} -- refusing to call retired endpoint",
                 hint="set GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1",
                 stage="keyframes",
             )
