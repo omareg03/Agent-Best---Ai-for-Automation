@@ -46,7 +46,8 @@ def red_band(path: Path) -> np.ndarray:
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", "scale=270:480", "-f", "rawvideo",
                           "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     f = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270, 3).astype(np.int16)[:, int(0.46 * 480):int(0.60 * 480)]
-    return ((f[..., 0] > 180) & (f[..., 1] < 80) & (f[..., 2] < 80)).sum((1, 2))
+    # button red is (230, 18, 18): G/B stay under ~20 after encoding. Orange-red roofs (e.g. Bled, G ~70) must not count.
+    return ((f[..., 0] > 180) & (f[..., 1] < 45) & (f[..., 2] < 45)).sum((1, 2))
 
 
 def audio(path: Path, sr: int = 22050) -> np.ndarray:

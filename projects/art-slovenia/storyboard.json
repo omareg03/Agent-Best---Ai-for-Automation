@@ -1,0 +1,267 @@
+{
+ "slug": "art-slovenia",
+ "topic": "Slovenia: Alps to Adriatic",
+ "output_filename": "Slovenia.mp4",
+ "channel": "Amazing Random Things",
+ "schedule": "TBD",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "parts": 3,
+ "part_seconds": 10,
+ "captions_per_part": 3,
+ "handle_frames": [
+  4,
+  5
+ ],
+ "scene_crossfade_s": 0.8,
+ "voiceover": false,
+ "watermark": null,
+ "music": {
+  "path": "projects/art-slovenia/audio/music_cine.wav",
+  "bpm": 129,
+  "source_reference": "Cinematic Electronic (alexgrohl, owner's Envato zip), steady excerpt from 0:52.198, 129 BPM",
+  "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project. Internal note only, never published."
+ },
+ "caption_style": {
+  "font": "assets/fonts/Anton-Regular.woff",
+  "font_px": 116,
+  "min_font_px": 76,
+  "stroke_px": 9,
+  "shadow_px": 6,
+  "shear": 0.12,
+  "line_height": 1.08,
+  "max_width_px": 960,
+  "center_y_frac": 0.5,
+  "in_s": 0.35,
+  "out_s": 0.3,
+  "slide_px": 70,
+  "lead_s": 0.2,
+  "tail_s": 0.2,
+  "background_box": false
+ },
+ "end_card": {
+  "seconds": 3.0,
+  "hook": "Which spot would you visit first?",
+  "cta": "Comment below",
+  "style": {
+   "font": "assets/fonts/Anton-Regular.woff",
+   "uppercase": true,
+   "title_px": 132,
+   "hook_px": 74,
+   "dim": 0.5,
+   "hook_max_width_px": 640
+  }
+ },
+ "facts": [
+  "Bled Island is Slovenia's only natural island (Lake Bled, Julian Alps).",
+  "Lake Jasna (near Kranjska Gora) has a bronze ibex statue on a rock by Stojan Batic (1986-88); the Zlatorog (Goldhorn) is the legendary golden-horned chamois of the Julian Alps.",
+  "Triglav, Slovenia's highest peak, 2,864 m, is in the Julian Alps.",
+  "Slovenia has about 26,000 km of rivers and streams.",
+  "60.4% of Slovenia is forested (2020).",
+  "Slovenia's Adriatic coastline is about 47 km (46.6 km).",
+  "Slovenia lies where the Eastern Alps border the Adriatic Sea."
+ ],
+ "fact_sources": [
+  "https://en.wikipedia.org/wiki/Lake_Bled + deeparrival.com (only natural island)",
+  "https://en.wikipedia.org/wiki/Lake_Jasna ; thetravelbuglife.com/jezero-jasna-lake (Zlatorog statue)",
+  "https://en.wikipedia.org/wiki/Geography_of_Slovenia (47 km coast, Triglav 2,864 m, 60.4% forest, Alps border Adriatic)",
+  "http://www.vlada.si/en/about_slovenia/geography/ (46.6 km coast, 26,000 km rivers and streams)"
+ ],
+ "visuals": "Owner's real footage only (Drive 'Lake Bled' folder: Bled island 4K, Kayakers, Slovenia 2-5). No generated images. AI disclosure OFF. Talsi (Latvia) and the unidentified rocky-river clip excluded.",
+ "scenes": [
+  {
+   "caption": "THIS IS SLOVENIA",
+   "clip": "projects/art-slovenia/clips/bled_island_alps_4k.mov",
+   "clip_in": 0.0,
+   "speed": 0.75,
+   "from": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "to": [
+    1.1,
+    0.5,
+    0.48
+   ],
+   "caption_y": 0.74,
+   "note": "HOOK: Lake Bled island church + Julian Alps, real drone orbit, push in"
+  },
+  {
+   "caption": "LAKE BLED: SLOVENIA'S ONLY NATURAL ISLAND",
+   "clip": "projects/art-slovenia/clips/bled_island_alps_4k.mov",
+   "clip_in": 5.0,
+   "speed": 0.6,
+   "from": [
+    2.0,
+    0.56,
+    0.58
+   ],
+   "to": [
+    2.25,
+    0.55,
+    0.56
+   ],
+   "caption_y": 0.28,
+   "note": "Close: Baroque staircase + church, orbit continues",
+   "lines": [
+    "LAKE BLED: SLOVENIA'S",
+    "ONLY NATURAL ISLAND"
+   ],
+   "weight": 1.1
+  },
+  {
+   "caption": "LAKE JASNA'S GOLDEN-HORN LEGEND",
+   "clip": "projects/art-slovenia/clips/slovenia3.mp4",
+   "clip_in": 2.0,
+   "speed": 0.85,
+   "from": [
+    1.18,
+    0.5,
+    0.46
+   ],
+   "to": [
+    1.04,
+    0.5,
+    0.5
+   ],
+   "caption_y": 0.82,
+   "note": "Zlatorog ibex statue (Stojan Batic, 1986-88) at Lake Jasna, pull-out reveal of the Alps",
+   "lines": [
+    "LAKE JASNA'S",
+    "GOLDEN-HORN LEGEND"
+   ]
+  },
+  {
+   "caption": "JULIAN ALPS, UP TO 2,864 M",
+   "clip": "projects/art-slovenia/clips/bled_island_alps_4k.mov",
+   "clip_in": 7.6,
+   "speed": 0.6,
+   "from": [
+    1.8,
+    0.5,
+    0.29
+   ],
+   "to": [
+    1.95,
+    0.52,
+    0.28
+   ],
+   "caption_y": 0.14,
+   "note": "Julian Alps peaks behind Bled (from the Bled drone clip), slow push"
+  },
+  {
+   "caption": "26,000 KM OF RIVERS AND STREAMS",
+   "clip": "projects/art-slovenia/clips/kayakers.mp4",
+   "clip_in": 1.0,
+   "speed": 0.85,
+   "from": [
+    1.05,
+    0.5,
+    0.52
+   ],
+   "to": [
+    1.16,
+    0.5,
+    0.56
+   ],
+   "caption_y": 0.3,
+   "note": "Kayakers and rafters in an emerald river gorge, drone push forward",
+   "lines": [
+    "26,000 KM OF RIVERS",
+    "AND STREAMS"
+   ]
+  },
+  {
+   "caption": "HIDDEN WATERFALLS IN EMERALD GORGES",
+   "clip": "projects/art-slovenia/clips/slovenia2.mp4",
+   "clip_in": 1.0,
+   "speed": 0.85,
+   "from": [
+    1.16,
+    0.56,
+    0.5
+   ],
+   "to": [
+    1.06,
+    0.52,
+    0.5
+   ],
+   "caption_y": 0.2,
+   "note": "Waterfall in a rock gorge with green pool, slow pull-out",
+   "lines": [
+    "HIDDEN WATERFALLS",
+    "IN EMERALD GORGES"
+   ]
+  },
+  {
+   "caption": "60% OF SLOVENIA IS FOREST",
+   "clip": "projects/art-slovenia/clips/slovenia4.mp4",
+   "clip_in": 1.0,
+   "speed": 0.85,
+   "from": [
+    1.04,
+    0.5,
+    0.5
+   ],
+   "to": [
+    1.14,
+    0.5,
+    0.52
+   ],
+   "caption_y": 0.3,
+   "note": "Valley: white church in meadows, forested slopes, railway bridge, push in"
+  },
+  {
+   "caption": "ONLY 47 KM OF ADRIATIC COAST",
+   "clip": "projects/art-slovenia/clips/slovenia5.mp4",
+   "clip_in": 1.5,
+   "speed": 0.85,
+   "from": [
+    1.14,
+    0.5,
+    0.52
+   ],
+   "to": [
+    1.04,
+    0.5,
+    0.5
+   ],
+   "caption_y": 0.22,
+   "note": "Adriatic coastal town and marina, pull-out reveal",
+   "lines": [
+    "ONLY 47 KM OF",
+    "ADRIATIC COAST"
+   ]
+  },
+  {
+   "caption": "WHERE THE ALPS MEET THE ADRIATIC",
+   "clip": "projects/art-slovenia/clips/bled_island_alps_4k.mov",
+   "clip_in": 2.5,
+   "speed": 0.7,
+   "from": [
+    1.12,
+    0.5,
+    0.5
+   ],
+   "to": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "caption_y": 0.74,
+   "note": "LOOP: back to the Bled hero wide, pull-out",
+   "lines": [
+    "WHERE THE ALPS",
+    "MEET THE ADRIATIC"
+   ]
+  }
+ ],
+ "grade": {
+  "contrast": 0.08,
+  "saturation": 1.05,
+  "split_tone": 0.04,
+  "vignette": 0.2
+ }
+}
