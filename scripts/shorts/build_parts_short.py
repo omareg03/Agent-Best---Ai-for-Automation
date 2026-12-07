@@ -174,23 +174,115 @@ def plan(sb: dict, bt: np.ndarray) -> dict:
     return {"total": total, "scenes": bounds, "card_start": total - card_s}
 
 
+# ------------------------------------------------------------------ real footage + grade
+def clip_info(path: Path) -> tuple[int, int, float, float]:
+    info = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path)], capture_output=True, text=True).stderr
+    import re
+    v = re.search(r"Video: .*?, (\d+)x(\d+)[ ,\[].*?([\d.]+) fps", info)
+    d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
+    return int(v[1]), int(v[2]), float(v[3]), int(d[1]) * 3600 + int(d[2]) * 60 + float(d[3])
+
+
+class ClipSource:
+    """A scene cut from real footage. scene keys: clip (repo/workspace path), clip_in (s), speed
+    (0.5 = half-speed slow motion; 59.94 fps sources give true slow motion, every source frame used),
+    optional max_width (working resolution). The used source window is decoded once to JPEG frames."""
+
+    def __init__(self, sc: dict, span: tuple[float, float], work_dir: Path):
+        path = REPO / sc["clip"]
+        w, h, fps, dur = clip_info(path)
+        self.speed, self.t_in = float(sc.get("speed", 1.0)), float(sc.get("clip_in", 0.0))
+        need = (span[1] - span[0]) * self.speed
+        if self.t_in + need > dur - 0.05:
+            raise SystemExit(f"{sc['clip']}: needs {self.t_in:.2f}+{need:.2f}s but the clip is {dur:.2f}s")
+        mw = min(int(sc.get("max_width", 2160)), w)
+        mw -= mw % 2
+        tag = f"{Path(sc['clip']).stem[:40]}_{self.t_in:.3f}_{need:.3f}_{mw}"
+        self.dir = work_dir / "clips" / tag
+        if not (self.dir / "done").exists():
+            self.dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{self.t_in:.3f}", "-i", str(path),
+                            "-t", f"{need + 0.25:.3f}", "-vf", f"scale={mw}:-2:flags=lanczos,format=yuvj420p",
+                            "-q:v", "2", str(self.dir / "f%05d.jpg")], check=True)
+            (self.dir / "done").write_text("ok")
+        self.files = sorted(self.dir.glob("f*.jpg"))
+        self.fps = fps
+        self.size = Image.open(self.files[0]).size
+        self._cache: dict[int, Image.Image] = {}
+
+    def _img(self, i: int) -> Image.Image:
+        i = min(max(i, 0), len(self.files) - 1)
+        if i not in self._cache:
+            if len(self._cache) > 2:
+                self._cache.pop(next(iter(self._cache)))
+            self._cache[i] = Image.open(self.files[i]).convert("RGB")
+        return self._cache[i]
+
+    def frame_at(self, t_rel: float) -> Image.Image:
+        x = t_rel * self.speed * self.fps
+        i, a = int(math.floor(x)), x - math.floor(x)
+        if a < 0.08 or i + 1 >= len(self.files):
+            return self._img(i)
+        if a > 0.92:
+            return self._img(i + 1)
+        return Image.blend(self._img(i), self._img(i + 1), a)   # 30 fps sources: blend, no judder
+
+
+class Grade:
+    """One consistent cinematic look over every clip (colour-match first, then the look):
+    gentle S-curve contrast, a little saturation, warm highlights / cool shadows, soft vignette."""
+
+    def __init__(self, cfg: dict | None):
+        self.cfg = cfg or {}
+        if not self.cfg:
+            return
+        x = np.arange(256, dtype=np.float32) / 255.0
+        c = self.cfg.get("contrast", 0.0)
+        s_curve = x + c * (x - 0.5) * (1 - np.abs(2 * x - 1)) * 2       # S-curve, endpoints fixed
+        warm = self.cfg.get("split_tone", 0.0)
+        r = np.clip(s_curve + warm * (x - 0.35).clip(0) * 0.6, 0, 1)
+        b = np.clip(s_curve + warm * (0.45 - x).clip(0) * 0.6 - warm * (x - 0.6).clip(0) * 0.4, 0, 1)
+        self.lut = np.stack([r, np.clip(s_curve, 0, 1), b], 1) * 255.0
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / math.sqrt(2)
+        self.vig = (1 - self.cfg.get("vignette", 0.0) * np.clip((d - 0.45) / 0.55, 0, 1) ** 2)[..., None]
+        self.sat = self.cfg.get("saturation", 1.0)
+
+    def __call__(self, fr: np.ndarray) -> np.ndarray:
+        if not self.cfg:
+            return fr
+        idx = np.clip(fr, 0, 255).astype(np.uint8)
+        out = np.stack([self.lut[idx[..., i], i] for i in range(3)], -1)
+        if abs(self.sat - 1) > 1e-3:
+            lum = out @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+            out = lum[..., None] + (out - lum[..., None]) * self.sat
+        return out * self.vig
+
+
 # ------------------------------------------------------------------ render
 class Renderer:
-    def __init__(self, sb: dict, tl: dict):
+    def __init__(self, sb: dict, tl: dict, work_dir: Path | None = None):
         self.sb, self.tl = sb, tl
         st = sb["caption_style"]
         self.st = st
         self.caps = [Caption(sc["caption"], st, sc.get("lines")) for sc in sb["scenes"]]
-        self.imgs = {}
-        for sc in sb["scenes"]:
+        hl, hr = sb["handle_frames"]
+        self.handles = (hl / FPS, hr / FPS)
+        self.xf = sb.get("scene_crossfade_s", 0.8)
+        self.imgs, self.clips = {}, {}
+        for k, sc in enumerate(sb["scenes"]):
+            if sc.get("clip"):            # real footage: frames of the used source window, extracted once
+                self.clips[k] = ClipSource(sc, self.span(k), work_dir)
+                continue
             im = Image.open(REPO / sc["image"]).convert("RGB")
             # 2x Lanczos master so the slow camera never samples the source below its own resolution
             im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
             self.imgs[sc["image"]] = im.filter(ImageFilter.UnsharpMask(radius=2.0, percent=40, threshold=2))
+        self.grade = Grade(sb.get("grade"))
         # every camera key must sit inside the image at its zoom, or the move would stall against the
         # edge (a frozen-looking stretch, then a lurch); linear moves between valid keys stay valid
         for i, sc in enumerate(sb["scenes"]):
-            iw, ih = self.imgs[sc["image"]].size
+            iw, ih = self.clips[i].size if i in self.clips else self.imgs[sc["image"]].size
             bw = min(iw, ih * W / H)
             for key in ("from", "to"):
                 z, cx, cy = sc[key]
@@ -198,12 +290,10 @@ class Renderer:
                 if not (hx - 1e-6 <= cx <= 1 - hx + 1e-6 and hy - 1e-6 <= cy <= 1 - hy + 1e-6):
                     raise SystemExit(f"scene {i + 1} {key} {sc[key]} leaves the image: cx in [{hx:.3f},{1 - hx:.3f}], "
                                      f"cy in [{hy:.3f},{1 - hy:.3f}]")
-        self.xf = sb.get("scene_crossfade_s", 0.8)
         ec = sb["end_card"]
         self.card = EndCard(ec["hook"], ec.get("cta", "Comment below"), ec["seconds"], ec.get("style"))
         self.sharpen = ImageFilter.UnsharpMask(radius=1.2, percent=45, threshold=2)
-        hl, hr = sb["handle_frames"]
-        self.handles = (hl / FPS, hr / FPS)
+        self.sharpen_clip = ImageFilter.UnsharpMask(radius=1.0, percent=30, threshold=2)
 
     # caption windows (absolute time) - fully separate, never overlapping
     def cap_window(self, k: int) -> tuple[float, float]:
@@ -225,7 +315,12 @@ class Renderer:
         s, e = self.span(k)
         u = min(max((t - s) / (e - s), 0.0), 1.0)
         u = 0.5 - 0.5 * math.cos(math.pi * u) if sc.get("ease") else u  # linear = constant drone speed
-        v = render_view(self.imgs[sc["image"]], z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
+        z, cx, cy = z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+        if k in self.clips:
+            v = render_view(self.clips[k].frame_at(t - s), z, cx, cy)
+            v = v.filter(self.sharpen_clip) if z > 1.25 else v   # 4K reframes stay crisp; no over-sharpening
+            return np.asarray(v).astype(np.float32)
+        v = render_view(self.imgs[sc["image"]], z, cx, cy)
         return np.asarray(v.filter(self.sharpen)).astype(np.float32)
 
     def caption(self, frame: np.ndarray, k: int, t: float) -> None:
@@ -264,6 +359,7 @@ class Renderer:
                 fr = self.scene_pic(kk - 1, t) * (1 - a) + self.scene_pic(kk, t) * a
         if fr is None:
             fr = self.scene_pic(k, t)
+        fr = self.grade(fr)
         tc = t - self.tl["card_start"]
         if part == self.sb["parts"] - 1 and tc >= 0:
             fr = self.card.background(fr, tc)
@@ -312,7 +408,8 @@ def build(sb_path: Path, out_dir: Path, only: str | None = None) -> dict:
     sb = json.loads(sb_path.read_text())
     music = REPO / sb["music"]["path"]
     tl = plan(sb, beat_times(music))
-    r = Renderer(sb, tl)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    r = Renderer(sb, tl, out_dir / "work")
     # --- spec assertions on the plan
     wins = [r.cap_window(k) for k in range(len(tl["scenes"]))]
     for (a0, a1), (b0, b1) in zip(wins, wins[1:]):
@@ -391,7 +488,7 @@ def build(sb_path: Path, out_dir: Path, only: str | None = None) -> dict:
         "duration_s": {"part": sb["part_seconds"], "final": tl["total"]},
         "part_dissolve_s": xfn / FPS,
         "scene_crossfade_s": r.xf,
-        "scenes": [{"caption": sc["caption"], "lines": c.lines, "font_px": c.px, "image": sc["image"],
+        "scenes": [{"caption": sc["caption"], "lines": c.lines, "font_px": c.px, "source": sc.get("clip") or sc.get("image"),
                     "picture_s": [round(t["a"], 3), round(t["pic_end"], 3)],
                     "caption_on_s": [round(x, 3) for x in r.cap_window(k)], "part": t["part"] + 1}
                    for k, (sc, c, t) in enumerate(zip(sb["scenes"], r.caps, tl["scenes"]))],
