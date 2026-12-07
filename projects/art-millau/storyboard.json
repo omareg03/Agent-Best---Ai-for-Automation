@@ -1,0 +1,151 @@
+{
+  "slug": "art-millau",
+  "topic": "Millau Viaduct",
+  "output_filename": "Millau Viaduct.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Saturday 5:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-millau/audio/music.wav",
+    "beats_per_cut": 4,
+    "source_reference": "Music bed of the finished 'Jeddah Tower.mp4' (current batch)",
+    "license_note": "Envato track already licensed to Amazing Random Things and claim-cleared for the channel (reused from the current batch). Internal note only, never published.",
+    "first_cut_beat": 3
+  },
+  "captions": [
+    "MILLAU VIADUCT, FRANCE",
+    "The tallest bridge on Earth",
+    "343 meters tall",
+    "Taller than the Eiffel Tower"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "The Millau Viaduct in southern France is the tallest bridge in the world.",
+    "Its highest pylon reaches 343 meters, taller than the Eiffel Tower.",
+    "It opened in 2004."
+  ],
+  "fact_sources": [
+    "Brief (channel owner)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-millau/keyframes/k1.png",
+      "prompt": "Aerial sunrise view of the Millau Viaduct rising above a sea of fog in the Tarn valley, white pylons with fanned stay cables, piers vanishing into the clouds."
+    },
+    "k3": {
+      "path": "projects/art-millau/keyframes/k3.png",
+      "prompt": "Full Millau Viaduct with its seven white pylons and slender piers crossing the green Tarn valley above the town of Millau, blue sky, from a hillside."
+    },
+    "k4": {
+      "path": "projects/art-millau/keyframes/k4.png",
+      "prompt": "Aerial view along the Millau Viaduct road deck with cars, central white pylon and fanned stay cables, valley far below."
+    },
+    "k5": {
+      "path": "projects/art-millau/keyframes/k5.png",
+      "prompt": "Millau Viaduct at golden sunset, pylons and stays glowing orange, deck floating above low clouds in the valley."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.45,
+        0.55
+      ]
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "image": "k3",
+      "motion": "pan_right",
+      "caption": 1
+    },
+    {
+      "image": "k5",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 3,
+      "center": [
+        0.6,
+        0.45
+      ]
+    },
+    {
+      "image": "k3",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.55,
+        0.5
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.45,
+        0.55
+      ]
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Millau Viaduct: Taller Than the Eiffel Tower #shorts",
+    "description": "The Millau Viaduct in southern France is the tallest bridge in the world. Its highest pylon reaches 343 meters, taller than the Eiffel Tower, and it opened in 2004.\n\nWould you drive across it? Follow Amazing Random Things for more record-breaking places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#MillauViaduct",
+      "#France",
+      "#TallestBridge",
+      "#Engineering",
+      "#Megastructures",
+      "#TravelShorts",
+      "#Bridges",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you drive across a bridge this high, above the clouds? 🌉😱 YES or NO, and your country 💬"
+  }
+}

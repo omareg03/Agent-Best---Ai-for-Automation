@@ -1,0 +1,193 @@
+{
+  "slug": "art-meteora",
+  "topic": "Meteora",
+  "output_filename": "Meteora.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Sunday Dec 7, 8:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 22,
+  "duration_max_s": 35,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-meteora/audio/music.wav",
+    "beats_per_cut": 8,
+    "last_seg_beats": 4,
+    "bpm_hint": 117.5,
+    "source_reference": "Epic Upbeat Stomp Drums Background (long version), steady excerpt from 0:54.149, 117.5 BPM",
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, uploaded by owner Dec 5 2026 and requested for Meteora). Internal note only, never published."
+  },
+  "captions": [
+    "METEORA, GREECE",
+    "Monasteries on top of rock towers",
+    "Monks climbed up on rope ladders",
+    "The name means suspended in the air"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font": "assets/fonts/Anton-Regular.woff",
+    "font_px": 104,
+    "stroke_px": 6,
+    "shadow_px": 6,
+    "line_height": 1.1,
+    "max_width_px": 940,
+    "uppercase": true,
+    "reveal": "words",
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "At Meteora in Greece, monks built monasteries on top of giant sandstone pillars starting in the 1300s. Of 24 built, 6 are still active today. For centuries the only way up was rope ladders and baskets hauled by ropes. It is a UNESCO World Heritage site."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-meteora/keyframes/k1.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): aerial-drone-view-of-monastery-in-meteora-greece-2026-09-23-20-15-02-utc.jpg",
+      "note": "Monastery on its rock pillar at sunset, winding road (hero / loop shot)"
+    },
+    "k2": {
+      "path": "projects/art-meteora/keyframes/k2.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): aerial-view-of-meteora-monastery-unesco-world-her-2026-09-23-16-45-27-utc.jpg",
+      "note": "Aerial at sunset: monastery on a rock tower, valley behind"
+    },
+    "k3": {
+      "path": "projects/art-meteora/keyframes/k3.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): meteora-greece-the-holly-monastery-of-rousanou-o-2026-09-23-04-42-29-utc.jpg",
+      "note": "Holy Monastery of Rousanou on its rocks above the green valley"
+    },
+    "k4": {
+      "path": "projects/art-meteora/keyframes/k4.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): aerial-drone-view-of-monastery-in-meteora-greece-2026-09-24-08-02-25-utc.jpg",
+      "note": "Monastery on the cliff edge, sheer rock below"
+    },
+    "k5": {
+      "path": "projects/art-meteora/keyframes/k5.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): stunning-meteora-rock-formations-at-sunrise-in-gre-2026-09-22-10-50-21-utc.jpg",
+      "note": "Golden rock pillar at sunrise"
+    },
+    "k6": {
+      "path": "projects/art-meteora/keyframes/k6.png",
+      "source": "Owner-supplied photo (Drive, Dec 5): aerial-drone-view-of-monastery-in-meteora-greece-2026-09-21-14-07-10-utc.jpg",
+      "note": "Rock spires at sunrise with a monastery on a pillar"
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "center": [
+        0.52,
+        0.47
+      ],
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "pan_left",
+      "center": [
+        0.64,
+        0.5
+      ],
+      "caption": 1,
+      "transition": "zoom_blur"
+    },
+    {
+      "image": "k3",
+      "motion": "push_in",
+      "center": [
+        0.55,
+        0.6
+      ],
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "base_zoom": 1.3,
+      "center": [
+        0.5,
+        0.385
+      ],
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "center": [
+        0.55,
+        1.0
+      ],
+      "caption": 2,
+      "zoom": 1.12
+    },
+    {
+      "image": "k6",
+      "motion": "pull_out",
+      "center": [
+        0.56,
+        0.5
+      ],
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "center": [
+        0.52,
+        0.47
+      ],
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.8,
+  "seo": {
+    "title": "Meteora: Monasteries Floating in the Sky #shorts",
+    "description": "Meteora in Greece means suspended in the air, and its monasteries really do sit on top of stone towers in the sky. Monks built 24 of them from the 1300s, climbing up on rope ladders, and 6 are still active today. Would you climb up to visit? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Meteora",
+      "#Greece",
+      "#Monasteries",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#UNESCO",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you climb a rope ladder to sleep up there? ⛪ YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you climb a rope ladder to sleep up there?",
+    "cta": "Comment below",
+    "seconds": 3.5,
+    "style": {
+      "font": "assets/fonts/Anton-Regular.woff",
+      "uppercase": true,
+      "title_px": 124,
+      "hook_px": 72,
+      "dim": 0.72,
+      "type_hook": true
+    }
+  },
+  "duration_reason": "Owner, Dec 5 (Meteora redo): pick the sweet spot between 22 and 35 s, slow steady movement, copy the reference video (29.2 s). 6 shots x 8 beats + 4-beat loop shot + 3.5 s end card = ~30 s.",
+  "cut_spacing_s": [
+    1.9,
+    4.3
+  ],
+  "motion_zoom": 1.06,
+  "pan_span": 0.03,
+  "zoom_blur_s": 0.7,
+  "max_clips": 6,
+  "max_clips_reason": "Owner supplied the Meteora photos (Dec 5) and asked for a reference-style edit; 6 of the 9 Meteora photos are used (a 10th photo in the upload, 'pedras-negras mountains', is not Meteora and is not used)."
+}

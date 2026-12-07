@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/art-short.schema.json",
+  "title": "A.R.T (Amazing Random Things) music-only YouTube Short package",
+  "description": "Storyboard contract for 20-25 s vertical, music-only Shorts. Enforces the A.R.T MASTER SPEC before any rendering happens.",
+  "type": "object",
+  "required": [
+    "slug",
+    "topic",
+    "output_filename",
+    "channel",
+    "format",
+    "width",
+    "height",
+    "fps",
+    "duration_min_s",
+    "duration_max_s",
+    "music",
+    "captions",
+    "facts",
+    "keyframes",
+    "segments",
+    "seo"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_filename": {
+      "type": "string",
+      "pattern": "\\.mp4$"
+    },
+    "channel": {
+      "const": "Amazing Random Things"
+    },
+    "format": {
+      "const": "YouTube Short"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "width": {
+      "const": 1080
+    },
+    "height": {
+      "const": 1920
+    },
+    "fps": {
+      "const": 30
+    },
+    "duration_min_s": {
+      "type": "number",
+      "minimum": 20
+    },
+    "duration_max_s": {
+      "type": "number",
+      "maximum": 35,
+      "description": "MASTER SPEC is 20-25 s. Up to 35 s only when the owner asks for it (Meteora redo, Dec 5: \"sweet spot from 22-35 seconds\")."
+    },
+    "voiceover": {
+      "const": false
+    },
+    "music": {
+      "type": "object",
+      "required": [
+        "path",
+        "beats_per_cut",
+        "license_note"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "beats_per_cut": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "license_note": {
+          "type": "string",
+          "minLength": 10
+        },
+        "source_reference": {
+          "type": "string"
+        },
+        "first_cut_beat": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "cut_beats": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "bpm_hint": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 200,
+          "description": "Known tempo of the bed; locks the beat tracker for syncopated tracks."
+        },
+        "last_seg_beats": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "beats for the final (loop) shot before the end card, if shorter than beats_per_cut"
+        }
+      }
+    },
+    "captions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    },
+    "caption_style": {
+      "type": "object",
+      "properties": {
+        "center_y_frac": {
+          "type": "number",
+          "minimum": 0.35,
+          "maximum": 0.4
+        },
+        "font_px": {
+          "type": "integer",
+          "minimum": 36,
+          "maximum": 120,
+          "description": "DejaVu Bold: 54-66. Condensed display fonts (Anton, reference-video style) need ~100 for the same visual size."
+        },
+        "stroke_px": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "max_width_px": {
+          "type": "integer",
+          "maximum": 960
+        },
+        "background_box": {
+          "const": false
+        },
+        "font": {
+          "type": "string",
+          "description": "repo-relative font file (default DejaVu Sans Bold)"
+        },
+        "uppercase": {
+          "type": "boolean",
+          "description": "draw the exact brief line in capitals (reference video style); the words never change"
+        },
+        "reveal": {
+          "enum": [
+            "none",
+            "words"
+          ],
+          "description": "words = word-by-word reveal like the reference video"
+        },
+        "shadow_px": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line_height": {
+          "type": "number"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "corner": {
+          "const": "top-right"
+        },
+        "diameter_px": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 200
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.9
+        },
+        "md5": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        }
+      },
+      "required": [
+        "path",
+        "md5"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "fact_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keyframes": {
+      "type": "object",
+      "minProperties": 4,
+      "maxProperties": 6,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 40
+          },
+          "source": {
+            "type": "string",
+            "minLength": 10,
+            "description": "owner-supplied photo/clip (instead of an AI prompt)"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "prompt"
+            ]
+          },
+          {
+            "required": [
+              "source"
+            ]
+          }
+        ]
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "image",
+          "motion",
+          "caption"
+        ],
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "motion": {
+            "enum": [
+              "push_in",
+              "pull_out",
+              "pan_left",
+              "pan_right",
+              "rise",
+              "sink"
+            ]
+          },
+          "caption": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "center": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "zoom": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 1.6,
+            "description": "Optional per-shot zoom (default 1.14). Use with center to keep the subject clear of the caption band."
+          },
+          "transition": {
+            "enum": [
+              "crossfade",
+              "zoom_blur"
+            ],
+            "description": "Transition INTO this segment (ignored on the first). crossfade = soft dissolve; zoom_blur = reference-video whoosh. No hard cuts."
+          },
+          "base_zoom": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "description": "static framing zoom for the whole shot (push/pull then moves base -> base*motion_zoom)"
+          }
+        }
+      }
+    },
+    "crossfade_s": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.9,
+      "description": "Dissolve length. Owner rule (Dec 5): smooth transitions, so at least 0.5 s. Default 0.6."
+    },
+    "seo": {
+      "type": "object",
+      "required": [
+        "title",
+        "description",
+        "hashtags",
+        "pinned_comment"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string"
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#"
+          }
+        },
+        "pinned_comment": {
+          "type": "string"
+        }
+      }
+    },
+    "max_clips": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 6,
+      "description": "Spec is 4-5 source images. Set 6 only when the owner dictates the shot list (e.g. Santorini reuses the 6 approved test images); explain in max_clips_reason."
+    },
+    "max_clips_reason": {
+      "type": "string"
+    },
+    "zoom_blur_s": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.8,
+      "description": "Length of zoom_blur transitions (default 0.7)."
+    },
+    "end_card": {
+      "type": "object",
+      "required": [
+        "hook"
+      ],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "description": "The brief's pinned-comment question, verbatim minus emoji (no invented facts)."
+        },
+        "cta": {
+          "type": "string",
+          "default": "Comment below"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 3.5,
+          "default": 3.0
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "font": {
+              "type": "string"
+            },
+            "uppercase": {
+              "type": "boolean"
+            },
+            "title_px": {
+              "type": "integer"
+            },
+            "hook_px": {
+              "type": "integer"
+            },
+            "dim": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.0
+            },
+            "type_hook": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "description": "Owner rule: finish with THANK YOU FOR WATCHING + SUBSCRIBE button + hook (scripts/shorts/end_card.py)."
+    },
+    "cut_spacing_s": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[min, max] shot length in s. Default [1.9, 3.1] (2-3 s beat cuts). Owner-requested slower edits (Meteora redo) use longer holds like the reference video."
+    },
+    "motion_zoom": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.2,
+      "description": "push-in amount per shot (default 1.14). Lower = slower camera."
+    },
+    "pan_span": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "description": "total pan travel as a fraction of the image (default 0.12)."
+    }
+  }
+}

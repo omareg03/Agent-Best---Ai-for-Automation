@@ -1,0 +1,131 @@
+{
+  "slug": "art-waitomo",
+  "topic": "Waitomo Caves, New Zealand",
+  "output_filename": "Waitomo Caves.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Tuesday Dec 9, 8:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-waitomo/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "WAITOMO CAVES, NEW ZEALAND",
+    "A cave ceiling full of stars",
+    "The stars are living glowworms",
+    "They exist only in New Zealand"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "In the Waitomo Caves of New Zealand, thousands of glowworms called Arachnocampa luminosa light the cave ceiling like a night sky. This species is found only in New Zealand, and visitors drift under them by boat in silence."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-waitomo/keyframes/k1.png",
+      "prompt": "The glowworm grotto ceiling, thousands of blue-green points of light over dark water."
+    },
+    "k2": {
+      "path": "projects/art-waitomo/keyframes/k2.png",
+      "prompt": "A small boat with silhouetted visitors drifting under the glowing cave ceiling."
+    },
+    "k3": {
+      "path": "projects/art-waitomo/keyframes/k3.png",
+      "prompt": "Macro of glowworms on the cave roof with their hanging glowing silk threads."
+    },
+    "k4": {
+      "path": "projects/art-waitomo/keyframes/k4.png",
+      "prompt": "The underground river and limestone passage lit only by glowworms, reflection below."
+    },
+    "k5": {
+      "path": "projects/art-waitomo/keyframes/k5.png",
+      "prompt": "Cave entrance opening onto green New Zealand forest, dark chamber inside."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k4",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Waitomo Caves: A Cave With Living Stars #shorts",
+    "description": "The Waitomo Glowworm Caves in New Zealand look like an underground night sky. Thousands of living glowworms, a species found only in New Zealand, glow from the cave ceiling while a boat drifts beneath them on an underground river. Would you ride in the dark? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Waitomo",
+      "#GlowwormCaves",
+      "#NewZealand",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#Nature",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you ride a boat under them in total darkness? ✨ YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you ride a boat under them in total darkness?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

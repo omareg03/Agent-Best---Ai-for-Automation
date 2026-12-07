@@ -1,0 +1,131 @@
+{
+  "slug": "art-plitvice",
+  "topic": "Plitvice Lakes",
+  "output_filename": "Plitvice Lakes.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Wednesday Dec 10, 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-plitvice/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "PLITVICE LAKES, CROATIA",
+    "16 lakes stacked like stairs",
+    "About 90 waterfalls connect them",
+    "The water changes color by the hour"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Plitvice Lakes in Croatia links 16 terraced lakes with about 90 waterfalls. Minerals and light shift the water between turquoise, green and blue, and the whole park is a UNESCO World Heritage site."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-plitvice/keyframes/k1.png",
+      "prompt": "Aerial of the terraced turquoise lakes stepping down through dense green forest."
+    },
+    "k2": {
+      "path": "projects/art-plitvice/keyframes/k2.png",
+      "prompt": "A wide curtain of waterfalls pouring over mossy travertine ledges into a turquoise pool."
+    },
+    "k3": {
+      "path": "projects/art-plitvice/keyframes/k3.png",
+      "prompt": "Boardwalk path over clear shallow water, forest and falls all around."
+    },
+    "k4": {
+      "path": "projects/art-plitvice/keyframes/k4.png",
+      "prompt": "Close-up of water sheeting over green moss-covered limestone barriers."
+    },
+    "k5": {
+      "path": "projects/art-plitvice/keyframes/k5.png",
+      "prompt": "Deep turquoise lake surface reflecting forest, seen from the shoreline."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Plitvice Lakes: Waterfalls That Look Photoshopped #shorts",
+    "description": "Plitvice Lakes in Croatia looks like a fantasy movie set, but it is a real national park. Sixteen lakes step down through the forest, connected by about 90 waterfalls, and the water changes color with the light and minerals. Would this be your first stop in Croatia? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Plitvice",
+      "#Croatia",
+      "#Waterfalls",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#UNESCO",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Most beautiful park in Europe, yes or no? 💦 Vote and tell me your country 💬"
+  },
+  "end_card": {
+    "hook": "Most beautiful park in Europe, yes or no?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

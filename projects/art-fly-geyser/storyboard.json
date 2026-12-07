@@ -1,0 +1,131 @@
+{
+  "slug": "art-fly-geyser",
+  "topic": "Fly Geyser",
+  "output_filename": "Fly Geyser.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Tuesday Dec 9, 5:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-fly-geyser/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "FLY GEYSER, NEVADA",
+    "This geyser was an accident",
+    "A drill hit boiling water in 1964",
+    "The colors are living algae"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Fly Geyser in Nevada is not natural. A 1964 drilling accident released geothermal water, and mineral cones grew around the leak. Its rainbow colors come from heat loving algae, and it sits on private ranch land."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-fly-geyser/keyframes/k1.png",
+      "prompt": "The full rainbow geyser: stacked red, green and gold mineral cones spraying water."
+    },
+    "k2": {
+      "path": "projects/art-fly-geyser/keyframes/k2.png",
+      "prompt": "Close-up of the terraced mineral cones, vivid green and rust red algae crusts."
+    },
+    "k3": {
+      "path": "projects/art-fly-geyser/keyframes/k3.png",
+      "prompt": "Water streaming and splashing off the geyser cones into shallow pools below."
+    },
+    "k4": {
+      "path": "projects/art-fly-geyser/keyframes/k4.png",
+      "prompt": "Wide shot of the geyser on flat Nevada ranch land, desert scrub and blue sky."
+    },
+    "k5": {
+      "path": "projects/art-fly-geyser/keyframes/k5.png",
+      "prompt": "Steam rising off the warm pools around the geyser in early morning light."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k4",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k2",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Fly Geyser: The Rainbow Geyser Nobody Planned #shorts",
+    "description": "Fly Geyser in Nevada is a rainbow geyser that exists by accident. Drilling in 1964 hit geothermal water, minerals built the cones, and heat loving algae painted them red, green and gold. Nobody designed it, and it keeps growing today. Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#FlyGeyser",
+      "#Nevada",
+      "#USA",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#Nature",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Better than a natural geyser, or not even close? 🌈 Tell me and your country 💬"
+  },
+  "end_card": {
+    "hook": "Better than a natural geyser, or not even close?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

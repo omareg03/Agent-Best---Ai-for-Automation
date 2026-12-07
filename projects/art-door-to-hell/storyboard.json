@@ -1,0 +1,131 @@
+{
+  "slug": "art-door-to-hell",
+  "topic": "Door to Hell, Turkmenistan",
+  "output_filename": "Door to Hell.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Monday Dec 8, 8:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-door-to-hell/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "DOOR TO HELL, TURKMENISTAN",
+    "A crater of fire in the desert",
+    "It has burned since 1971",
+    "It was never supposed to stay lit"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "The Darvaza gas crater in Turkmenistan's Karakum Desert collapsed during drilling in 1971 and was set on fire to burn off the gas. It has been burning ever since."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-door-to-hell/keyframes/k1.png",
+      "prompt": "Night view of the whole crater full of roaring orange flames, dark desert rim."
+    },
+    "k2": {
+      "path": "projects/art-door-to-hell/keyframes/k2.png",
+      "prompt": "Wide dusk shot of the glowing fire crater alone in the flat Karakum Desert."
+    },
+    "k3": {
+      "path": "projects/art-door-to-hell/keyframes/k3.png",
+      "prompt": "Low angle at the crater rim, flames and embers filling the frame, glowing gas jets."
+    },
+    "k4": {
+      "path": "projects/art-door-to-hell/keyframes/k4.png",
+      "prompt": "Aerial at night looking down into the burning crater, ring of fire, desert around."
+    },
+    "k5": {
+      "path": "projects/art-door-to-hell/keyframes/k5.png",
+      "prompt": "Long exposure of the crater under a starry night sky, orange glow on the sand."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k4",
+      "motion": "rise",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 1
+    },
+    {
+      "image": "k3",
+      "motion": "push_in",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pull_out",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Door to Hell: The Crater Burning Since 1971 #shorts",
+    "description": "The Door to Hell in Turkmenistan is a natural gas crater that has been on fire since 1971. When the ground collapsed during drilling in the Karakum Desert, the crater was lit to burn off the gas, and the fire never went out. Would you stand at its edge at night? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#DoorToHell",
+      "#Turkmenistan",
+      "#Darvaza",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#WorldRecords",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you stand next to it at night? 🔥 YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you stand next to it at night?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "art-pamukkale",
+  "topic": "Pamukkale",
+  "output_filename": "Pamukkale.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Monday Dec 8, 5:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-pamukkale/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "PAMUKKALE, TURKEY",
+    "The cotton castle",
+    "It looks like snow, it is warm mineral stone",
+    "People bathed here 2,000 years ago"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Pamukkale means cotton castle in Turkish. Its white travertine terraces were built by mineral rich thermal water, and the ancient spa city of Hierapolis sits on top. It is a UNESCO World Heritage site."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-pamukkale/keyframes/k1.png",
+      "prompt": "Brilliant white travertine terraces cascading down the hillside, turquoise mineral pools."
+    },
+    "k2": {
+      "path": "projects/art-pamukkale/keyframes/k2.png",
+      "prompt": "Aerial of the full white cliff of terraces stepping down the mountain, valley below."
+    },
+    "k3": {
+      "path": "projects/art-pamukkale/keyframes/k3.png",
+      "prompt": "Close-up of a white scalloped mineral pool rim with warm turquoise water."
+    },
+    "k4": {
+      "path": "projects/art-pamukkale/keyframes/k4.png",
+      "prompt": "Ancient stone ruins of Hierapolis above the white plateau, columns and theatre."
+    },
+    "k5": {
+      "path": "projects/art-pamukkale/keyframes/k5.png",
+      "prompt": "Golden hour on the terraces, white rock glowing warm, a few distant visitors."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k2",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Pamukkale: White Terraces That Look Like Snow #shorts",
+    "description": "Pamukkale in Turkey looks like a mountain of snow, but it is warm white stone. These travertine terraces were formed by mineral rich thermal springs, and Romans bathed in them 2,000 years ago in the city of Hierapolis above. Would you walk barefoot on them? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Pamukkale",
+      "#Turkey",
+      "#CottonCastle",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#UNESCO",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Be honest, at first look did you think this was snow? ❄️ YES or NO, and your country 💬"
+  },
+  "end_card": {
+    "hook": "Be honest, at first look did you think this was snow?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

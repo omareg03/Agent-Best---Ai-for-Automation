@@ -1,0 +1,131 @@
+{
+  "slug": "art-thors-well",
+  "topic": "Thor's Well",
+  "output_filename": "Thors Well.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Wednesday Dec 10, 8:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-thors-well/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "THOR'S WELL, OREGON",
+    "The ocean is draining away",
+    "It is a collapsed sea cave",
+    "High tide makes it explode upward"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Thor's Well at Cape Perpetua, Oregon, is a collapsed sea cave. At high tide, waves surge up through it and drain back down, making it look like the ocean is emptying into a bottomless hole."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-thors-well/keyframes/k1.png",
+      "prompt": "Thor's Well at high tide, sea water bursting up out of the rock hole, spray everywhere."
+    },
+    "k2": {
+      "path": "projects/art-thors-well/keyframes/k2.png",
+      "prompt": "Wide shot of the basalt shelf at Cape Perpetua with the well and the surging Pacific behind."
+    },
+    "k3": {
+      "path": "projects/art-thors-well/keyframes/k3.png",
+      "prompt": "Looking down into the dark water-filled hole ringed by wet black basalt."
+    },
+    "k4": {
+      "path": "projects/art-thors-well/keyframes/k4.png",
+      "prompt": "Water sheeting back down into the well after a surge, froth ringed around the rim."
+    },
+    "k5": {
+      "path": "projects/art-thors-well/keyframes/k5.png",
+      "prompt": "Big wave breaking over the basalt shelf at sunset, spray lit orange."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "push_in",
+      "caption": 0
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "sink",
+      "caption": 1
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k1",
+      "motion": "pull_out",
+      "caption": 3
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Thor's Well: The Ocean Drain That Swallows Waves #shorts",
+    "description": "Thor's Well in Oregon looks like a drain hole swallowing the Pacific Ocean. It is really a collapsed sea cave at Cape Perpetua, and at high tide the surf explodes up through it before draining back down. Would you stand close to it? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#ThorsWell",
+      "#Oregon",
+      "#USA",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#Ocean",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you stand close, or watch from far away? 🌊 Tell me and your country 💬"
+  },
+  "end_card": {
+    "hook": "Would you stand close, or watch from far away?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

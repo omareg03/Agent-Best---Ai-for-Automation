@@ -1,0 +1,158 @@
+{
+  "slug": "art-santorini",
+  "topic": "Santorini",
+  "output_filename": "Santorini.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Thursday Dec 11, 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-santorini/audio/music.wav",
+    "beats_per_cut": 5,
+    "source_reference": "Summer Travel Project (AudioCopper), steady excerpt from 1:22.0 (re-cut Dec 5: the 0:37.2 excerpt had a ~0.8 s lull at 17 s)",
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by owner Dec 5 2026). Internal note only, never published.",
+    "bpm_hint": 103
+  },
+  "captions": [
+    "SANTORINI, GREECE",
+    "An island on a drowned volcano",
+    "White villages on 300 meter cliffs",
+    "The blue domes of Oia"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Santorini in Greece is the rim of a drowned volcanic caldera. Its whitewashed villages and blue domed churches sit on cliffs about 300 meters above the Aegean Sea, and Oia is famous for the most watched sunset in Greece."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-santorini/keyframes/k1.png",
+      "prompt": "Santorini_test_01: Oia blue domes and cave houses at golden hour (owner-approved test image from Drive, reused as instructed)."
+    },
+    "k2": {
+      "path": "projects/art-santorini/keyframes/k2.png",
+      "prompt": "Santorini_test_02: caldera aerial (owner-approved test image from Drive, reused as instructed)."
+    },
+    "k3": {
+      "path": "projects/art-santorini/keyframes/k3.png",
+      "prompt": "Santorini_test_03: Fira at blue hour with cable cars (owner-approved test image from Drive, reused as instructed)."
+    },
+    "k4": {
+      "path": "projects/art-santorini/keyframes/k4.png",
+      "prompt": "Santorini_test_04: Red Beach from above (owner-approved test image from Drive, reused as instructed)."
+    },
+    "k5": {
+      "path": "projects/art-santorini/keyframes/k5.png",
+      "prompt": "Santorini_test_05: Oia alley with bougainvillea (owner-approved test image from Drive, reused as instructed)."
+    },
+    "k6": {
+      "path": "projects/art-santorini/keyframes/k6.png",
+      "prompt": "Santorini_test_06: sunset from the water with catamarans (owner-approved test image from Drive, reused as instructed)."
+    }
+  },
+  "segments": [
+    {
+      "image": "k1",
+      "motion": "pan_right",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.0
+      ],
+      "zoom": 1.25
+    },
+    {
+      "image": "k2",
+      "motion": "pan_right",
+      "caption": 1,
+      "center": [
+        0.5,
+        1.0
+      ],
+      "transition": "zoom_blur"
+    },
+    {
+      "image": "k3",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k4",
+      "motion": "rise",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "push_in",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.6
+      ],
+      "transition": "zoom_blur"
+    },
+    {
+      "image": "k6",
+      "motion": "pan_left",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pan_left",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.0
+      ],
+      "zoom": 1.25
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Santorini: The Island That Looks Like a Painting #shorts",
+    "description": "Santorini, Greece, looks like a painting, but it is a real island built on the rim of a drowned volcano. White villages and blue domed churches stand on cliffs 300 meters above the Aegean Sea, and every evening crowds gather in Oia for its famous sunset. Would you watch it from the caldera edge? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#Santorini",
+      "#Greece",
+      "#Oia",
+      "#GreekIslands",
+      "#TravelShorts",
+      "#UnrealPlaces",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Would you watch the sunset from Oia? 🌅 YES or NO, and your country 💬"
+  },
+  "max_clips": 6,
+  "max_clips_reason": "Owner instruction (batch 2, Video 10): reuse Santorini_test_01 to _06 in this order, then loop to the Oia domes shot.",
+  "end_card": {
+    "hook": "Would you watch the sunset from Oia?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

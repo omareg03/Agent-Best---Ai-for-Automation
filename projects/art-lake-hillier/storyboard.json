@@ -1,0 +1,139 @@
+{
+  "slug": "art-lake-hillier",
+  "topic": "Lake Hillier",
+  "output_filename": "Lake Hillier.mp4",
+  "channel": "Amazing Random Things",
+  "format": "YouTube Short",
+  "schedule": "Tuesday Dec 9, 2:45 PM ET",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_min_s": 20,
+  "duration_max_s": 25,
+  "voiceover": false,
+  "music": {
+    "path": "projects/art-lake-hillier/audio/music.wav",
+    "beats_per_cut": 5,
+    "license_note": "Envato track licensed to the 'Amazing Random Things' Envato project (claim-clear, confirmed by the owner). Internal note only, never published."
+  },
+  "captions": [
+    "LAKE HILLIER, AUSTRALIA",
+    "A bubblegum pink lake",
+    "The color comes from algae in the water",
+    "Blue ocean is right next to it"
+  ],
+  "caption_style": {
+    "center_y_frac": 0.375,
+    "font_px": 60,
+    "stroke_px": 6,
+    "max_width_px": 900,
+    "background_box": false
+  },
+  "logo": {
+    "path": "assets/art/art_logo.png",
+    "md5": "9157dd6bc087338235ebafd1d4d4454b",
+    "corner": "top-right",
+    "diameter_px": 140,
+    "opacity": 0.72
+  },
+  "facts": [
+    "Lake Hillier on Middle Island, Western Australia, is famous for its bubblegum pink water, colored by algae and salt loving bacteria. A thin strip of sand and forest separates it from the deep blue ocean."
+  ],
+  "fact_sources": [
+    "Brief (channel owner, art-batch-2, vidIQ checked Dec 5 2026)"
+  ],
+  "keyframes": {
+    "k1": {
+      "path": "projects/art-lake-hillier/keyframes/k1.png",
+      "prompt": "Aerial of the whole bubblegum pink lake ringed by green forest and white sand."
+    },
+    "k2": {
+      "path": "projects/art-lake-hillier/keyframes/k2.png",
+      "prompt": "Pink lake water and the deep blue ocean divided by a thin strip of sand and trees."
+    },
+    "k3": {
+      "path": "projects/art-lake-hillier/keyframes/k3.png",
+      "prompt": "Close-up of the bright pink water surface with gentle ripples and a pale sand edge."
+    },
+    "k4": {
+      "path": "projects/art-lake-hillier/keyframes/k4.png",
+      "prompt": "High aerial showing the pink lake, the narrow sandbar and the turquoise and blue sea."
+    },
+    "k5": {
+      "path": "projects/art-lake-hillier/keyframes/k5.png",
+      "prompt": "Low drone shot skimming the pink water toward the white beach and blue ocean."
+    }
+  },
+  "segments": [
+    {
+      "image": "k4",
+      "motion": "push_in",
+      "caption": 0,
+      "center": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "image": "k1",
+      "motion": "pan_right",
+      "caption": 0
+    },
+    {
+      "image": "k3",
+      "motion": "rise",
+      "caption": 1
+    },
+    {
+      "image": "k4",
+      "motion": "pan_left",
+      "caption": 1
+    },
+    {
+      "image": "k2",
+      "motion": "push_in",
+      "caption": 2
+    },
+    {
+      "image": "k5",
+      "motion": "sink",
+      "caption": 2
+    },
+    {
+      "image": "k3",
+      "motion": "pan_right",
+      "caption": 3
+    },
+    {
+      "image": "k4",
+      "motion": "pull_out",
+      "caption": 3,
+      "center": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "crossfade_s": 0.6,
+  "seo": {
+    "title": "Lake Hillier: The Pink Lake That Looks Fake #shorts",
+    "description": "Lake Hillier in Australia is a pink lake that looks Photoshopped, but the color is natural. Algae and salt loving bacteria turn the water bubblegum pink, while the ocean right beside it stays deep blue. Real or fake, what did you think at first look? Follow Amazing Random Things for more unreal places on Earth.",
+    "hashtags": [
+      "#AmazingRandomThings",
+      "#LakeHillier",
+      "#PinkLake",
+      "#Australia",
+      "#UnrealPlaces",
+      "#TravelShorts",
+      "#Nature",
+      "#HiddenPlaces",
+      "#ExploreEarth"
+    ],
+    "pinned_comment": "Pink water, honest answer, real or fake? 💗 Tell me and your country 💬"
+  },
+  "end_card": {
+    "hook": "Pink water, honest answer, real or fake?",
+    "cta": "Comment below",
+    "seconds": 3.0
+  }
+}

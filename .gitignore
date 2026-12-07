@@ -58,3 +58,6 @@ scout-report.json
 # --- OS --------------------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# --- local toolchain (static ffmpeg/ffprobe, not source) -------------------
+.bin/
