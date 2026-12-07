@@ -7,6 +7,7 @@ much smaller.
 ```
 projects/<slug>/storyboard.json   # brief -> storyboard (validated by schemas/art_short.schema.json)
 projects/<slug>/keyframes/*.png   # 4-5 source shots (git-ignored)
+projects/<slug>/clips/*.mp4       # optional REAL footage per shot, named k1..k5 (git-ignored)
 projects/<slug>/audio/music.wav   # claim-cleared Envato bed licensed to the channel (git-ignored)
 projects/<slug>/renders/          # final MP4 + render report (git-ignored)
 ```
@@ -15,6 +16,13 @@ projects/<slug>/renders/          # final MP4 + render report (git-ignored)
 python scripts/shorts/build_art_short.py projects/art-socotra/storyboard.json
 python scripts/shorts/qa_art_short.py projects/art-socotra/storyboard.json "projects/art-socotra/renders/Socotra.mp4"
 ```
+
+Real footage: if `projects/<slug>/clips/<key>.mp4` exists for a shot, that shot is rendered from
+the clip instead of the still. The clip is centre-cropped to 1080x1920 at 30 fps and keeps its own
+camera motion (no synthetic push or pan is added); a clip longer than the shot is used at its own
+speed, a shorter one is stretched across the shot. Stills stay as the fallback for any shot without
+a clip, so footage can arrive one place at a time. The shot list for every video is in
+`docs/art/batch2-footage-brief.md`.
 
 What the builder enforces (MASTER SPEC):
 - 1080x1920, 30 fps, 20-25 s, H.264 at about 20 Mb/s plus AAC 320k at 48 kHz.

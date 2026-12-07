@@ -28,6 +28,7 @@ import json
 import math
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -127,6 +128,49 @@ def motion_params(seg: dict, zoom: float = ZOOM, pan: float = 0.12) -> tuple[tup
     if m == "sink":
         return (z, cx, cy - h), (z, cx, cy + h)
     raise ValueError(m)
+
+
+CLIP_SUFFIXES = (".mp4", ".mov", ".m4v", ".webm", ".mkv")
+
+
+class ClipSegment:
+    """One shot taken from real footage instead of a still.
+
+    The clip is centre-cropped to 1080x1920 at 30 fps and decoded to a raw memmap so the
+    renderer can step through it without holding the whole shot in RAM (a 4 s shot at
+    1080x1920 is ~750 MB as uint8). If the clip is longer than the shot, its first frames
+    are used at their own speed, so real camera motion is kept. If it is shorter, its
+    frames are spread evenly across the shot, which reads as a slow, steady move.
+    """
+
+    def __init__(self, path: Path, n_frames: int, key: str):
+        self.path = path
+        self.n = max(int(n_frames), 2)
+        self._dir = Path(tempfile.gettempdir()) / "art_shorts_clips"
+        self._dir.mkdir(parents=True, exist_ok=True)
+        self._raw = self._dir / f"{key}.raw"
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(path), "-t", f"{self.n / FPS + 1.0:.3f}",
+            "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+            "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", str(self._raw)], check=True)
+        size = self._raw.stat().st_size // (W * H * 3)
+        if size < 2:
+            raise SystemExit(f"{path}: no usable frames after decode")
+        self._mm = np.memmap(self._raw, dtype=np.uint8, mode="r", shape=(size, H, W, 3))
+        if size >= self.n:
+            self._idx = np.arange(self.n, dtype=np.int32)          # keep the footage's own pace
+        else:
+            self._idx = np.clip(np.round(np.linspace(0, size - 1, self.n)), 0, size - 1).astype(np.int32)
+
+    def frame(self, k: int) -> np.ndarray:
+        return np.asarray(self._mm[self._idx[min(max(k, 0), self.n - 1)]], np.float32)
+
+    def close(self) -> None:
+        self._mm = None
+        try:
+            self._raw.unlink()
+        except OSError:
+            pass
 
 
 def render_view(img: Image.Image, z: float, cx: float, cy: float) -> Image.Image:
@@ -312,7 +356,16 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         bounds[-1] += card_s
         dur += card_s
     style = sb.get("caption_style", {})
-    imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()}
+    # Owner (Dec 7): real footage instead of AI stills. Any shot whose clip is present in
+    # projects/<slug>/clips/<key>.mp4 is rendered from that clip; the rest fall back to stills.
+    clips_dir = REPO / "projects" / sb["slug"] / "clips"
+    clip_files = {f.stem: f for f in sorted(clips_dir.iterdir())
+                  if clips_dir.is_dir() and f.suffix.lower() in CLIP_SUFFIXES}
+    imgs = {k: Image.open(REPO / v["path"]).convert("RGB") for k, v in sb["keyframes"].items()
+            if k not in clip_files}
+    for sg in segs:
+        if sg["image"] not in clip_files and sg["image"] not in imgs:
+            raise SystemExit(f"shot {sg['image']}: no clip in {clips_dir} and no still at its keyframe path")
     caps = [caption_layer(c, style) for c in sb["captions"]]
     logo = logo_layer(sb["logo"]) if sb.get("logo") else None
     # owner rule: finish with "Thank you for watching" + SUBSCRIBE button + hook (end_card.py)
@@ -349,9 +402,24 @@ def build(sb_path: Path, out_dir: Path) -> dict:
         # the incoming (or only) caption: reveal it word by word; an outgoing caption just fades
         return ci == mix[-1][0]
 
+    clip_cache: dict[int, ClipSegment] = {}
+
+    def clip_for(i: int) -> ClipSegment:
+        c = clip_cache.get(i)
+        if c is None:
+            for old in [j for j in clip_cache if j < i - 1]:
+                clip_cache.pop(old).close()  # only the current shot and the incoming one are alive
+            c = ClipSegment(clip_files[segs[i]["image"]],
+                            int(round((spans[i][1] - spans[i][0]) * FPS)) + 2, f"{sb['slug']}_s{i}")
+            clip_cache[i] = c
+        return c
+
     def seg_frame(i: int, t: float) -> np.ndarray:
-        (z0, x0, y0), (z1, x1, y1) = params[i]
         s, e = spans[i]
+        if segs[i]["image"] in clip_files:
+            # real footage already moves: no synthetic push or pan on top of it
+            return clip_for(i).frame(int(round((t - s) * FPS)))
+        (z0, x0, y0), (z1, x1, y1) = params[i]
         u = min(max((t - s) / (e - s), 0), 1)  # linear = constant camera speed, no stall at the cuts
         v = render_view(imgs[segs[i]["image"]], z0 + (z1 - z0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
         return np.asarray(v.filter(sharpen)).astype(np.float32)
@@ -433,6 +501,8 @@ def build(sb_path: Path, out_dir: Path) -> dict:
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit("ffmpeg failed")
+    for c in clip_cache.values():
+        c.close()
     _scrub_compressor_name(out)
     report = {
         "output": str(out),
