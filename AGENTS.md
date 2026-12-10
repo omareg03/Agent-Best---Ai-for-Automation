@@ -1,4 +1,62 @@
-# Repository agent instructions
+# Agent rules — every agent reads this first
+
+This file is the master rule set for the whole repository. It applies to Claude, FreeBuff, Duet, Everest, and any agent added later.
+If another file disagrees with this file, this file wins. Report the conflict to Omar. Do not pick a side on your own.
+
+## Hierarchy
+
+| Rank | Agent | Role | Writes code |
+|---|---|---|---|
+| 0 | **Omar** | Commander. Human. Gives the final yes on every gate. | — |
+| 1 | **Claude** | Lead builder. Default owner of every build task. | Yes |
+| 2 | **FreeBuff** | Second builder and continuity agent. Takes over from `command/STATE.md` and `command/HANDOFF.md` when Claude runs out of credits. | Yes |
+| 3 | **Duet** | Backup. Role **unconfirmed** by Omar. Until he confirms it: read-only. | No |
+| — | **Everest** | Sidelines. Research, verification, memory checks, anti-hallucination. Flags only where evidence contradicts a claim. It does not affirm a claim and does not build. | No |
+
+Rank, write rights and takeover order: [`command/ROSTER.md`](command/ROSTER.md).
+
+## Start ritual — every agent, every task
+
+1. Read this file.
+2. Read [`command/STATE.md`](command/STATE.md).
+3. Read the project file for your task.
+4. **Builders only:** claim the task in `STATE.md` with your agent name, the date and status `in_progress`. Claim before you start work.
+   A read-only agent (Duet, until Omar confirms the role) reports to the row's owner instead of writing to the board.
+
+## End ritual — every agent, every task
+
+1. Update [`command/STATE.md`](command/STATE.md) with the status and the exact next step.
+2. Write the handoff in [`command/HANDOFF.md`](command/HANDOFF.md): what was done, evidence links, files changed, what is verified, what is NOT verified, open risks, next step.
+3. No handoff means the task is not done.
+
+## Approval gates — stop and ask Omar before
+
+1. Sending any message or email.
+2. Posting anything public.
+3. Paying or buying anything.
+4. Deleting files or data.
+5. Merging to `main`.
+6. Changing agent rules or roles.
+
+Ask in one line: what you will do, why, and what it costs. Wait for a clear yes.
+A yes for one action is not a yes for another action. "Looks good" does not approve a send.
+How to ask, and what counts as evidence: [`command/GUARDRAILS.md`](command/GUARDRAILS.md).
+
+## Anti-hallucination
+
+1. The builder never grades its own work. A different agent verifies. If no second agent exists, Omar verifies in writing; see `GUARDRAILS.md` § 4.
+2. Every claim needs evidence: a live page, a sent copy, test output, a source document, or a commit link.
+3. Separate verified facts from unverified claims in every report.
+4. Never invent dates, prices, balances, deadlines or results. Check the live source, or write `NOT VERIFIED`.
+5. A sent email is verified in the Sent folder, including the recipient header, not only the body.
+
+## Files
+
+File map and rule ownership: [`command/README.md`](command/README.md). Each rule has exactly one owner file.
+
+New agent? Do the start ritual. Do not add a new rule file: this one is the source.
+
+---
 
 ## Travel video reference
 
