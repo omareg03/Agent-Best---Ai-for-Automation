@@ -49,7 +49,8 @@ This is a hard rule. The owner wants one blog.
 
 1. Before you open a post row, open the live URL and confirm it returns 200.
 2. If a second public copy of the site exists, take it offline the same day:
-   unpublish it, then delete it. Keep one host only.
+   unpublish it, then ask the owner to press Delete site in the Sites panel. No
+   agent can delete a site. Keep one host only.
 3. Do not keep a duplicate "for testing". A local `dist/` folder or a `localhost`
    preview is not a public copy. A public URL is.
 4. Record the action in `OMNI_FAIL_LOG.csv` with the check `DUPLICATE SITE` and
@@ -76,13 +77,17 @@ The owner will buy a domain at Namecheap. Do this in order. Do not skip a step.
 4. **Pick one canonical host.** Use the apex (`example.com`) or `www`, not both.
    Set the other one to redirect to it in Render. Do not run two hosts with the
    same content.
-5. **Update the site.** The base URL is in the build, not typed by hand in 60
-   files. Change it once, rebuild, and check:
+5. **Update the site.** The URL is written in full in the `site/` files, not in
+   one build setting. Find every `https://amazing-random-things.onrender.com` in
+   `site/` and replace it with the new URL. Do not edit `dist/` by hand. Rebuild,
+   then check:
    - `canonical` on every page
    - `og:url`, `og:image` and the Twitter tags
    - `BlogPosting`, `BreadcrumbList`, `VideoObject` and `ImageObject` URLs
    - `sitemap.xml`, `robots.txt` and `llms.txt`
    - the blog index, the home page and the feed
+   - a search for `onrender.com` in `dist/` finds no page URL. A link inside a
+     note is not a live URL.
 6. **Keep the old URL working.** The `onrender.com` host must redirect to the new
    domain. Do not leave two hosts that both return 200 for the same post.
 7. **Tell Google.** Add the new domain as a property in Search Console. Keep the
@@ -156,7 +161,8 @@ A post passes only when all of these are true. Use the file and the live URL.
 
 1. The topic is one of the week's live Shorts. The Short URL matches.
 2. Title 50-60 characters, keyword first. Meta description 150-160 characters.
-3. One H1, 8-10 H2s, 1,000-1,500 words, one table, one itinerary, 3-5 FAQs.
+3. One H1, 8-10 H2s, 1,000-1,500 words (800+ when the facts are thin, as
+   `AGENT_010_BLOGGER.md` allows), one table, one itinerary, 3-5 FAQs.
 4. 3-5 real Envato images. Every image shows the right place. Alt text 80-125
    characters. `IMAGE_LOG.csv` has the asset ID, contributor, license and date.
 5. 3-5 sources with URLs. No claim from the `NOT PROVEN` list.

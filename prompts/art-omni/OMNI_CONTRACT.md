@@ -85,7 +85,8 @@ reports in chat and in its own file.
   `BLOG_CALENDAR.csv` has `Owner Now = Blogger` or `Owner Now = Imagery`. The queue
   holds the weekly assignment; the calendar holds the post steps.
 - `Owner Now = -` means closed. The token is the plain role name: `Scout`,
-  `Blogger`, `Imagery` or `Director`. Do not write the agent number.
+  `Blogger`, `Imagery` or `Director`. `Director` means Agent 012. Do not write the agent
+  number.
 
 ## Schedule
 
