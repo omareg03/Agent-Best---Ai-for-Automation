@@ -23,7 +23,7 @@ The rule is by family, not by agent. Omar, 2026-12-10: *"Only ones allow are Eve
 
 A new agent in the Claude or FreeBuff family may write without changing this table. A new agent in any other family is view only until Omar says otherwise.
 
-The **Arena builder** falls under *Everything else*: view only on `arena/*` and everywhere else. Omar confirmed it on 2026-12-10 (`MEMORY.md` M-019). It may read a branch and report. It may not commit, push or delete.
+The **Arena builder** falls under *Everything else*: view only on `arena/*` and everywhere else. Omar confirmed it on 2026-12-10 (`MEMORY.md` M-019). It may read a branch and report. This table counts a commit, a push and a delete as writes, so it may do none of them.
 
 ## Duet — Claude Duet. Confirmed 2026-12-10
 
