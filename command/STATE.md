@@ -30,5 +30,5 @@ It holds one row per task and nothing else. Detail goes in `HANDOFF.md`.
 |---|---|---|---|---|---|---|
 | EAP-001 | Build the Elite Agent Pack (`command/`, `AGENTS.md`, `CLAUDE.md`) | FreeBuff | in_review | Omar reviews the PR and merges it himself | PR not opened yet: no GitHub credential in the build sandbox. Merge is an Omar gate. | 2026-12-10 |
 | EAP-002 | Confirm Duet's exact role in `ROSTER.md` | Omar | done | None. Confirmed 2026-12-10 as Claude Duet, beta, rank 3. Omar can widen or narrow it at any time. | — | 2026-12-10 |
-| EAP-003 | Review Agent #1's open `claude/*` branches and record the facts in `MEMORY.md` | FreeBuff | in_review | Omar: merge `claude/happy-johnson-smwddy` if he accepts the registry re-verify; discard `claude/zealous-ride-ulbyfk` | Merge and delete are Omar gates. | 2026-12-10 |
-| EAP-004 | Write access by family, Everest view only, A.R.T. long-form | FreeBuff | done | None. Omar's rule of 2026-12-10 is in `ROSTER.md` § Write access. | Arena builder status still open. | 2026-12-10 |
+| EAP-003 | Review Agent #1's open `claude/*` branches and record the facts in `MEMORY.md` | FreeBuff | blocked | Push `main` with the merge, then push `elite-agent-pack` | No GitHub credential. The merge `44682cb` is local only. `claude/zealous-ride-ulbyfk` stays unmerged by Omar's decision. | 2026-12-10 |
+| EAP-004 | Write access by family, Everest view only, A.R.T. long-form | FreeBuff | done | None. Arena builder is view only too (`MEMORY.md` M-019). Rules are in `ROSTER.md` § Write access. | — | 2026-12-10 |

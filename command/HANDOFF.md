@@ -41,6 +41,55 @@ Needs Omar:
 
 ---
 
+### H-006 — EAP-003 Arena view only; the safe `claude/*` branch merged
+
+- Date / time: 2026-12-10 20:38 UTC
+- From → To: FreeBuff → Omar
+- Status at hand: `blocked` on the push (snapshot — the live value is `STATE.md`)
+
+Done:
+- Omar confirmed the Arena builder is view only. The family rule now names it, so it needs no new rule.
+- Omar approved the merge of the safe `claude/*` branch. Merged `origin/claude/happy-johnson-smwddy` into local `main` as `44682cb`.
+- Left `claude/zealous-ride-ulbyfk` unmerged, as Omar and M-017 say.
+- Recorded both decisions as M-019 and M-020, and cleared the last blocker on EAP-004.
+
+Files changed:
+- `command/ROSTER.md` — write-access table names the Arena builder; one line below it
+- `command/STATE.md` — EAP-003 blocked on the push; EAP-004 blocker cleared
+- `command/MEMORY.md` — M-019, M-020
+- `command/README.md` — the branch boundary now allows the one approved merge
+- `command/HANDOFF.md` — this entry
+
+Evidence:
+- Omar, 2026-12-10: "Confirm arena to view only, no write."
+- Omar, 2026-12-10: "Two claude branches can be merged the safe one."
+- `git merge --no-ff origin/claude/happy-johnson-smwddy` → exit 0, "Merge made by the 'ort' strategy", `44682cb`, 2 files changed, 210 insertions, 182 deletions
+- `cli registry check` on merged `main` → exit 0, `PASS`
+- `pytest tests -q` on merged `main` → exit 0
+
+Verified:
+- The merge applies to `main` with no conflict, and only two files change: `AI_TOOL_REGISTRY.md` and `registry/tools.json`.
+- The merged tree passes the registry gate and the test suite.
+- No rule file now gives the Arena builder write access. `ROSTER.md` is the only owner of that field.
+- The pack branch is untouched by the merge: it still starts at `25119ab` and carries its 4 commits.
+
+NOT verified:
+- The push. `main` is one merge commit ahead of `origin/main`, and `elite-agent-pack` is not on GitHub. The sandbox has no GitHub credential.
+- The 21 re-verified tool facts against today's live vendor pages. The gate checks shape and staleness, not each price or date. `verified_at` is 2026-12-04.
+- Whether GitHub accepts a direct push to `main`. Branch protection is set on GitHub, not in this clone.
+
+Open risks:
+- If `main` is protected, this merge needs a PR instead of a push. The same commit can open one.
+- The registry facts are 6 days old and will trip the 30-day gate on 2027-01-03.
+
+Exact next step:
+- With `GITHUB_TOKEN` saved: `git push origin main`, then push `elite-agent-pack` and open the pack PR.
+
+Needs Omar:
+- The token only. No other decision is open.
+
+---
+
 ### H-005 — EAP-004 Write access by family; Everest view only; A.R.T. long-form
 
 - Date / time: 2026-12-10 21:40 EST

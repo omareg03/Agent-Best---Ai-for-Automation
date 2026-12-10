@@ -75,4 +75,4 @@ No text or code was copied from these repos. `anthropics/skills` has no licence 
 
 - The pack does not run the video pipeline. The pipeline stays in `scripts/`, `docs/` and `workflows/`.
 - The pack does not add a framework. No ECC, Hermes, DeerFlow, Mem0 or LangGraph code is installed.
-- `arena/*` and `claude/*` branches are historical. Do not merge, rebase or delete them.
+- `arena/*` and `claude/*` branches are not part of the pack. Do not merge, rebase or delete them without Omar's yes in writing. He approved one merge: `claude/happy-johnson-smwddy` on 2026-12-10 (`MEMORY.md` M-020).
