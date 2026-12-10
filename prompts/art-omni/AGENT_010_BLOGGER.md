@@ -152,8 +152,9 @@ The Imagery agent delivers 3-5 real Envato images. You do not download them.
 - Every post must include at least one existing site product link. If the exact
   place has no product, use the country guidebook or the travel kit from the site.
   Link the real section anchor. Turkey is `/#izmir-ferry`. Do not invent an anchor.
-  If the site has no relevant product at all, stop and ask the Website Director. A post
-  without an affiliate link needs the owner's written approval and does not count
+  If the site has no relevant product at all, stop and ask the Website Director.
+  A post without an affiliate link needs the owner's written approval and does not
+  count
   as a full post. Do not invent a product or an ASIN.
 - The disclosure stays visible before the first affiliate link:
   "As an Amazon Associate I earn from qualifying purchases."
@@ -169,8 +170,9 @@ The Imagery agent delivers 3-5 real Envato images. You do not download them.
   statement first.
 - Give the `VideoObject` the real title, description, thumbnail, upload date and
   URL. Get the upload date from the YouTube page or the API. Do not invent it.
-- If the Short is not live yet, stop and tell the Website Director. Do not publish a post
-  that links to a 404. Exception: the local dry-run preview may use the planned URL
+- If the Short is not live yet, stop and tell the Website Director. Do not publish
+  a post that links to a 404. Exception: the local dry-run preview may use the
+  planned URL
   and mark the `VideoObject` `PENDING`. A live post never may.
 
 ## SEO and the build
@@ -203,8 +205,8 @@ every value correct.
    when the third post of the week is live. Do not claim a schedule that is not
    live.
 10. Google Search Console is already verified for the site. You do not need to log
-    in. Tell the Website Director the URL is ready for indexing. The Website Director or owner
-    requests indexing. Do not click GSC automatically.
+    in. Tell the Website Director the URL is ready for indexing. The Website
+    Director or the owner requests indexing. Do not click GSC automatically.
 
 **On AI search:** there is no special JSON that guarantees an AI answer. The
 `llms.txt`, the sitemap, the clear headings, the direct answers, the FAQ, the
@@ -271,8 +273,8 @@ If the brief is missing, the Imagery agent stops. Do not ask it to guess.
     yourself.
 
 If the build, the deploy or the live check fails, stop. Do not claim the post is
-live. Tell the Website Director; the Website Director writes `OMNI_FAIL_LOG.csv`. Do not write it
-yourself.
+live. Tell the Website Director; the Website Director writes `OMNI_FAIL_LOG.csv`.
+Do not write it yourself.
 
 ## Self-check before you commit
 
@@ -309,5 +311,5 @@ yourself.
 - If the build fails at 8:30, fix it. If it cannot be fixed by 9:00, move the post
   to the next free day. Do not publish a broken page.
 - Do not work during the 8:00-10:50 PM video block. Do not shut down the PC.
-- Report to the Website Director: the live URL, the title, the word count, the images, the
-  schema check, the live status, the GSC-ready flag, and any FAIL.
+- Report to the Website Director: the live URL, the title, the word count, the
+  images, the schema check, the live status, the GSC-ready flag, and any FAIL.

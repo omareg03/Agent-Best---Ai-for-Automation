@@ -4,8 +4,9 @@ Version: 10 December 2026, Orlando ET.
 
 Read this file first. Then read your assigned row (or the video status), then the
 source files for the job.
-The video `CONTRACT.md` still governs the channel. If this file and the video
-`CONTRACT.md` disagree, the video `CONTRACT.md` wins.
+The video `CONTRACT.md` still governs the channel. It is in the video project
+folder, not this one. If it is missing, this file stands alone. If this file and
+the video `CONTRACT.md` disagree, the video `CONTRACT.md` wins.
 
 ## What this is
 
@@ -109,8 +110,9 @@ edit them.
   `BLOG_CALENDAR.csv` has `Owner Now = Blogger` or `Owner Now = Imagery`. The queue
   holds the weekly assignment; the calendar holds the post steps.
 - The **Publisher** starts only when `STATUS_SHEET.csv` shows Overseer PASS for the
-  video and the file exists in `Drive > 4. Final`. Agent 013 opens the Metricool
-  draft and writes `SOCIAL_LOG.csv`.
+  video and the file exists in `Drive > 4. Final`. The status file is in the video
+  project, not this folder. If it is missing, the owner's written video list is the
+  gate. Agent 013 opens the Metricool draft and writes `SOCIAL_LOG.csv`.
 - `Owner Now = -` means closed. The token is the plain role name: `Scout`,
   `Blogger`, `Imagery` or `Director`. `Director` means Agent 012. Do not write the
   agent number. The social side has no `Owner Now` token; the video chain status is
@@ -175,26 +177,18 @@ chain wins. Move the blog task one day. The Website Director records the move.
 
 ## The 4 social channels
 
-- Four platforms only: YouTube Shorts, TikTok, Instagram Reels and Facebook Reels.
-  One video, four different metadata sets. No fifth platform. Matrix is not a
-  platform.
-- YouTube Shorts: title under 60 characters, keyword first. The description has the
-  hook, the keyword and the live blog URL. 3 hashtags. The pinned comment.
-- TikTok: caption under 150 characters, hook first. 3-5 hashtags. Loopable.
-- Instagram Reels: caption with the story and a CTA. 5-8 hashtags. Location tag.
-  Cover text 3 words maximum.
-- Facebook Reels: the shareable fact first, readable with the sound off. 2-3
-  hashtags.
-- Each video becomes 4 posts. Use a different minute per platform. Post on the same
-  day: 12:00 PM YouTube, 1:00 PM TikTok, 6:00 PM Instagram, 7:00 PM Facebook, ET.
-- Metricool is the only scheduler. `scripts/upload_metricool.py` makes a DRAFT. Do
-  not publish as Public without the owner's written OK.
-- The link in a caption is the plain live blog URL. Do not add a tracking
-  parameter: the site says no cookies and no tracking.
-- Do not put an Amazon link in a social caption. Send the reader to the blog post,
-  where the disclosure is visible.
-- Do not say "three posts a week" in a caption until Agent 012 confirms that the
-  third post is live.
+The Social Media Director owns the rules for the 4 channels. They are in
+`AGENT_013_SOCIAL_MEDIA_DIRECTOR.md`: the 4 platforms, the post times, the caption
+lengths, the hashtag counts, the link rule and the 12-point gate. Do not copy them
+here. If a rule changes, change it once, in that file.
+
+This contract keeps three rules:
+
+- The caption links the live blog post, or the site home page when no post matches.
+  No tracking parameter: the site says no cookies and no tracking.
+- Only the YouTube description may also carry the site product link, with the
+  disclosure line above it. Use the tag `purefileconve-20`. No Amazon link on
+  TikTok, Instagram or Facebook.
 - A post goes out only after Overseer PASS and the video file exists. A FAIL stops
   the post.
 

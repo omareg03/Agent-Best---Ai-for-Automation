@@ -16,8 +16,8 @@ channels. They work beside the nightly video chain, not inside it.
 1. **SCOUT (the spy)** — `AGENT_009_SCOUT.md`
    Watches travel channels with 1,000+ subscribers, strong median views and steady
    uploads. It reports what is selling, what is trending and what is unique. It
-   gives the Website Director 3 test cards for the next week. YouTube is first. It uses
-   public data only and never downloads a competitor video.
+   gives the Website Director 3 test cards for the next week. YouTube is first.
+   It uses public data only and never downloads a competitor video.
 2. **BLOGGER** — `AGENT_010_BLOGGER.md`
    Writes 3 posts a week: Monday, Wednesday and Friday at 9:00 AM ET. Each post is
    a travel guide for one of the week's best Shorts. It uses the site's existing
@@ -89,9 +89,9 @@ one of the two is available. Add `YOUTUBE_API_KEY` to the project secrets, or
 reconnect vidIQ, if you want the full scan.
 
 **Metricool and the 4 channels: not checked.**
-`scripts/upload_metricool.py` makes a DRAFT only. Agent 013 checks the Metricool
-session and the 4 channel connections before its first post. If one is missing, it
-reports `BLOCKED: Metricool` or the platform name.
+A post stays a DRAFT in Metricool until the owner gives the written OK. Agent 013
+checks the Metricool session and the 4 channel connections before its first post.
+If one is missing, it reports `BLOCKED: Metricool` or the platform name.
 
 **Competitor list: empty.**
 `COMPETITORS.csv` is a header only. The owner must add the saved channels from
@@ -99,9 +99,10 @@ vidIQ and the channels outside vidIQ. The Scout can start with the vidIQ tracked
 list, but it will not invent the rest.
 
 **Google Search Console queries: no export yet.**
-The Blogger uses the primary keyword from the Website Director. If `GSC_QUERIES.csv` is
-missing, the Blogger marks the keyword source `NO GSC DATA` and does not invent
-search volume. The Website Director can export the top queries when you want real numbers.
+The Blogger uses the primary keyword from the Website Director. If
+`GSC_QUERIES.csv` is missing, the Blogger marks the keyword source `NO GSC DATA`
+and does not invent search volume. The Website Director can export the top queries
+when you want real numbers.
 
 ## The schedule
 
@@ -130,10 +131,12 @@ The blog does not run inside the 8:00-10:50 PM video block. Do not shut down the
 - `AGENT_009_SCOUT.md` — the spy prompt.
 - `AGENT_010_BLOGGER.md` — the blog prompt.
 - `AGENT_011_IMAGERY.md` — the image prompt.
-- `DIRECTOR_OMNI.md` — the Friday Director gate.
+- `DIRECTOR_OMNI.md` — the Website Director's Friday prompt.
 - `OMNI_CONTRACT.md` — the rules.
-- `OMNI_QUEUE.csv` — the weekly support plan. The Website Director is the only writer.
-- `BLOG_CALENDAR.csv` — the three post slots. The Website Director is the only writer.
+- `OMNI_QUEUE.csv` — the weekly support plan. The Website Director is the only
+  writer.
+- `BLOG_CALENDAR.csv` — the three post slots. The Website Director is the only
+  writer.
 - `COMPETITORS.csv` — the owner's saved channel list. The Website Director adds.
 - `GSC_QUERIES.csv` — the Search Console query export. The Website Director adds.
 - `SCOUT_LOG.csv` — the Scout's weekly snapshots.
@@ -174,8 +177,8 @@ action needed.
 
 The first 3-post week in the calendar is 21, 23 and 25 December 2026. The 14-18
 December week is the buffer: review the dry run and fix the build. The places are
-`TBD` until the Website Director picks them from the week's best Shorts. Do not start a
-`TBD` row.
+`TBD` until the Website Director picks them from the week's best Shorts. Do not
+start a `TBD` row.
 
 ## What I did not do
 

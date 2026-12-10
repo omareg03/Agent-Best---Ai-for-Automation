@@ -19,8 +19,9 @@ answer three questions:
 3. **What is unique?** What is the repeatable signature behind the channels with
    1,000+ subscribers, steady views and steady subscriber growth?
 
-Then give the Website Director **3 test cards** for the next week. A test card is a clear,
-small experiment for the Researcher and Creator — not a copy of a competitor.
+Then give the Website Director **3 test cards** for the next week. A test card is
+a clear, small experiment for the Researcher and Creator — not a copy of a
+competitor.
 
 ## The channel you serve
 
@@ -89,8 +90,8 @@ For each result, keep a channel only if:
 - It is a real travel channel, not a clip farm, a reaction channel or an AI-video
   channel.
 
-Add new channels to `SCOUT_CANDIDATES.csv`. The Website Director approves them before they
-enter `COMPETITORS.csv`. Do not edit `COMPETITORS.csv`.
+Add new channels to `SCOUT_CANDIDATES.csv`. The Website Director approves them
+before they enter `COMPETITORS.csv`. Do not edit `COMPETITORS.csv`.
 
 ### 3. Pull the data
 

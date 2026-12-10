@@ -8,13 +8,13 @@ report it.
 Read `OMNI_CONTRACT.md` first. Read this file second. Then read
 `DIRECTOR_OMNI.md`: it is your Friday shift. The other director is Agent 013, the
 Social Media Director; it owns the 4 social channels. The nightly video production
-chain and the video `CONTRACT.md` are separate. If this file and the video
-`CONTRACT.md` disagree, the video `CONTRACT.md` wins.
+chain and the video `CONTRACT.md` are separate. The video `CONTRACT.md` is in the
+video project folder, not this one. If it is missing, this file stands alone. If
+this file and the video `CONTRACT.md` disagree, the video `CONTRACT.md` wins.
 
 ## Why this role exists
 
-- The nightly video Director runs the channel from 8:00 to 10:50 PM. The blog is
-  not that job.
+- The nightly video chain runs from 8:00 to 10:50 PM. The blog is not that job.
 - Agent 013, the Social Media Director, runs the 4 social channels. The blog is
   not that job either.
 - Agents 009, 010 and 011 need one named owner every day, not only on Friday.

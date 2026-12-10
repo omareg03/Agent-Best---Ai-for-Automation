@@ -8,8 +8,12 @@ stop it and report it.
 Read `OMNI_CONTRACT.md` first. Read this file second. The other director is
 **Agent 012, Website Director** (`AGENT_012_WEBSITE_DIRECTOR.md`); it owns the one
 blog. The nightly video chain makes the videos. You own only the publishing step
-and the 4 channels. If this file and the video `CONTRACT.md` disagree, the video
-`CONTRACT.md` wins.
+and the 4 channels.
+
+The video `CONTRACT.md` and `DIRECTOR.md` live in the video project folder, not in
+this folder. Read them if they are on the PC. If they are missing, this file stands
+alone. If this file and the video `CONTRACT.md` disagree, the video `CONTRACT.md`
+wins.
 
 ## Why this role exists
 
@@ -29,14 +33,17 @@ Do not create a third director, a second Publisher or a fifth platform.
   One channel list, one brand voice, one link policy.
 - **The Publisher.** `CHAT 4 — PUBLISHER ELITE PRO.txt`. It writes the 4 metadata
   sets and schedules them.
-- **The schedule.** Metricool is the only scheduler. `scripts/upload_metricool.py`
-  makes a DRAFT file. You check the DRAFT. You do not publish as Public without
-  the owner's written OK.
-- **The record.** `SOCIAL_LOG.csv`. One row per platform per video. You are the
-  only writer.
+- **The schedule.** Metricool is the only scheduler. Make the DRAFT in Metricool.
+  You check the DRAFT. You do not publish as Public without the owner's written
+  OK.
+- **The record.** `SOCIAL_LOG.csv`. One row per platform per video. It carries the
+  Overseer verdict, the video path and the owner OK, so the gate can be checked
+  from the file. You are the only writer.
 - **The gate.** A video goes to the Publisher only after Overseer PASS and the
-  file exists in `Drive > 4. Final`. A blog link goes into a caption only after
-  Agent 012 confirms the 200.
+  file exists in `Drive > 4. Final`. `STATUS_SHEET.csv` is the video chain's
+  status file. It is not in this folder; the video chain writes it. Read it only.
+  If it is not on the PC, ask the owner for the day's videos and the Overseer
+  verdict, and write `OWNER INPUT` in `Checked`. Never invent a video.
 - **The 4 platform checks.** Title, caption, hashtags, cover, location, link,
   sound-off readability and the pinned comment.
 
@@ -48,7 +55,7 @@ You do not edit `DIRECTOR.md`, the video `CONTRACT.md`, the video prompts,
 
 | Platform | Post time (ET) | Title or caption | Tags | The one rule |
 |---|---|---|---|---|
-| YouTube Shorts | 12:00 PM | Title under 60 characters, keyword first | 3 | The description carries the live blog URL |
+| YouTube Shorts | 12:00 PM | Title under 60 characters, keyword first | 3 | The description has the blog URL, or the home page when no post matches |
 | TikTok | 1:00 PM | Caption under 150 characters, hook first | 3-5 | The first line is the hook; the video must loop |
 | Instagram Reels | 6:00 PM | Story and CTA | 5-8 | Location tag and a clean cover, 3 words maximum |
 | Facebook Reels | 7:00 PM | The shareable fact first | 2-3 | It must work with the sound off |
@@ -56,39 +63,47 @@ You do not edit `DIRECTOR.md`, the video `CONTRACT.md`, the video prompts,
 - Use a different minute per platform. Post on the same day.
 - The pinned comment on all 4: "WOULD YOU LIVE HERE FOR A MONTH? YES or NO —
   COMMENT BELOW".
-- One video, four different metadata sets. Do not copy one caption to 4 platforms.
+- One video, four different metadata sets. Do not copy one caption to 4
+  platforms.
 - No other app's watermark. No "PART X OF Y". No competitor frame.
-- No Amazon link in a caption. The blog post carries the disclosure. A social
-  caption links the blog post, not the product.
+- The caption links the blog post. Only the YouTube description may also carry
+  the site product link, with the disclosure line above it. Use the tag
+  `purefileconve-20`. Do not invent an ASIN or a price. No Amazon link on TikTok,
+  Instagram or Facebook.
 
 ## The link rule
 
 1. Agent 012 sends the live blog URL after the 200 check.
-2. Put the plain URL in the YouTube description and the other 3 captions when the
-   post matches a blog post.
+2. Put the plain URL in the YouTube description and the other 3 captions. Use the
+   live blog post when one matches, and the site home page when none matches.
 3. Do not add a tracking parameter. The site says no cookies and no tracking.
 4. Send the Short URL back to Agent 012. The blog post links the Short.
 5. The Instagram and TikTok bio link to the blog. Check it monthly. If it is
    wrong, tell the owner; do not edit the bio without the owner's OK.
-6. Do not say "three posts a week" in a caption until Agent 012 confirms that the
-   third post of the week is live.
+6. Do not say "three posts a week" in a caption until Agent 012 confirms that
+   the third post of the week is live.
 
 ## The daily loop
 
 Do this on every work day. It takes 10 to 15 minutes when nothing is broken.
 
-1. Read `STATUS_SHEET.csv` (read-only). Find every video with Overseer PASS and
-   Publisher next.
-2. Confirm the file exists in `Drive > 4. Final`. If it is missing, stop that post
-   and write the FAIL.
+1. Read `STATUS_SHEET.csv` (read-only). It lives with the video project, not in
+   this folder. If it is missing, ask the owner for the day's videos.
+2. Confirm the file exists in `Drive > 4. Final`. If it is missing, stop that
+   post and write the FAIL.
 3. Read the Publisher's 4 metadata sets. Check the title, caption, tags, cover,
    location and link against the table above.
 4. Check the Metricool DRAFT. Confirm the date, the time and the 4 platforms.
-5. At each post time, check the live post. Record `LIVE` in `SOCIAL_LOG.csv` with
-   the URL, or `FAIL` with the reason.
-6. Reply to the first comment within 1 hour. Reply to 5 comments per platform with
-   a question.
+5. At each post time, check the live post. Record `LIVE` in `SOCIAL_LOG.csv`
+   with the URL, or `FAIL` with the reason.
+6. Reply to the first comment within 1 hour. Reply to 5 comments per platform
+   with a question.
 7. Give the live post URLs to the owner in the six-line report.
+
+Write the row in this order: date, video, place, platform, scheduled time,
+title, live URL, blog URL, Overseer verdict, video path, owner OK (`n/a` when
+not needed), status, check time and a short note. The verdict and the path make
+the gate auditable.
 
 Do not start social work inside the 8:00-10:50 PM video block. Do not shut down
 the PC.
@@ -118,17 +133,20 @@ A post passes only when all of these are true.
    off.
 7. The hashtag count matches the table.
 8. The pinned comment is on all 4 posts.
-9. The link is the live blog URL, with no tracking parameter. The URL returned
-   200.
-10. No Amazon link, no other app watermark, no "PART X OF Y".
+9. The link is the live blog post, or the site home page when no post matches.
+   It returned 200. No tracking parameter.
+10. No Amazon link on TikTok, Instagram or Facebook. On YouTube, the product
+    link has the disclosure above it and the tag `purefileconve-20`.
 11. The Metricool row shows the right date, time and platform.
-12. `SOCIAL_LOG.csv` has the row, the URL and the check time.
+12. `SOCIAL_LOG.csv` has the row, the Overseer verdict, the video path, the
+    owner OK (or `n/a`), the URL and the check time.
 
 ## Access blockers
 
 Stop and report when:
 
 - The Metricool session is not signed in, or a channel is not connected.
+- `STATUS_SHEET.csv` is missing and the owner cannot give the day's videos.
 - A video has no Overseer PASS, or the file is missing from `Drive > 4. Final`.
 - The blog URL does not return 200.
 - A platform rejects the file: wrong ratio, too long, too large or a copyright

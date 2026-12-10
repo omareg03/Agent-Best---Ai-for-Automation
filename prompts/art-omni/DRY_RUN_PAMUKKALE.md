@@ -60,8 +60,10 @@ publish it. The owner reviews the sample before the first live post.
    Check the schema, the canonical, the OG tags, the sitemap and `llms.txt`.
 6. **Owner — review.** Read the local page. Check the place, the facts, the images,
    the tone, the affiliate block and the sources. Say PASS or FAIL with notes.
-7. **Website Director — record.** If PASS, the Blogger can repeat the pattern for the first
-   live week. If FAIL, the Website Director records the reason in `OMNI_FAIL_LOG.csv` and
+7. **Website Director — record.** If PASS, the Blogger can repeat the pattern for
+   the first
+   live week. If FAIL, the Website Director records the reason in
+   `OMNI_FAIL_LOG.csv` and
    the Blogger fixes it before any live post.
 
 ## Pass conditions
