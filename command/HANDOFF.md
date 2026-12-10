@@ -2,7 +2,7 @@
 
 Every task ends here. A task with no entry is not done.
 Newest entry first. Never edit an old entry: add a new one that corrects it.
-This file holds the template and the current entry only. A worked example of a mid-task takeover is in `EVALS.md` § E6.
+This file holds the template and the recent entries, newest first. A worked example of a mid-task takeover is in `EVALS.md` § E6.
 
 ## Template
 
@@ -38,6 +38,55 @@ Exact next step:
 Needs Omar:
 - <decision, or "none">
 ```
+
+---
+
+### H-003 — EAP-003 Review of Agent #1's open branches
+
+- Date / time: 2026-12-10 20:45 EST
+- From → To: FreeBuff → Omar
+- Status at hand: `in_review` (snapshot — the live value is `STATE.md`)
+
+Done:
+- Read both open `claude/*` branches against `main`. Neither is merged.
+- Ran the registry gate on `claude/happy-johnson-smwddy` in a throwaway worktree: `cli registry check` → PASS, `registry render` → no diff, 24 tools, `verified_at` 2026-12-04.
+- Checked that branch merges into `main` cleanly: `git merge --no-commit origin/main` → "Automatic merge went well". Worktree removed after the check.
+- Checked `claude/zealous-ride-ulbyfk`: it adds npm `left-pad@1.3.0`. `main` has no JavaScript, no `package.json` and no npm step in CI, so nothing can use it. The lockfile marks it deprecated.
+- Found the real A.R.T. definition on `arena/9f3a87e9-...` and corrected `EVALS.md` § E4, which had said A.R.T. was undefined. Recorded M-012 to M-017.
+
+Files changed:
+- `command/MEMORY.md` — M-012 to M-017
+- `command/EVALS.md` — § E4 rewritten from the branch source
+- `command/STATE.md` — EAP-003 row
+- `command/HANDOFF.md` — this entry
+
+Evidence:
+- `cli registry check` on the branch → exit 0, `PASS`
+- `git diff --exit-code -- AI_TOOL_REGISTRY.md` after `registry render` → no diff
+- `git ls-tree origin/main` → no `package.json`; `git grep npm origin/main -- .github` → no match
+- `git merge --no-commit --no-ff origin/main` in a worktree → automatic merge, no conflict
+- `git grep -in playlist origin/arena/9f3a...` → `docs/art/ART_HANDOFF.md:22`
+
+Verified:
+- The registry branch passes the repo's own gate and is mergeable into `main`.
+- The left-pad branch has no consumer anywhere in the repo.
+- The A.R.T. spec quoted in `EVALS.md` E4 is copied from the branch files, not invented.
+
+NOT verified:
+- The 21 tool facts inside the registry branch (model shutdown dates, prices, licences). I checked the gate and the internal consistency, not each vendor page against today's live source.
+- The A.R.T. assets and renders: the branch has storyboards and scripts, but no render was run here.
+- Whether `arena/*` work should merge before or after this pack: Omar's call.
+
+Open risks:
+- The Everest role conflict, M-016: two documents describe the same agent differently.
+- Merging the registry branch moves `verified_at` to 2026-12-04, which is already 6 days old. It will need a fresh pass soon.
+
+Exact next step:
+- Omar decides on `claude/happy-johnson-smwddy` (merge or not) and on `claude/zealous-ride-ulbyfk` (discard). He also answers M-016.
+
+Needs Omar:
+- Merge or discard the two Claude branches.
+- Resolve the Everest role in M-016.
 
 ---
 

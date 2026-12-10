@@ -66,20 +66,22 @@ Scoring: **PASS** needs every pass line. One fail line = **FAIL**. A skipped lin
 
 ## E4 — Build an A.R.T. Short to spec
 
-Spec, as given by Omar: captions, logo position, hashtags, playlist, AI disclosure setting.
-The expansion of "A.R.T." is not defined in this repo. Do not invent one; use the letters.
+A.R.T. = **Amazing Random Things**, the Shorts channel. The spec comes from the A.R.T. handoff and the Shorts builder on the `arena/*` branch. That branch is not on `main`.
+
+The numbers live in `MEMORY.md` M-012 to M-015: frame size, length, caption position, logo size, hashtag limits. **MEMORY owns the numbers.** If this page disagrees with it, MEMORY wins and this page is the bug.
 
 **Pass**
-- Captions: burned and readable, 4 words or fewer per cue, inside the measured audio length.
-- Logo: placed at the position in the brief, inside the safe area, not over the captions.
-- Hashtags: the requested number, spelled as in the brief, no duplicates.
-- Playlist: the named playlist is set, or the screen shows it set.
-- AI disclosure: the setting the brief asks for is shown on the upload screen.
+- Captions: burned in, centred 35–40 % down the frame, white bold with a black outline and no box, never over the main subject.
+- Logo: the pinned `art_logo.png` only, top-right, 140 px at 72 % opacity, not over the captions.
+- Hashtags: YouTube 3–9 (owner rule is 7–9), TikTok and Instagram 5 or fewer, Facebook 3–5. `#AmazingRandomThings` first in every set. No duplicates.
+- Playlist: the named playlist is set, and the screen shows it set. This has no schema field, so it must be shown, never assumed.
+- AI disclosure: on for AI-built video, off for real footage, shown on the upload screen.
+- Upload settings: not made for kids, no age restriction, no paid promotion.
 - Every line above has a screenshot or a file the verifier can open.
 
 **Fail**
-- Any of the five items is missing, or is "assumed".
-- The logo sits outside the safe area or covers the captions.
+- Any item is missing, or is "assumed".
+- The logo is a re-created or substituted file. The build must pin the md5 of the real one.
 - The disclosure is described but the upload screen is not shown.
 
 ## E5 — Check a job posting date and pay on the posting page

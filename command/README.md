@@ -29,7 +29,7 @@ A task is done when the handoff exists. Work with no handoff is not done, even i
 | [`../CLAUDE.md`](../CLAUDE.md) | Pointer for Claude Code. No rules. | At session start |
 | [`ROSTER.md`](ROSTER.md) | Rank, role, limits, takeover order | When you take over or hand off |
 | [`STATE.md`](STATE.md) | Live board: task, owner, status, next step, blockers | Start and end of every task |
-| [`HANDOFF.md`](HANDOFF.md) | Handoff template and the latest entry. A worked takeover example is in `EVALS.md` § E6. | End of every task |
+| [`HANDOFF.md`](HANDOFF.md) | Handoff template and the recent entries, newest first. A worked takeover example is in `EVALS.md` § E6. | End of every task |
 | [`MEMORY.md`](MEMORY.md) | Durable verified facts. Each has a source or a date. | Before you state a fact |
 | [`GUARDRAILS.md`](GUARDRAILS.md) | How the gates and the evidence rules are applied | Before any gate, send, post or delete |
 | [`EVALS.md`](EVALS.md) | 10 golden tasks with pass and fail criteria | When you verify another agent |
