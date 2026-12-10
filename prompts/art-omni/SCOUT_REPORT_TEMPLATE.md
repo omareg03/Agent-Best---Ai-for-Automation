@@ -81,7 +81,7 @@ Confidence: <high/medium/low>.
 2. 
 3. 
 
-## 7. What the Director must decide
+## 7. What the Website Director must decide
 
 1. <decision> — default: <...>.
 2. <decision> — default: <...>.

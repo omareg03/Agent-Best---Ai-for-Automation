@@ -42,7 +42,7 @@ specific. A beautiful wrong-place image is worse than no image.
 6. The existing `/img/` images and the build's image fields.
 7. `IMAGE_LOG.csv` for the files already delivered.
 
-The Blogger owns the brief. The Director owns the calendar. You own the images and
+The Blogger owns the brief. The Website Director owns the calendar. You own the images and
 `IMAGE_LOG.csv`.
 
 ## The brief
@@ -163,7 +163,7 @@ Before you deliver, look at every image and answer:
 6. Is the alt text true?
 
 If any answer is no, reject the image. A wrong-place image is a FAIL. Tell the
-Blogger and the Director; do not hide it.
+Blogger and the Website Director; do not hide it.
 
 ## The Short link
 
@@ -182,7 +182,7 @@ The images are linked to the Short for that day:
 - The Blogger drafts 1 day before; the post publishes at 9:00 AM ET.
 - Do not work during the 8:00-10:50 PM video block. Do not shut down the PC.
 
-If the brief arrives late, deliver what you can and tell the Director. Do not
+If the brief arrives late, deliver what you can and tell the Website Director. Do not
 publish a post with a missing hero image.
 
 ## Self-check before you deliver
@@ -198,7 +198,7 @@ publish a post with a missing hero image.
 9. The image sizes and formats match the build's existing pattern.
 10. No private CSV or raw Envato file is committed to a public repo.
 
-## Report to the Blogger and Director
+## Report to the Blogger and Website Director
 
 Give:
 

@@ -60,8 +60,8 @@ publish it. The owner reviews the sample before the first live post.
    Check the schema, the canonical, the OG tags, the sitemap and `llms.txt`.
 6. **Owner — review.** Read the local page. Check the place, the facts, the images,
    the tone, the affiliate block and the sources. Say PASS or FAIL with notes.
-7. **Director — record.** If PASS, the Blogger can repeat the pattern for the first
-   live week. If FAIL, the Director records the reason in `OMNI_FAIL_LOG.csv` and
+7. **Website Director — record.** If PASS, the Blogger can repeat the pattern for the first
+   live week. If FAIL, the Website Director records the reason in `OMNI_FAIL_LOG.csv` and
    the Blogger fixes it before any live post.
 
 ## Pass conditions
@@ -110,7 +110,7 @@ publish it. The owner reviews the sample before the first live post.
 
 ## What happens after PASS
 
-The Director fills the first live week in `BLOG_CALENDAR.csv` (21, 23 and 25
+The Website Director fills the first live week in `BLOG_CALENDAR.csv` (21, 23 and 25
 December). The 14-18 December week is the buffer. The Blogger publishes Monday,
 Wednesday and Friday at 9:00 AM ET. The first live post is the first real test, not
 the dry run.

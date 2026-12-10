@@ -1,4 +1,4 @@
-# A.R.T. ART OMNI — three support agents and the Website Director
+# A.R.T. ART OMNI — three web agents and two directors
 
 Prepared: 10 December 2026, Orlando ET.
 Folder: `C:\Users\oegar\Downloads\ART OMNI AGENT PROMPTS`.
@@ -7,15 +7,16 @@ Blog repo: `art-blog` (local; publish as `omareg03/art-blog`). The old
 `omareg03/art-picks` still builds the live site; retire it after the switch. See
 `REPO_MOVE.md`.
 
-This folder adds three agents and a Website Director to the A.R.T. channel. They work beside the nightly
-video chain, not inside it. The Director stays the head.
+This folder adds three web agents and two directors to the A.R.T. channel: a
+Website Director for the blog and a Social Media Director for the four social
+channels. They work beside the nightly video chain, not inside it.
 
 ## The three agents
 
 1. **SCOUT (the spy)** — `AGENT_009_SCOUT.md`
    Watches travel channels with 1,000+ subscribers, strong median views and steady
    uploads. It reports what is selling, what is trending and what is unique. It
-   gives the Director 3 test cards for the next week. YouTube is first. It uses
+   gives the Website Director 3 test cards for the next week. YouTube is first. It uses
    public data only and never downloads a competitor video.
 2. **BLOGGER** — `AGENT_010_BLOGGER.md`
    Writes 3 posts a week: Monday, Wednesday and Friday at 9:00 AM ET. Each post is
@@ -29,8 +30,15 @@ video chain, not inside it. The Director stays the head.
 
 Agents 009-011 report to **Agent 012, Website Director**, every day
 (`AGENT_012_WEBSITE_DIRECTOR.md`). On Friday it uses `DIRECTOR_OMNI.md` in a
-separate chat for the topic pick and the review. The nightly video Director prompt
-is unchanged.
+separate chat for the topic pick and the review.
+
+**Agent 013, Social Media Director** (`AGENT_013_SOCIAL_MEDIA_DIRECTOR.md`) owns
+YouTube Shorts, TikTok, Instagram Reels and Facebook Reels. The Publisher reports
+to it. It schedules in Metricool and keeps `SOCIAL_LOG.csv`. The two directors
+hand off two links: the live blog URL goes to social, and the Short URL goes to
+the blog.
+
+The nightly video production chain is unchanged.
 
 Read `OMNI_CONTRACT.md` first. It holds the rules, the schedule, the single-writer
 table and the quality gate.
@@ -80,17 +88,25 @@ YouTube Data API key is not set on the PC. The Scout marks the gaps `NO DATA` un
 one of the two is available. Add `YOUTUBE_API_KEY` to the project secrets, or
 reconnect vidIQ, if you want the full scan.
 
+**Metricool and the 4 channels: not checked.**
+`scripts/upload_metricool.py` makes a DRAFT only. Agent 013 checks the Metricool
+session and the 4 channel connections before its first post. If one is missing, it
+reports `BLOCKED: Metricool` or the platform name.
+
 **Competitor list: empty.**
 `COMPETITORS.csv` is a header only. The owner must add the saved channels from
 vidIQ and the channels outside vidIQ. The Scout can start with the vidIQ tracked
 list, but it will not invent the rest.
 
 **Google Search Console queries: no export yet.**
-The Blogger uses the primary keyword from the Director. If `GSC_QUERIES.csv` is
+The Blogger uses the primary keyword from the Website Director. If `GSC_QUERIES.csv` is
 missing, the Blogger marks the keyword source `NO GSC DATA` and does not invent
-search volume. The Director can export the top queries when you want real numbers.
+search volume. The Website Director can export the top queries when you want real numbers.
 
 ## The schedule
+
+`Director` in the table means the Website Director. The social rows name the
+Social Director.
 
 | When | Owner | Work |
 |---|---|---|
@@ -103,6 +119,9 @@ search volume. The Director can export the top queries when you want real number
 | Mon / Wed / Fri 9:00 AM | Blogger | Live URL, images and schema check |
 | Friday 12:00 PM | Director | Pick the 3 topics; open the calendar |
 | Friday 4:00 PM | Director | OMNI review; next week's calendar |
+| Every work day, 10:00 AM | Social Director | Plan the day's posts; check the video and the blog link |
+| 12:15 / 1:15 / 6:15 / 7:15 PM | Social Director | Check each platform after its post |
+| Friday 5:00 PM | Social Director | Social review; next week's plan |
 
 The blog does not run inside the 8:00-10:50 PM video block. Do not shut down the PC.
 
@@ -113,12 +132,12 @@ The blog does not run inside the 8:00-10:50 PM video block. Do not shut down the
 - `AGENT_011_IMAGERY.md` — the image prompt.
 - `DIRECTOR_OMNI.md` — the Friday Director gate.
 - `OMNI_CONTRACT.md` — the rules.
-- `OMNI_QUEUE.csv` — the weekly support plan. The Director is the only writer.
-- `BLOG_CALENDAR.csv` — the three post slots. The Director is the only writer.
-- `COMPETITORS.csv` — the owner's saved channel list. The Director adds.
-- `GSC_QUERIES.csv` — the Search Console query export. The Director adds.
+- `OMNI_QUEUE.csv` — the weekly support plan. The Website Director is the only writer.
+- `BLOG_CALENDAR.csv` — the three post slots. The Website Director is the only writer.
+- `COMPETITORS.csv` — the owner's saved channel list. The Website Director adds.
+- `GSC_QUERIES.csv` — the Search Console query export. The Website Director adds.
 - `SCOUT_LOG.csv` — the Scout's weekly snapshots.
-- `SCOUT_CANDIDATES.csv` — discovered channels for the Director to approve.
+- `SCOUT_CANDIDATES.csv` — discovered channels for the Website Director to approve.
 - `SCOUT_REPORT_TEMPLATE.md` — the one-page report shape.
 - `BLOG_BRIEF_TEMPLATE.md` — the Blogger's image brief.
 - `BLOG_LOG.csv` — the published-post record.
@@ -126,6 +145,9 @@ The blog does not run inside the 8:00-10:50 PM video block. Do not shut down the
 - `OMNI_FAIL_LOG.csv` — the support-agent FAIL and override record.
 - `REPO_MOVE.md` — the new `art-blog` repo and the Render switch.
 - `DRY_RUN_PAMUKKALE.md` — the first test.
+- `AGENT_013_SOCIAL_MEDIA_DIRECTOR.md` — the social director prompt.
+- `SOCIAL_LOG.csv` — the social post record. The Social Media Director is the only
+  writer.
 
 Quote fields that contain commas. Use UTF-8. Do not add a row to a file you do not
 own.
@@ -144,24 +166,26 @@ action needed.
    pack. The dry-run brief row is open for the Blogger. The Blogger writes the
    brief; the Imagery gets 3-5 real images (target 5); the Blogger writes one post
    and builds it locally. Do not publish. You review the sample.
-5. **Fix what the dry run shows.** Then the Director opens the first 3-post week
-   (21, 23 and 25 December) in `BLOG_CALENDAR.csv` and the blog goes live Monday,
-   Wednesday and Friday. The 14-18 December week is the buffer.
+5. **Fix what the dry run shows.** Then the Website Director opens the first
+   3-post week (21, 23 and 25 December) in `BLOG_CALENDAR.csv` and the blog goes
+   live Monday, Wednesday and Friday. The 14-18 December week is the buffer.
+6. **Check the social side.** Agent 013 checks the Metricool session, the 4
+   channels and `Drive > 4. Final` before it schedules the first post.
 
 The first 3-post week in the calendar is 21, 23 and 25 December 2026. The 14-18
 December week is the buffer: review the dry run and fix the build. The places are
-`TBD` until the Director picks them from the week's best Shorts. Do not start a
+`TBD` until the Website Director picks them from the week's best Shorts. Do not start a
 `TBD` row.
 
 ## What I did not do
 
 - I did not push to GitHub. The private blog repo is not signed in.
+- I did not schedule or publish a social post.
 - I did not publish a blog post. The dry run is ready, not live.
 - I downloaded one Envato test photo to prove access. I did not build the
   Pamukkale image set.
 - I did not change the original `A.R.T_Agent_Handbook` folder or the QA v2 folder.
-- I did not change Metricool, the 12 posts a day, the video prompts or the live
-  site.
+- I did not change the video prompts, the video chain or the live site.
 - I did not add Matrix. It is not a fifth platform in the contract.
 - I did not invent competitor numbers, search volume, affiliate links or licenses.
 
