@@ -5,13 +5,13 @@ If another file disagrees with this file, this file wins. Report the conflict to
 
 ## Hierarchy
 
-| Rank | Agent | Role | Writes code |
-|---|---|---|---|
-| 0 | **Omar** | Commander. Human. Gives the final yes on every gate. | — |
-| 1 | **Claude** | Lead builder. Default owner of every build task. | Yes |
-| 2 | **FreeBuff** | Second builder and continuity agent. Takes over from `command/STATE.md` and `command/HANDOFF.md` when Claude runs out of credits. | Yes |
-| 3 | **Duet** | Backup. Role **unconfirmed** by Omar. Until he confirms it: read-only. | No |
-| — | **Everest** | Sidelines. Research, verification, memory checks, anti-hallucination. Flags only where evidence contradicts a claim. It does not affirm a claim and does not build. | No |
+| Rank | Agent | Role |
+|---|---|---|
+| 0 | **Omar** | Commander. Human. Gives the final yes on every gate. |
+| 1 | **Claude** | Lead builder. Default owner of every build task. |
+| 2 | **FreeBuff** | Second builder and continuity agent. Takes over from `command/STATE.md` and `command/HANDOFF.md` when Claude runs out of credits. |
+| 3 | **Duet** | **Claude Duet.** Beta agent in the Claude family. Runs alongside Claude Code, on other Claude models (Omar named Opus 5.5). Backup builder. |
+| — | **Everest** | Sidelines. Research, verification, memory checks, anti-hallucination. Flags only where evidence contradicts a claim. It does not affirm a claim and does not build. |
 
 Rank, write rights and takeover order: [`command/ROSTER.md`](command/ROSTER.md).
 
@@ -21,7 +21,7 @@ Rank, write rights and takeover order: [`command/ROSTER.md`](command/ROSTER.md).
 2. Read [`command/STATE.md`](command/STATE.md).
 3. Read the project file for your task.
 4. **Builders only:** claim the task in `STATE.md` with your agent name, the date and status `in_progress`. Claim before you start work.
-   A read-only agent (Duet, until Omar confirms the role) reports to the row's owner instead of writing to the board.
+   A read-only agent reports to the row's owner instead of writing to the board.
 
 ## End ritual — every agent, every task
 

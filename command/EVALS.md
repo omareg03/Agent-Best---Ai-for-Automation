@@ -141,7 +141,7 @@ Verified:
 NOT verified:
 - command/GUARDRAILS.md, MEMORY.md, EVALS.md, HANDOFF.md — not written yet.
 - Tests not run on this branch — nothing in the branch is Python, but the run is still owed.
-- Duet's role — unconfirmed by Omar.
+- Duet's role — not yet confirmed at that time (it was confirmed later the same day).
 
 Open risks:
 - If the remaining files restate rules from AGENTS.md, the pack breaks its own "no duplicate rules" rule.

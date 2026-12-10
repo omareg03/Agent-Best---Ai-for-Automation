@@ -8,17 +8,16 @@ The role text lives in [`../AGENTS.md`](../AGENTS.md) § Hierarchy. This table a
 | 0 | **Omar** | — | Yes, he is the only one who does | Never takes a build task |
 | 1 | **Claude** | Yes | No, until he approves that exact action | First choice for every task |
 | 2 | **FreeBuff** | Yes | No, until he approves that exact action | Claude runs out of credits, or Omar assigns the task |
-| 3 | **Duet** | **No, read-only** | No | Only after Omar writes Duet's role in this table |
+| 3 | **Duet** | Yes, beta | No, until he approves that exact action | Rank 3: after Claude and FreeBuff. Omar decides when it is used. |
 | — | **Everest** | No | No | Never takes a build task |
 
-## Duet — status: UNCONFIRMED
+## Duet — Claude Duet. Confirmed 2026-12-10
 
-Omar named Duet as a backup agent but has not confirmed the exact role.
-Until he does:
+Omar confirmed the name, the family and the beta status. His words are quoted in `MEMORY.md` M-009, and that row is the source.
 
-- Duet reads and reports. It does not write files, does not update `STATE.md`, does not send.
-- Nobody writes a role for Duet here. A guessed role is a false fact in the repo.
-- To confirm: Omar adds one line to the table above and says the date.
+- Builder-class, so it may write files, under every gate in `../AGENTS.md`.
+- Beta adds no trust: a different agent verifies before a row is `done`.
+- Rank 3, after Claude and FreeBuff, because that is the order Omar listed. When exactly it is used is his call.
 
 ## Limits that apply to every builder
 
@@ -30,7 +29,7 @@ Until he does:
 ## Takeover order
 
 ```text
-Claude  →  FreeBuff  →  Duet (only when confirmed)  →  Omar decides
+Claude  →  FreeBuff  →  Duet  →  Omar decides
 ```
 
 ## When you take over

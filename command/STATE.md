@@ -29,5 +29,5 @@ It holds one row per task and nothing else. Detail goes in `HANDOFF.md`.
 | ID | Task | Owner | Status | Next step | Blockers | Updated |
 |---|---|---|---|---|---|---|
 | EAP-001 | Build the Elite Agent Pack (`command/`, `AGENTS.md`, `CLAUDE.md`) | FreeBuff | in_review | Omar reviews the PR and merges it himself | PR not opened yet: no GitHub credential in the build sandbox. Merge is an Omar gate. | 2026-12-10 |
-| EAP-002 | Confirm Duet's exact role in `ROSTER.md` | Omar | todo | Add one line to the roster table with the date | Needs Omar's decision | 2026-12-10 |
+| EAP-002 | Confirm Duet's exact role in `ROSTER.md` | Omar | done | None. Confirmed 2026-12-10 as Claude Duet, beta, rank 3. Omar can widen or narrow it at any time. | — | 2026-12-10 |
 | EAP-003 | Review Agent #1's open `claude/*` branches and record the facts in `MEMORY.md` | FreeBuff | in_review | Omar: merge `claude/happy-johnson-smwddy` if he accepts the registry re-verify; discard `claude/zealous-ride-ulbyfk` | Merge and delete are Omar gates. Everest role conflict in M-016 is unresolved. | 2026-12-10 |

@@ -41,6 +41,47 @@ Needs Omar:
 
 ---
 
+### H-004 — EAP-002 Duet's role confirmed; Fable noted
+
+- Date / time: 2026-12-10 21:10 EST
+- From → To: FreeBuff → Omar
+- Status at hand: `done` (snapshot — the live value is `STATE.md`)
+
+Done:
+- Omar answered the open question: Duet is Claude Duet, a beta Claude agent that runs alongside Claude Code on a different Claude model.
+- Updated the hierarchy row in `AGENTS.md`, the roster table and the Duet section in `ROSTER.md`, the board row EAP-002, and memory row M-009.
+- Recorded Fable as a model Omar will use later. It is not an agent, so it is not in the roster.
+
+Files changed:
+- `AGENTS.md` — Duet row, and one line removed from the start ritual
+- `command/ROSTER.md` — Duet row, Duet section
+- `command/MEMORY.md` — M-009 corrected, M-018 added
+- `command/STATE.md` — EAP-002 set to `done`
+- `command/HANDOFF.md` — this entry
+
+Evidence:
+- Omar, 2026-12-10, verbatim: "Duet is a beta agent with Claude so it's Claude Duet, Claude Code, and the different models they use Opus 5.5 and so on."
+
+Verified:
+- No file places Duet in a pending or read-only state. The old wording is gone from every file.
+- `AGENTS.md` no longer has a write-rights column, so `ROSTER.md` is the only owner of that field.
+
+NOT verified:
+- Duet's write rights. Omar did not state them. They are inferred from the Claude family being builders, and the inference is labelled in `MEMORY.md` M-009.
+- Whether Duet is used before or after FreeBuff. The rank order is Omar's; the trigger is his call.
+- The model name against a vendor page.
+
+Open risks:
+- Duet is beta. It gets no extra trust: a different agent still verifies before a row is `done`.
+
+Exact next step:
+- None for Duet. The PR still needs a GitHub credential.
+
+Needs Omar:
+- Merge or discard the two `claude/*` branches, and resolve the Everest conflict in M-016.
+
+---
+
 ### H-003 — EAP-003 Review of Agent #1's open branches
 
 - Date / time: 2026-12-10 20:45 EST
