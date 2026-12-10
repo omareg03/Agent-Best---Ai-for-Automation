@@ -7,7 +7,7 @@ Blog repo: `art-blog` (local; publish as `omareg03/art-blog`). The old
 `omareg03/art-picks` still builds the live site; retire it after the switch. See
 `REPO_MOVE.md`.
 
-This folder adds three agents to the A.R.T. channel. They work beside the nightly
+This folder adds three agents and a Website Director to the A.R.T. channel. They work beside the nightly
 video chain, not inside it. The Director stays the head.
 
 ## The three agents

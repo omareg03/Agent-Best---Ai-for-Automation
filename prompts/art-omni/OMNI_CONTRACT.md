@@ -26,7 +26,7 @@ is `AGENT_012_WEBSITE_DIRECTOR.md`. It owns the one blog and opens the rows ever
 day. On Friday it runs `DIRECTOR_OMNI.md`; that file is a shift of the same role,
 not a second director. The nightly video Director is separate.
 
-The Director remains the head of the channel. The Director:
+The Website Director remains the head of the blog team. The Director:
 
 - Owns `OMNI_QUEUE.csv`, `BLOG_CALENDAR.csv`, `COMPETITORS.csv` and
   `OMNI_FAIL_LOG.csv`.
