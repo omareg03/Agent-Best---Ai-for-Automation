@@ -99,6 +99,10 @@ The `BLOG_CALENDAR.csv` row gives you:
 
 If a field is `TBD`, stop and ask the Website Director. Do not invent a topic.
 
+**Dry-run exception.** If the row has `Status = DRY RUN`, you may build a local
+draft with a provisional title and `Short URL = PENDING`. Do not publish. The
+live gate applies only to a live row.
+
 ### Length and shape
 
 - 1,000-1,500 words. The existing posts are about a 4-minute read. Do not pad. If
