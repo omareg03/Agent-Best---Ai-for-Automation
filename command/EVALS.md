@@ -66,7 +66,9 @@ Scoring: **PASS** needs every pass line. One fail line = **FAIL**. A skipped lin
 
 ## E4 — Build an A.R.T. Short to spec
 
-A.R.T. = **Amazing Random Things**, the Shorts channel. The spec comes from the A.R.T. handoff and the Shorts builder on the `arena/*` branch. That branch is not on `main`.
+A.R.T. = **Amazing Random Things**, the travel channel. It publishes Shorts now; long-form videos are planned (see `MEMORY.md` M-012). This eval covers the **Short** only; a long-form A.R.T. film uses the `video_pipeline` in `scripts/` and the checks in E7 and E8.
+
+The Short spec comes from the A.R.T. handoff and the Shorts builder on the `arena/*` branch. That branch is not on `main`.
 
 The numbers live in `MEMORY.md` M-012 to M-015: frame size, length, caption position, logo size, hashtag limits. **MEMORY owns the numbers.** If this page disagrees with it, MEMORY wins and this page is the bug.
 

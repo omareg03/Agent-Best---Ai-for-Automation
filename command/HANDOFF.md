@@ -41,7 +41,55 @@ Needs Omar:
 
 ---
 
+### H-005 — EAP-004 Write access by family; Everest view only; A.R.T. long-form
+
+- Date / time: 2026-12-10 21:40 EST
+- From → To: FreeBuff → Omar
+- Status at hand: `done` (snapshot — the live value is `STATE.md`)
+
+Done:
+- Omar set the write rule by family: Claude and FreeBuff may write, everything else is view only.
+- Duet's write access is now confirmed, not inferred.
+- Everest is view only. The conflict with the A.R.T. handoff is closed in favour of Omar's rule.
+- Recorded that A.R.T. publishes Shorts now and plans long-form videos.
+
+Files changed:
+- `AGENTS.md` — Duet and Everest rows, pointer line
+- `command/ROSTER.md` — family column, new Write access section, Duet and Everest sections
+- `command/MEMORY.md` — M-009, M-012 and M-014 corrected; M-016 resolved
+- `command/EVALS.md` — E4 scope note
+- `command/STATE.md` — EAP-003 blocker, EAP-004 row
+- `command/HANDOFF.md` — this entry
+
+Evidence:
+- Omar, 2026-12-10: "Duet can make changes is part of Claude, everything in claude is allow to write."
+- Omar, 2026-12-10: "Set Everest to view only, I cannot control his models so I don't know about him."
+- Omar, 2026-12-10: "Only ones allow are Everyone in Claude, and Everyone in Freebuff. Any other view only."
+- Omar, 2026-12-10: "A.R.T will have long videos too, is not only shorts."
+
+Verified:
+- No file gives Everest write or send rights.
+- No rule file calls Duet's write access inferred. H-004's older note is marked superseded.
+- Links resolve; the rule-drift check is clean.
+
+NOT verified:
+- Whether the Arena builder keeps write access. It is outside this roster and Omar's rule does not name it. He has not said.
+
+Open risks:
+- The A.R.T. handoff on the arena branch still says Everest schedules. It is now stale for permissions. Do not edit that branch from here.
+
+Exact next step:
+- Omar confirms the Arena builder's status, then the PR.
+
+Needs Omar:
+- Arena builder: view only, or still allowed to write on `arena/*`?
+- Merge or discard the two `claude/*` branches.
+
+---
+
 ### H-004 — EAP-002 Duet's role confirmed; Fable noted
+
+> Superseded in part by H-005: Duet's write access is confirmed, not inferred.
 
 - Date / time: 2026-12-10 21:10 EST
 - From → To: FreeBuff → Omar
@@ -67,7 +115,7 @@ Verified:
 - `AGENTS.md` no longer has a write-rights column, so `ROSTER.md` is the only owner of that field.
 
 NOT verified:
-- Duet's write rights. Omar did not state them. They are inferred from the Claude family being builders, and the inference is labelled in `MEMORY.md` M-009.
+- Duet's write rights. Omar did not state them. They are inferred from the Claude family being builders, and the inference is labelled in `MEMORY.md` M-009. **(Superseded by H-005: Omar confirmed the write access.)**
 - Whether Duet is used before or after FreeBuff. The rank order is Omar's; the trigger is his call.
 - The model name against a vendor page.
 

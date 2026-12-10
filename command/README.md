@@ -27,7 +27,7 @@ A task is done when the handoff exists. Work with no handoff is not done, even i
 |---|---|---|
 | [`../AGENTS.md`](../AGENTS.md) | Master rules: hierarchy, rituals, gates, anti-hallucination | First, every task |
 | [`../CLAUDE.md`](../CLAUDE.md) | Pointer for Claude Code. No rules. | At session start |
-| [`ROSTER.md`](ROSTER.md) | Rank, role, limits, takeover order | When you take over or hand off |
+| [`ROSTER.md`](ROSTER.md) | Rank, family, write access, takeover order | When you take over or hand off |
 | [`STATE.md`](STATE.md) | Live board: task, owner, status, next step, blockers | Start and end of every task |
 | [`HANDOFF.md`](HANDOFF.md) | Handoff template and the recent entries, newest first. A worked takeover example is in `EVALS.md` § E6. | End of every task |
 | [`MEMORY.md`](MEMORY.md) | Durable verified facts. Each has a source or a date. | Before you state a fact |

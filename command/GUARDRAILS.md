@@ -58,6 +58,7 @@ If the NOT VERIFIED list is empty, say so on purpose. An empty list you did not 
 - A different agent runs the check and signs the `done` status in `STATE.md`.
 - Everest may verify only where it did not help build. Claude may verify FreeBuff's work, and FreeBuff may verify Claude's.
 - A verifier that finds a problem writes it in `HANDOFF.md`. It does not silently fix the builder's file.
+- A view-only agent can check work and report the result, but it cannot sign the row: only an agent that may write updates `STATE.md`. Everest is view only, so its check is evidence, not a signature.
 
 **Solo exception.** If no second agent is available, Omar verifies in writing. Record his words verbatim in the handoff, and mark the row `done — verified by Omar`. Do not mark your own work `done` without that line.
 

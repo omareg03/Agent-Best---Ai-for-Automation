@@ -11,9 +11,9 @@ If another file disagrees with this file, this file wins. Report the conflict to
 | 1 | **Claude** | Lead builder. Default owner of every build task. |
 | 2 | **FreeBuff** | Second builder and continuity agent. Takes over from `command/STATE.md` and `command/HANDOFF.md` when Claude runs out of credits. |
 | 3 | **Duet** | **Claude Duet.** Beta agent in the Claude family. Runs alongside Claude Code, on other Claude models (Omar named Opus 5.5). Backup builder. |
-| — | **Everest** | Sidelines. Research, verification, memory checks, anti-hallucination. Flags only where evidence contradicts a claim. It does not affirm a claim and does not build. |
+| — | **Everest** | Sidelines. **View only.** Research, verification, memory checks, anti-hallucination. Flags only where evidence contradicts a claim. It does not affirm a claim, does not write and does not post. |
 
-Rank, write rights and takeover order: [`command/ROSTER.md`](command/ROSTER.md).
+Write access, rank and takeover order: [`command/ROSTER.md`](command/ROSTER.md).
 
 ## Start ritual — every agent, every task
 
