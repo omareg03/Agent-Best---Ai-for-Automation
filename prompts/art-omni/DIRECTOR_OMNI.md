@@ -167,8 +167,8 @@ post.
 
 Stop and report if:
 
-- The blog repo `omareg03/art-blog` is missing or returns 404, or `gh auth status`
-  is not signed in. The old `art-picks` repo is retired.
+- The blog repo `omareg03/art-picks` is missing or returns 404, or `gh auth status`
+  is not signed in. It is the only blog repo.
 - The Envato Elements session is not signed in.
 - The Scout has no competitor list and no vidIQ data.
 - The YouTube API key is missing and the vidIQ data is not enough.

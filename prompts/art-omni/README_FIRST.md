@@ -3,9 +3,8 @@
 Prepared: 10 December 2026, Orlando ET.
 Folder: `C:\Users\oegar\Downloads\ART OMNI AGENT PROMPTS`.
 GitHub copy: `omareg03/Agent-Best---Ai-for-Automation`, `prompts/art-omni/`.
-Blog repo: `art-blog` (local; publish as `omareg03/art-blog`). The old
-`omareg03/art-picks` still builds the live site; retire it after the switch. See
-`REPO_MOVE.md`.
+Blog repo: `omareg03/art-picks` (private). Render builds the live site from it.
+It is the only blog repo. See `REPO_MOVE.md`.
 
 This folder adds three web agents and two directors to the A.R.T. channel: a
 Website Director for the blog and a Social Media Director for the four social
@@ -54,27 +53,16 @@ YouTube channel was connected to Search Console on 4 December 2026. The emails f
 `sc-noreply@google.com` confirm both.
 
 **Render: works.**
-Service `amazing-random-things`, static site, repo `omareg03/art-picks` (until the
-switch to `art-blog`), branch `main`, build `python3 build.py`, publish `dist`, URL
+Service `amazing-random-things`, static site, repo `omareg03/art-picks`, branch
+`main`, build `python3 build.py`, publish `dist`, URL
 `https://amazing-random-things.onrender.com`. The live blog has 3 posts:
 Rio de Janeiro, fish farms, and the Sydney Opera House roof tiles.
 
-**GitHub: blocked.**
-The blog repo `omareg03/art-picks` is private. The PC's `gh` is not signed in:
-`gh auth status` says "You are not logged into any GitHub hosts." The page for
-`https://github.com/omareg03/art-picks` shows "Page not found." A `git clone`
-stops at the sign-in prompt, and there is no saved clone on the PC. The public
-"Best Agents AI" repo `omareg03/Agent-Best---Ai-for-Automation` is visible. I did
-not push the prompts and I did not publish a post. A new private source repo is
-ready in the workspace as `art-blog`. It holds the full live site and a build that
-passes. It is not on GitHub yet.
-
-To unblock, do one of these on the PC:
-- Sign in to GitHub as `omareg03` in Chrome, then run `gh auth login`.
-- Or save a fine-grained token in Freebuff under Settings → Project settings →
-  Secrets as `GITHUB_TOKEN`, with access to create `art-blog` (Contents:
-  read/write) and to `Agent-Best---Ai-for-Automation` (Contents: read/write, if you
-  want the prompt copy pushed). Do not paste the token in chat.
+**GitHub: works.**
+The PC's `gh` is signed in as `omareg03` (keyring; scopes `repo`, `workflow`,
+`gist`, `read:org`). The blog repo `omareg03/art-picks` is private, branch
+`main`. It is cloned on the PC at `C:\Users\oegar\art-picks`. Do not save a
+token. See `REPO_MOVE.md`.
 
 **Envato: works.**
 The PC's browser is signed in to Envato Elements. The sidebar shows the owner and
@@ -146,7 +134,7 @@ The blog does not run inside the 8:00-10:50 PM video block. Do not shut down the
 - `BLOG_LOG.csv` — the published-post record.
 - `IMAGE_LOG.csv` — the image license and place record.
 - `OMNI_FAIL_LOG.csv` — the support-agent FAIL and override record.
-- `REPO_MOVE.md` — the new `art-blog` repo and the Render switch.
+- `REPO_MOVE.md` — the one blog repo, the build and the Render settings.
 - `DRY_RUN_PAMUKKALE.md` — the first test.
 - `AGENT_013_SOCIAL_MEDIA_DIRECTOR.md` — the social director prompt.
 - `SOCIAL_LOG.csv` — the social post record. The Social Media Director is the only

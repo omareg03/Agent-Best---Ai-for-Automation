@@ -22,8 +22,9 @@ specific. A beautiful wrong-place image is worse than no image.
 
 - Site: `https://amazing-random-things.onrender.com`.
 - Blog: `https://amazing-random-things.onrender.com/blog/`.
-- Repo: `omareg03/art-blog` (private), branch `main`. Image paths are under
-  `site/img/<slug>/`. See `REPO_MOVE.md`.
+- Repo: `omareg03/art-picks` (private), branch `main`.
+  Image source files go in `static/img/<place>/`. The build copies them to
+  `img/<place>/`. See `REPO_MOVE.md`.
 - Image folder pattern: `img/<slug>/`. The existing posts use
   `img/rio-de-janeiro/`, `img/fish-farms/`, `img/sydney-opera-house/`.
 - The existing pattern is a 1600-pixel WebP for the page and a 1200-pixel JPEG for

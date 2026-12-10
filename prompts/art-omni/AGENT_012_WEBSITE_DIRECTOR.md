@@ -82,9 +82,8 @@ The owner will buy a domain at Namecheap. Do this in order. Do not skip a step.
 4. **Pick one canonical host.** Use the apex (`example.com`) or `www`, not both.
    Set the other one to redirect to it in Render. Do not run two hosts with the
    same content.
-5. **Update the site.** The URL is written in full in the `site/` files, not in
-   one build setting. Find every `https://amazing-random-things.onrender.com` in
-   `site/` and replace it with the new URL. Do not edit `dist/` by hand. Rebuild,
+5. **Update the site.** The address comes from `RENDER_EXTERNAL_URL`, or from
+   `SITE_URL` in the build. Set it in Render. Do not edit `dist/` by hand. Rebuild,
    then check:
    - `canonical` on every page
    - `og:url`, `og:image` and the Twitter tags
@@ -111,12 +110,11 @@ not announce a domain that does not answer.
 
 ## The blog repo
 
-- The source repo is `omareg03/art-blog`, private, branch `main`.
-- The old `omareg03/art-picks` still builds the live site until the Render switch.
-  It is not retired until the switch is done and checked. See `REPO_MOVE.md`.
-- If `art-blog` is not on GitHub, or `gh auth status` is not signed in, the
+- The source repo is `omareg03/art-picks`, private, branch `main`.
+- This repo builds the live site. There is no Render switch. See `REPO_MOVE.md`.
+- If `gh auth status` is not signed in, the
   Blogger can do the dry run locally and cannot publish. Report
-  `BLOCKED: GitHub access to omareg03/art-blog`.
+  `BLOCKED: GitHub access to omareg03/art-picks`.
 - Do not publish from the Render dashboard by hand. A commit to `main` deploys.
 - Do not edit `dist/` and do not create a second build system.
 
@@ -193,7 +191,7 @@ owner's written OK and a reason. The FAIL stays on record.
 Stop and report when:
 
 - The live URL is not 200, or the build fails.
-- `art-blog` is missing or `gh auth status` is not signed in.
+- `gh auth status` is not signed in.
 - The Envato Elements session is not signed in.
 - The Scout has no competitor list and no vidIQ data.
 - The YouTube API key is missing and the vidIQ data is not enough.

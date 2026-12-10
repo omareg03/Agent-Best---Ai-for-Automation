@@ -261,9 +261,9 @@ The social gate is the 12-point gate in `AGENT_013_SOCIAL_MEDIA_DIRECTOR.md`.
 
 ## Inputs the owner must provide
 
-1. GitHub access to the private blog repo `omareg03/art-blog` (contents:
-   read/write), or a signed-in `gh` session on the PC. The old
-   `omareg03/art-picks` repo is retired. See `REPO_MOVE.md`.
+1. GitHub access to the private blog repo `omareg03/art-picks` (contents:
+   read/write), or a signed-in `gh` session on the PC. It is the only blog
+   repo. See `REPO_MOVE.md`.
 2. The saved competitor list as `COMPETITORS.csv`. The vidIQ tracked list is a
    start; the channels outside vidIQ must be added by hand.
 3. A YouTube Data API key, saved as `YOUTUBE_API_KEY` in the project secrets. If it

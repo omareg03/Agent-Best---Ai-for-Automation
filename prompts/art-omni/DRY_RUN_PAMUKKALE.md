@@ -34,8 +34,8 @@ publish it. The owner reviews the sample before the first live post.
 - The Pamukkale research pack.
 - The Pamukkale Short URL and public metadata.
 - The Envato Elements account on the PC.
-- The blog repo `omareg03/art-blog` and GitHub access, or the local `art-blog`
-  folder until the repo is published.
+- The blog repo `omareg03/art-picks` and GitHub access. The PC clone is at
+  `C:\Users\oegar\art-picks`.
 - The site's existing Amazon picks and the disclosure.
 - `BLOG_CALENDAR.csv` row `2026-12-11 / DRY RUN / pamukkale`.
 - `IMAGE_LOG.csv`.

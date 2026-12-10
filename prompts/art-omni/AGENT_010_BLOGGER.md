@@ -25,8 +25,7 @@ quote it.
 
 - URL: `https://amazing-random-things.onrender.com`.
 - Blog: `https://amazing-random-things.onrender.com/blog/`.
-- Repo: `omareg03/art-blog` (private), branch `main`. Until it is on GitHub,
-  work from the local `art-blog` folder. See `REPO_MOVE.md`.
+- Repo: `omareg03/art-picks` (private), branch `main`. See `REPO_MOVE.md`.
 - Build: `python3 build.py`. Publish path: `dist`. Render auto-deploys on a commit
   to `main`.
 - Existing posts:
@@ -67,16 +66,16 @@ On the first run, before you write a word:
 
 1. Confirm GitHub access. `gh auth status` must show the account, or the repo must
    clone with the project's `GITHUB_TOKEN`. If the repo returns 404 or asks for a
-   password, stop and report `BLOCKED: GitHub access to omareg03/art-blog`.
-   Exception: for the local dry run only, work from the local `art-blog` folder and
+   password, stop and report `BLOCKED: GitHub access to omareg03/art-picks`.
+   Exception: for the local dry run only, work from the local `art-picks` folder and
    skip this check.
-2. Clone `omareg03/art-blog`, or open the local `art-blog` folder for the dry run.
+2. Clone `omareg03/art-picks`, or open the local `art-picks` folder for the dry run.
    Read `build.py`, `README.md` and one existing post.
    Find:
-   - The post folder: `site/blog/<slug>/index.html`.
+   - The post source: `content/posts/YYYY-MM-DD-slug.md`.
    - The shared head and JSON-LD pattern in an existing post.
-   - The image folder: `site/img/<slug>/`.
-   - The handmade `sitemap.xml`, `llms.txt` and `blog/feed.xml`.
+   - The image folder: `static/img/<place>/`.
+   - The generated `sitemap.xml`, `llms.txt` and `blog/feed.xml`: `build.py` writes them.
    - The build command and the output path: `python3 build.py` -> `dist/`.
 3. Run `python3 build.py`. It must pass before you change anything.
 4. Serve `dist` locally and open the existing Rio post. Compare the built head with
@@ -202,8 +201,8 @@ every value correct.
    and the post URL.
 7. Validate the JSON-LD with a JSON parser. The build checks that the files exist;
    it does not validate the JSON.
-8. Edit `site/sitemap.xml` and `site/llms.txt` so both have the new post. Do not
-   edit `dist`.
+8. The build writes `sitemap.xml`, `llms.txt` and `blog/feed.xml` from the
+   posts. Do not edit them by hand. Do not edit `dist`.
 9. The `llms.txt` intro currently says "one post a week." The blog index says "one
    place from the channel each week." Change both to "three posts a week" only
    when the third post of the week is live. Do not claim a schedule that is not
