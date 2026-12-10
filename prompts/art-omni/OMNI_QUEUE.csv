@@ -1,0 +1,18 @@
+Week,Date,Day,Agent,Task,Slug,Owner Now,Deadline,Status,Notes
+2026-W50,2026-12-11,Fri,Director,Confirm the dry-run scope and the first live week (21/23/25 Dec),-,Director,2026-12-11 12:00 PM,PLANNED,The 14-18 Dec week is the buffer
+2026-W50,2026-12-11,Fri,Blogger,Write BLOG_BRIEF_pamukkale for the dry run,pamukkale,Blogger,2026-12-11 5:00 PM,PLANNED,Dry run only; no live publish; open
+2026-W50,2026-12-12,Sat,Imagery,Deliver 3-5 Pamukkale images (target 5) and IMAGE_LOG rows,pamukkale,-,2026-12-12 5:00 PM,PLANNED,Dry run; opens after the brief; Envato access confirmed
+2026-W50,2026-12-13,Sun,Blogger,Build the Pamukkale dry-run post locally,pamukkale,-,2026-12-13 5:00 PM,PLANNED,No live publish; local preview
+2026-W51,2026-12-14,Mon,Scout,Weekly competitor report,scout-2026-12-14,-,2026-12-14 8:00 AM,PLANNED,"YouTube first; 1,000+ subs; faceless priority"
+2026-W51,2026-12-14,Mon,Director,Read the Scout report and choose the week's 3 test cards,-,Director,2026-12-14 8:15 AM,PLANNED,Open the test rows in the Weekly List
+2026-W51,2026-12-14,Mon,Director,Buffer week: review the dry run and fix the build,-,Director,2026-12-18 12:00 PM,PLANNED,No live post on 14/16/18 Dec
+2026-W51,2026-12-18,Fri,Director,Pick 3 topics for 21-25 Dec and open the BLOG_CALENDAR rows,-,Director,2026-12-18 12:00 PM,PLANNED,After the dry-run PASS
+2026-W51,2026-12-18,Fri,Director,OMNI review of the dry run and the first live week prep,-,Director,2026-12-18 4:00 PM,PLANNED,Record FAILs; open the image rows
+2026-W52,2026-12-19,Sat,Imagery,Image set for the 21 Dec post,TBD,-,2026-12-19 5:00 PM,PLANNED,BLOG_CALENDAR slot 1
+2026-W52,2026-12-21,Mon,Scout,Weekly competitor report,scout-2026-12-21,-,2026-12-21 8:00 AM,PLANNED,Test results at 7 days
+2026-W52,2026-12-21,Mon,Imagery,Image set for the 23 Dec post,TBD,-,2026-12-21 5:00 PM,PLANNED,BLOG_CALENDAR slot 2
+2026-W52,2026-12-21,Mon,Blogger,Publish post 1,TBD,-,2026-12-21 9:00 AM,PLANNED,Director fills the place and opens the row
+2026-W52,2026-12-23,Wed,Imagery,Image set for the 25 Dec post,TBD,-,2026-12-23 5:00 PM,PLANNED,BLOG_CALENDAR slot 3
+2026-W52,2026-12-23,Wed,Blogger,Publish post 2,TBD,-,2026-12-23 9:00 AM,PLANNED,Director fills the place and opens the row
+2026-W52,2026-12-25,Fri,Blogger,Publish post 3,TBD,-,2026-12-25 9:00 AM,PLANNED,Director fills the place and opens the row
+2026-W52,2026-12-25,Fri,Director,OMNI review: 3 live posts; schema; images; links; next week,-,Director,2026-12-25 4:00 PM,PLANNED,Record FAILs; open the next BLOG_CALENDAR
