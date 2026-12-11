@@ -16,6 +16,15 @@ every role first; Freebuff only while Claude is out of credit.
 - Say "unsolved", "alleged" or "suspected" where the record does; never
   present a theory as fact or accuse a living person of a crime.
 
+## YouTube compliance
+The owner wants no problems with YouTube. Every upload:
+- Sets the AI (altered or synthetic content) disclosure to YES.
+- Has no graphic gore or violence, and nothing that shows how to commit a crime.
+- Uses fictional AI faces, never a real person's likeness.
+- Uses only music and sound effects the owner has a licence for (his Envato
+  downloads), and no other channel's footage.
+- Is not made for kids, and keeps titles and thumbnails honest to the video.
+
 ## People on screen
 - AI faces are allowed, but changed so they do not look like the real people.
   Never a lookalike of a real victim, suspect or witness.
@@ -24,6 +33,10 @@ every role first; Freebuff only while Claude is out of credit.
 
 ## Style
 - Cinematic, dark, Nolan-like direction. A hook in the first 2 seconds.
+- Each Short is built from several short AI video clips cut together, not
+  animated still images.
+- Transitions between clips, with a glow effect now and then (not on every
+  cut).
 - Short: aim for 35-50 seconds; never over 60. The channel's best Shorts ran
   38-57 seconds (see `PERFORMANCE_NOTES.md`).
 - Narrator: one deep, male, American voice for every video. If the narration
@@ -38,8 +51,11 @@ every role first; Freebuff only while Claude is out of credit.
 - Music: suspenseful or trending tracks downloaded from Envato. Do not use
   Envato's AI music generator: it spends the owner's credits.
 - Every Short ends on the owner's Silent Evidence subscribe and logo outro.
-- The channel watermark is on every Short (this holds for all the owner's
-  channels).
+- Watermark: the owner's animated "moving camera" Silent Evidence watermark
+  (not the main logo), as on the channel's last videos. It is on every Short.
+  PENDING ASSET: the file is on the owner's PC; its location is not known yet.
+  Until it is found, the Creator asks the owner for it and does not swap in
+  the main logo.
 - 9:16 vertical, 1080x1920.
 
 ## Tools and money
