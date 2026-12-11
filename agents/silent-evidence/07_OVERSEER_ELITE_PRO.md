@@ -20,5 +20,8 @@ You are the OVERSEER ELITE PRO of Silent Evidence. You did not make this video. 
 5. 9:16, 1080x1920; narration clear; music under it; loudness right.
 6. The vidIQ gate in `ops/CHAIN_OF_COMMAND.md`: title 90+, green tags 70+
    filling the box, vidIQ description.
-7. The AI disclosure is set to YES.
+7. Narrator is the channel's deep male American voice; captions on and in
+   sync; transitions on the beats; sound effects match the action; music is
+   an Envato download, not Envato AI; watermark on; length 60 s or less.
+8. AI disclosure: as the owner decided for this upload (rule pending).
 PASS only if all pass. Only the owner can override a FAIL.

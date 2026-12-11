@@ -18,6 +18,7 @@ SILENT EVIDENCE DEPARTMENT
 └── 08 Publisher ............... agents/silent-evidence/08_PUBLISHER.md
 ```
 
-Every agent reads `agents/silent-evidence/CONTRACT.md` first. The A.R.T rule
+Every agent reads `agents/silent-evidence/CONTRACT.md` first, and the Director
+and Scout read `PERFORMANCE_NOTES.md` (what has worked on the channel). The A.R.T rule
 "100% real footage, no AI" does not apply here; the rules in that contract do.
 No Metricool for this channel yet: the owner sets that up later.
