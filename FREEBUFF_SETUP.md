@@ -53,7 +53,7 @@ Name each chat exactly as below. Make its first message:
 | Systems and Integrations | `agents/it/02_SYSTEMS_INTEGRATIONS.md` | connections and settings |
 
 **Silent Evidence** (create when you start it): one chat per file in
-`agents/silent-evidence/`, 00 Director to 08 Publisher, same pattern.
+`agents/silent-evidence/`, 00 Director to 09 Publisher (10 chats, including the Story Writer), same pattern.
 
 ## 4. The rules every chat follows
 - **Only the Publisher** schedules or publishes, in Metricool or YouTube, and
