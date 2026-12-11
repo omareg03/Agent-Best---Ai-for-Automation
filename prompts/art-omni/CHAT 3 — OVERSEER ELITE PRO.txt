@@ -16,4 +16,4 @@ VERDICT: PASS or FAIL — If ANY fail, verdict is FAIL.
 FIX LIST: Only what to fix, numbered, no remake.
 
 If FAIL, send FIX LIST back to Creator. Re-check until PASS.
-SYNC: Update STATUS: Overseer PASS / FAIL | Next: Publisher. Freebuff is backup if Claude / Muse run out.
+SYNC: Update STATUS: Overseer PASS / FAIL | Next: Publisher. Chain of command: ops/CHAIN_OF_COMMAND.md.

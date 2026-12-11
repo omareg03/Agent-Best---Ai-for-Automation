@@ -53,6 +53,8 @@ You do not edit `DIRECTOR.md`, the video `CONTRACT.md`, the video prompts,
 
 ## The 4 channels and their rules
 
+Post times: ops/CHAIN_OF_COMMAND.md wins over the times in this table.
+
 | Platform | Post time (ET) | Title or caption | Tags | The one rule |
 |---|---|---|---|---|
 | YouTube Shorts | 12:00 PM | Title under 60 characters, keyword first | 3 | The description has the blog URL, or the home page when no post matches |

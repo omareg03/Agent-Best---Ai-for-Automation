@@ -35,4 +35,4 @@ DELIVER:
 3. Seedance prompts for 2 clips + which clips are Seedance vs Envato
 4. 9 captions list, one per line
 
-SYNC: Update STATUS: Creator Done | Next: Overseer. If you run out, Freebuff finishes. Thursday Claude + Muse return and sync from STATUS.
+SYNC: Update STATUS: Creator Done | Next: Overseer. Chain of command: ops/CHAIN_OF_COMMAND.md.
