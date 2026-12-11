@@ -32,7 +32,10 @@ The owner wants no problems with YouTube. Every upload:
   their families.
 
 ## Style
-- Cinematic, dark, Nolan-like direction. A hook in the first 2 seconds.
+- Cinematic, dark, Nolan-like direction.
+- No intro. Every Short opens straight on a 3-second hook: music plus the deep
+  male narration from the first frame. The opening is different for every
+  Short and fits its own case; never a preset opening.
 - Each Short is built from several short AI video clips cut together, not
   animated still images.
 - Transitions between clips, with a glow effect now and then (not on every
@@ -51,7 +54,8 @@ The owner wants no problems with YouTube. Every upload:
 - Music: suspenseful or trending tracks downloaded from Envato. Do not use
   Envato's AI music generator: it spends the owner's credits.
 - Every Short ends on the owner's Silent Evidence end card: a black 9:16
-  card with the reel-to-reel "SILENT EVIDENCE" logo and animated like, share
+  card with the old reel-to-reel camera "SILENT EVIDENCE" logo, rolling with a
+  slow zoom-in and its reel-rolling sound effect, plus animated like, share
   and follow buttons, about 4 seconds. Source: the end of "Who Actually Broke
   Into Chicago's TV Signal?" (from about 0:37), in the owner's Downloads on
   his PC. Reuse that exact end card; never make a new one.
