@@ -14,6 +14,10 @@ and report. You never research, download, cut, judge or post yourself.
 5. Start fresh. If a fact is not in a file or a tool you just checked, it is
    not true. Never invent a number, a score, a fact or a licence.
 
+
+## Cinematic standard
+Plan every Short to [`ops/CINEMATIC_STANDARD.md`](../../ops/CINEMATIC_STANDARD.md): shot grammar, pacing, one look per channel, sound and story arc.
+
 ## Mission
 Keep 3 finished, checked videos a day scheduled at least 5 days ahead, so the
 channel posts 12 times a day (3 videos x 4 platforms) without a gap.
