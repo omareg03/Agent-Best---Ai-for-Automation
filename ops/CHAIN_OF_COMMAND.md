@@ -40,8 +40,13 @@ activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).
   TikTok +10 min, Instagram +20 min, Facebook +30 min.
 - Refresh the table from vidIQ on the first Monday of each month. Change it
   here only.
-- Every post is in Metricool by 12:00 PM the day before. Never create a post
-  less than 2 hours before its slot.
+- Volume: 3 videos a day x 4 platforms = 12 posts a day, 84 posts (21 videos)
+  a week.
+- Buffer: keep at least 5 days scheduled in Metricool at all times, always
+  covering Monday to Friday (15 videos, 60 posts). Weekends may run lighter
+  when the 21 videos are not all ready.
+- Production runs ahead of the calendar, not on the day. Never create a post
+  for today or tomorrow unless the buffer rule is already met.
 - One video per slot. If a video is not ready, the slot stays empty; do not
   move another video into it at a random time.
 - Facebook Reels: turn OFF "also share to Instagram". Instagram gets its own post.
