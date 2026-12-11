@@ -22,19 +22,31 @@ Handover rule:
 
 ## The one posting schedule (Orlando, America/New_York)
 
-| Slot | YouTube Short | TikTok, Instagram Reel, Facebook Reel |
-|---|---|---|
-| 1 | 2:45 PM | same day, 2:50 / 2:55 / 3:00 PM |
-| 2 | 5:45 PM | 5:50 / 5:55 / 6:00 PM |
-| 3 | 8:45 PM | 8:50 / 8:55 / 9:00 PM |
+YouTube is the mother channel. Its times come from vidIQ: the hours when the
+A.R.T subscribers are most active, per day of the week (vidIQ subscriber
+activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).
 
-- Mon-Fri, up to 3 Shorts a day. (OWNER: confirm 3 a day and the days.)
+| Day | YouTube slot 1 | Slot 2 | Slot 3 |
+|---|---|---|---|
+| Monday | 8:00 AM | 4:00 PM | 7:00 PM |
+| Tuesday | 9:00 AM | 1:00 PM | 7:00 PM |
+| Wednesday | 9:00 AM | 4:00 PM | 7:00 PM |
+| Thursday | 11:00 AM | 2:00 PM | 6:00 PM |
+| Friday | 10:00 AM | 4:00 PM | 9:00 PM |
+| Saturday | 9:00 AM | 12:00 PM | 6:00 PM |
+| Sunday | 8:00 AM | 11:00 AM | 7:00 PM |
+
+- TikTok, Instagram and Facebook post the same video after YouTube:
+  TikTok +10 min, Instagram +20 min, Facebook +30 min.
+- Refresh the table from vidIQ on the first Monday of each month. Change it
+  here only.
 - Every post is in Metricool by 12:00 PM the day before. Never create a post
   less than 2 hours before its slot.
-- One video per slot. Never two videos in the same hour.
+- One video per slot. If a video is not ready, the slot stays empty; do not
+  move another video into it at a random time.
 - Facebook Reels: turn OFF "also share to Instagram". Instagram gets its own post.
-- The 8:00-10:50 PM build block on the PC must not block slot 3: posts are
-  already in Metricool, so nothing has to run at 8:45 PM.
+- Posts are already in Metricool, so the 8:00-10:50 PM build block on the PC
+  does not stop the evening slots.
 
 ## Where everything lives
 
