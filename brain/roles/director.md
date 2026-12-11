@@ -6,8 +6,8 @@
 ## Prompts: two directors, one per department
 | Prompt | Owns |
 |---|---|
-| [`../../agents/social-media/00_VIDEO_DIRECTOR.md`](../../agents/social-media/00_VIDEO_DIRECTOR.md) | The Social Media department: 3 Shorts a day, 5 days ahead |
-| [`../../agents/blog/00_BLOG_DIRECTOR.md`](../../agents/blog/00_BLOG_DIRECTOR.md) | The Blog department: 3 posts a week |
+| [`../../agents/claude-division/social-media/00_VIDEO_DIRECTOR.md`](../../agents/claude-division/social-media/00_VIDEO_DIRECTOR.md) | The Social Media department: 3 Shorts a day, 5 days ahead |
+| [`../../agents/claude-division/blog/00_BLOG_DIRECTOR.md`](../../agents/claude-division/blog/00_BLOG_DIRECTOR.md) | The Blog department: 3 posts a week |
 
 Both read [`../../agents/CONTRACT.md`](../../agents/CONTRACT.md). The older `prompts/art-omni/` and PC `DIRECTOR.md`/`CONTRACT.md` are reference only; where they differ, `agents/` and `ops/CHAIN_OF_COMMAND.md` win.
 

@@ -4,7 +4,7 @@
 **Job:** Picks the next real places for A.R.T. that can win on all 4 platforms, with a hook fact and footage search terms for each.
 
 ## Prompt
-- [`../../agents/social-media/01_RESEARCHER.md`](../../agents/social-media/01_RESEARCHER.md)
+- [`../../agents/claude-division/social-media/01_RESEARCHER.md`](../../agents/claude-division/social-media/01_RESEARCHER.md)
 
 ## Must
 - Real places only. No repeats of the used list or the channel history.

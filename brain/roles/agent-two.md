@@ -8,7 +8,7 @@
 - [`../../ops/CHAIN_OF_COMMAND.md`](../../ops/CHAIN_OF_COMMAND.md) § Handover rule.
 
 ## Prompt
-- [`../../agents/BACKUP_FREEBUFF.md`](../../agents/BACKUP_FREEBUFF.md)
+- [`../../agents/freebuff-division/BACKUP_FREEBUFF.md`](../../agents/freebuff-division/BACKUP_FREEBUFF.md)
 
 ## Taking over
 1. Confirm Claude is out of credit. If not, do not take over.

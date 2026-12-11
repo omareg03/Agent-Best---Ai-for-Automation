@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts import brain_up
 
 ROOT = Path(__file__).resolve().parents[1]
-BRAIN_FILES = [ROOT / "AGENTS.md", ROOT / "CLAUDE.md", ROOT / "GEMINI.md", *sorted((ROOT / "brain").rglob("*.md"))]
+BRAIN_FILES = [ROOT / "AGENTS.md", ROOT / "CLAUDE.md", *sorted((ROOT / "brain").rglob("*.md"))]
 ROLE_NAMES = {"agent-one", "agent-two", "ultron", "director", "researcher", "scout", "editor", "uploader"}
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 SECRET = re.compile(

@@ -22,7 +22,40 @@ Handover rule:
 3. Only the agent named in the last line of `ops/ACTIVE_AGENT.txt` may create,
    change or delete a post in Metricool. Anyone else stops and reports.
 
+## Where instructions come from (GitHub only)
+- Agent instructions, rules and the second brain come **only** from this
+  repo's `main` branch on GitHub
+  (`https://github.com/omareg03/Agent-Best---Ai-for-Automation`).
+- Every agent runs `git pull` on `main` before each job, so it works from the
+  latest rules.
+- Files on the owner's desktop are **never** a source of instructions. That
+  includes the old Arena AI-made `A.R.T_Agent_Handbook` in Downloads and
+  anything in the `FREE AI AGENTS` folder.
+- If a local file and the repo disagree, the repo wins.
+- The PC is only a workspace: downloads, editing and rendering.
+- Useful parts of the old Arena handbook can be moved into this repo later,
+  through a reviewed pull request. Until then, nothing from it is used.
+
+## Who may change this repo
+- Only **Claude-division** and **Freebuff-division** agents may pull, write,
+  change files, commit, push or open pull requests here. Claude is rank 1;
+  Freebuff works only while `ops/ACTIVE_AGENT.txt` says `freebuff`.
+- Every other tool or agent (Arena AI, Gemini, Everest, Copilot and any tool
+  not named above) is **read-only**: it may read and report, nothing more.
+- When the channels start earning money, Claude becomes the full-time agent.
+- **Sign your work.** Every commit, log line and report says who did it:
+  `Claude` or `Freebuff`. Claude sessions are titled `Claude - <task>`;
+  Freebuff projects are named `Freebuff - <Department>`.
+- Prompts live in `agents/claude-division/` (edit here) and
+  `agents/freebuff-division/` (a synced copy).
+
 ## The one posting schedule (Orlando, America/New_York)
+
+> **Dec 11, 2026: one-time manual override.** Tonight's 7:00 PM and 8:45 PM
+> A.R.T slots were set by Omar by hand, for today only. Starting **Dec 12**,
+> the fixed morning, evening and night vidIQ schedule below applies to both
+> A.R.T and Silent Evidence, once each channel is running correctly. Silent
+> Evidence's own times come from its vidIQ data when it starts.
 
 YouTube is the mother channel. Its times come from vidIQ: the hours when the
 A.R.T subscribers are most active, per day of the week (vidIQ subscriber
@@ -77,6 +110,22 @@ busiest hour inside that window for that weekday (morning 6-11 AM, evening
 - Posts are already in Metricool, so the 8:00-10:50 PM build block on the PC
   does not stop the evening slots.
 
+## Growth rule (every brand, every platform)
+Applies to A.R.T, Silent Evidence and My Frenchies N' Friends (rule only; that
+channel stays empty and paused until Omar says otherwise), on YouTube,
+Instagram, TikTok and Facebook. The goal is channels that grow and monetize.
+1. **No repeats.** Before building, check the channel's past posts and skip
+   any place, topic or title already used.
+2. **Study what wins.** The Scout studies competitors' winning Shorts and Reels
+   on each platform: the hook, the first seconds, length, pace, transitions,
+   sound and effects, and the angle. Those findings and vidIQ trends feed
+   every build.
+3. **Amplify what works.** Repeat and build on the patterns that already work
+   on our own channels and on competitors', adapted to each platform. Use the
+   pattern, never the content: no copied video, title, script or thumbnail.
+4. **Judge each platform on its own.** What wins on TikTok may not win on
+   YouTube. Measure and adjust each platform by its own results.
+
 ## The vidIQ gate and YouTube upload checklist (every Short)
 
 A post that fails any line is not scheduled. Fix it first.
@@ -127,13 +176,13 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 | Old times file | Google Drive `BEST_TIMES.csv` is retired: post times live only in this file |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
-| Role prompts | repo `agents/` (Social Media, Blog and IT departments; Silent Evidence paused); `brain/roles/` says which agent plays each |
+| Role prompts | repo `agents/claude-division/` (Freebuff runs the synced copy in `agents/freebuff-division/`): Social Media, Blog, IT, Silent Evidence; `brain/roles/` says which agent plays each |
 | Second brain | repo `brain/`, start at `brain/START_HERE.md` |
 
 ## The post rules (from the owner)
 
 - These post rules are for A.R.T. Silent Evidence has its own rules in
-  `agents/silent-evidence/CONTRACT.md` (AI scenes allowed, AI disclosure on).
+  `agents/claude-division/silent-evidence/CONTRACT.md` (AI scenes allowed, AI disclosure on).
 - Every channel's Shorts carry that channel's watermark.
 - Every Short meets `ops/CINEMATIC_STANDARD.md`; the Overseer fails anything
   below it.

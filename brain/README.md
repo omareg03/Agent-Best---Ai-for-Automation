@@ -26,7 +26,7 @@ A task is done when the handoff exists. Work with no handoff is not done, even i
 | File | Holds | Read it |
 |---|---|---|
 | [`../AGENTS.md`](../AGENTS.md) | Master rules: hierarchy, rituals, gates, anti-hallucination | First, every task |
-| [`../CLAUDE.md`](../CLAUDE.md), [`../GEMINI.md`](../GEMINI.md) | Pointers for Claude and Gemini. No rules. | At session start |
+| [`../CLAUDE.md`](../CLAUDE.md) | Pointer for Claude. No rules. | At session start |
 | [`START_HERE.md`](START_HERE.md) | The map: reading order, rule owners, the roles. No rules. | First, before `AGENTS.md` |
 | [`roles/`](roles/) | One file per role: Agent One, Agent Two, Ultron, Director, Researcher, Scout, Editor, Uploader | When you take a role |
 | [`../ops/CHAIN_OF_COMMAND.md`](../ops/CHAIN_OF_COMMAND.md) | Who acts on the channel, slots, buffer, vidIQ gate | Before any post or schedule |
