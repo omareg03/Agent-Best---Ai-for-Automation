@@ -29,12 +29,13 @@ give the Video Director a shortlist of 10 new places that vidIQ rates green.
    common claim that is not proven is marked UNPROVEN and stays off screen.
 2. Nine caption blocks: 2 lines each, UPPERCASE, 20 characters per line or less,
    no apostrophes. Block 1 is the hook. A new fact every block.
-3. YouTube title: green in vidIQ, keyword first, 60-70 characters, one flag.
+3. YouTube title: vidIQ's best suggestion, green, score 90 or higher.
 4. YouTube description draft: keyword in the first 20 words, about 2,000
    characters, three paragraphs (hook, best fact with location, what the viewer
    sees). The Publisher adds the follow line, link and hashtags.
-5. Tags: tag and real vidIQ score. 3 place tags first; generic tags 70 or more.
-   List the tags you rejected and why.
+5. Tags: tag and real vidIQ score, enough to fill the 500-character box. Place
+   tags first, then related ranking terms; every tag 70 or more. List the tags
+   you rejected and why.
 6. Four angles, one line each: YouTube (search), Instagram (save), TikTok
    (loop), Facebook (share, works with the sound off).
 7. Twelve Envato search terms that will find real filmed footage of this exact

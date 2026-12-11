@@ -40,21 +40,20 @@ Orlando, America/New_York, 12-hour format. The post times are in
 - Metricool publishes from its own server. No PC is needed at post time.
 
 ## vidIQ gate (YouTube)
-- Title green in vidIQ, keyword first, 60-70 characters, one flag emoji.
-- Keyword or SEO score 70 or higher. Every generic tag scores 70 or higher;
-  place tags (place, city, country, landmark) stay even when lower.
-- Tags: 3 place tags first, then generic tags, 490-500 characters total,
-  lowercase, no duplicates.
-- Description 2,000-4,000 characters: keyword in the first 20 words, best fact,
-  what the viewer sees, follow line, Travel Picks link, a question, hashtags.
+The full checklist is in `ops/CHAIN_OF_COMMAND.md`. In short:
+- Title: vidIQ's best suggestion, green, score 90 or higher, keyword first.
+- Description: vidIQ's suggested description, plus the Travel Picks link and
+  hashtags.
+- Tags: the whole box filled (490-500 characters), every tag green and 70 or
+  higher, place tags first, then related ranking terms. No duplicates.
+- Thumbnail: the best frame from the video. Playlist always set.
 - A post that fails any line is not scheduled.
 
 ## YouTube fields (no blank field)
-Public, scheduled at the slot; Short; Travel & Events; English (US); not made
-for kids; age restriction no; paid promotion no; altered content no (real
-footage); comments on; like count shown; embedding on; Standard license; remix
-allowed; notify subscribers on; playlist Travel Shorts; recording date;
-location.
+Public, scheduled at the slot; Short; Travel & Events; English; not made for
+kids; no age restriction; paid promotion No; altered or synthetic content No;
+automatic chapters, places and concepts on; playlist set; location; comments
+on; embedding on; publish to subscriptions feed; notify subscribers on.
 
 ## Other platforms
 - Instagram 600-900 characters, 5-8 hashtags. TikTok 150-300, 3-5 hashtags.

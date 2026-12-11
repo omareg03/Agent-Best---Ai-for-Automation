@@ -29,16 +29,19 @@ Video
 10. Envato music, not a repeat in MUSIC_LOG.
 11. 12 clips in the folder, all in the clip log with Envato URLs.
 vidIQ and YouTube text
-12. Title green in vidIQ, keyword first, 60-70 characters.
-13. Keyword or SEO score 70 or higher; every generic tag 70 or higher.
-14. Tags: 3 place tags first, 490-500 characters, lowercase, no duplicates.
-15. Description 2,000+ characters, keyword in the first 20 words.
+12. Title is vidIQ's best suggestion, green, score 90 or higher.
+13. Every tag green, score 70 or higher; none lower.
+14. Tag box filled, 490-500 characters, place tags first, related ranking
+    terms after, no duplicates.
+15. Description is vidIQ's suggestion, with the Travel Picks link and hashtags.
 16. Four different platform captions, each ending with `#AmazingRandomThings`.
 17. The slot and times match `ops/CHAIN_OF_COMMAND.md`.
 18. Every YouTube option is set: playlist, not made for kids, no age
-    restriction, no paid promotion, altered or synthetic content No.
+    restriction, no paid promotion, altered or synthetic content No,
+    automatic chapters, places and concepts on.
+19. The thumbnail is the best frame from the video.
 
 ## Verdict
-PASS only if all 18 pass. Otherwise FAIL with a numbered fix list (what to fix,
+PASS only if all 19 pass. Otherwise FAIL with a numbered fix list (what to fix,
 not a remake). Re-check every fix yourself. Only the owner can override a FAIL,
 and the FAIL stays on record.

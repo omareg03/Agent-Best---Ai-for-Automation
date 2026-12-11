@@ -77,18 +77,28 @@ busiest hour inside that window for that weekday (morning 6-11 AM, evening
 - Posts are already in Metricool, so the 8:00-10:50 PM build block on the PC
   does not stop the evening slots.
 
-## The vidIQ gate (before a video is scheduled)
+## The vidIQ gate and YouTube upload checklist (every Short)
 
-A YouTube post goes into Metricool only when all of these pass in vidIQ:
+A post that fails any line is not scheduled. Fix it first.
 
-1. The title score is green.
-2. The keyword or SEO score is 70 or higher.
-3. Tags are filled from vidIQ's green keywords.
-4. The description is filled for search: the main keyword in the first line,
-   real sentences about the place, and the hashtags. Shorts viewers rarely
-   read it, so it is written for search, not for the viewer.
+Everything is green in vidIQ, and every option is set; none is left on default.
 
-If any check fails, fix it before scheduling. Do not schedule a post that fails.
+1. Title: vidIQ's best suggestion, green, score 90 or higher, keyword first.
+2. Description: vidIQ's suggested description. Add the Travel Picks link and
+   hashtags with `#AmazingRandomThings`.
+3. Tags: fill the whole tag box (490-500 characters). Every tag green, score
+   70 or higher, never lower. Place tags first, then related ranking terms
+   (Venice: travel italy, things to do in venice, venice canals, italy
+   architecture).
+4. Thumbnail: the best frame picked from the video itself.
+5. Playlist: always set. Shorts go in "Shorts you don't want to miss"; fact
+   videos go in the facts playlist. (Owner to confirm the exact playlist names.)
+6. Audience: No, not made for kids. Age restriction: none. Do not restrict.
+7. Altered or synthetic content (AI): No.
+8. Automatic chapters, automatic places and automatic concepts: on.
+9. Paid promotion: No. Category Travel & Events, English, location set.
+10. Already preset on the channel, check they stay on: allow embedding,
+    publish to subscriptions feed, notify subscribers.
 
 ## Where everything lives
 

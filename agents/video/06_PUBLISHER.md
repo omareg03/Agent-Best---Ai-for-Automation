@@ -24,17 +24,11 @@ written for its own platform, at the times in the rulebook.
 Order: YouTube first, then Instagram, TikTok, Facebook. Times come from the
 table in `ops/CHAIN_OF_COMMAND.md` for that weekday and slot.
 
-YouTube (set every field; a blank field is a FAIL)
-- Title: green in vidIQ, keyword first, 60-70 characters, one flag.
-- Description: 2,000-4,000 characters. Hook with the keyword in the first 20
-  words, best fact with location, what the viewer sees, follow line, Travel
-  Picks link (live blog post if one matches, else the site home), a question,
-  hashtags with `#AmazingRandomThings`.
-- Tags: 3 place tags, then vidIQ generic tags 70+, 490-500 characters.
-- Select every option; never leave one on default: one of the 3 playlists,
-  public, Short, Travel & Events, English (US), not made for kids, no age
-  restriction, no paid promotion, altered or synthetic content (AI) No,
-  location, recording date, comments on, notify subscribers on.
+YouTube: follow the "vidIQ gate and YouTube upload checklist" in
+`ops/CHAIN_OF_COMMAND.md`, line by line. In short: vidIQ's best title (green,
+90+), vidIQ's suggested description, the whole tag box filled with green tags
+70+, the best frame as thumbnail, playlist set, not made for kids, no age
+restriction, AI No, automatic chapters, places and concepts on.
 Instagram: 600-900 characters, hook line with the keyword, 2 fact lines, a
 question, 5-8 hashtags, location tag, cover text 3 words max.
 TikTok: 150-300 characters, place name first, one fact, 3-5 hashtags.

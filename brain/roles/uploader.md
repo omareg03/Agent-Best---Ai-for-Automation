@@ -9,7 +9,7 @@
 
 ## Before any post: from `ops/CHAIN_OF_COMMAND.md`
 - The slot and each platform's time come from the weekday table. YouTube is scheduled first.
-- Every YouTube option is set: playlist, not made for kids, no age restriction, no paid promotion, AI No.
+- The YouTube upload checklist in `ops/CHAIN_OF_COMMAND.md` passes: title 90+, vidIQ description, full tag box of green tags, best-frame thumbnail, playlist, not for kids, no age restriction, AI No.
 - The vidIQ gate passes: green title, keyword score 70 or more, tags from green keywords, description written for search.
 - The 5-day buffer rule: no post for today or tomorrow unless the buffer is already met.
 - One video per slot. An empty slot stays empty.
