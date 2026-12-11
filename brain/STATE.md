@@ -1,6 +1,6 @@
 # STATE — the live board
 
-Last updated: 2026-12-10 by FreeBuff.
+Last updated: 2026-12-11 by Claude.
 
 This file is the only place that says what is happening now. If it disagrees with a chat message, this file wins.
 It holds one row per task and nothing else. Detail goes in `HANDOFF.md`.
@@ -32,3 +32,4 @@ It holds one row per task and nothing else. Detail goes in `HANDOFF.md`.
 | EAP-002 | Confirm Duet's exact role in `ROSTER.md` | Omar | done | None. Confirmed 2026-12-10 as Claude Duet, beta, rank 3. Omar can widen or narrow it at any time. | — | 2026-12-10 |
 | EAP-003 | Review Agent #1's open `claude/*` branches and record the facts in `MEMORY.md` | FreeBuff | blocked | Push `main` with the merge, then push `elite-agent-pack` | No GitHub credential. The merge `44682cb` is local only. `claude/zealous-ride-ulbyfk` stays unmerged by Omar's decision. | 2026-12-10 |
 | EAP-004 | Write access by family, Everest view only, A.R.T. long-form | FreeBuff | done | None. Arena builder is view only too (`MEMORY.md` M-019). Rules are in `ROSTER.md` § Write access. | — | 2026-12-10 |
+| EAP-005 | Second brain: move `command/` to `brain/`, add `START_HERE.md`, one role file per agent, `brain_up.py`, and carry the pack (EAP-001, EAP-003 merge) plus `ops/CHAIN_OF_COMMAND.md` to GitHub | Claude | in_review | Omar says yes to merging `claude/second-brain` into `main`; then FreeBuff verifies and closes EAP-001, EAP-003 and this row | Merge to `main` is an Omar gate. Omar to confirm Agent One = Claude and Agent Two = FreeBuff, and Ultron's row in `ROSTER.md`. | 2026-12-11 |

@@ -71,7 +71,7 @@ Before any command that deletes, overwrites or rewrites history, stop and check 
 3. **Backup**: is the content in git, or in a copy? An uncommitted file has no backup.
 4. **Approval**: deletion needs Omar's yes, per `../AGENTS.md`.
 
-Examples that always require the gate: `rm -rf`, `git reset --hard`, `git clean -fd`, `git push --force`, branch delete, `DROP TABLE`, bulk file overwrite, emptying `command/STATE.md`.
+Examples that always require the gate: `rm -rf`, `git reset --hard`, `git clean -fd`, `git push --force`, branch delete, `DROP TABLE`, bulk file overwrite, emptying `brain/STATE.md`.
 
 Examples that do not: creating a file, editing a file you own, running tests, reading, and deleting a generated scratch project that is git-ignored and rebuilt by an eval (see `EVALS.md` § E7).
 

@@ -42,6 +42,46 @@ Needs Omar:
 
 ---
 
+### H-007 — EAP-005 Second brain moved to `brain/`, role files, brain-up, pack carried to GitHub
+
+- Date / time: 2026-12-11 (ET)
+- From → To: Claude → Omar (merge gate), then FreeBuff (verify)
+- Status at hand: `in_review` (snapshot — the live value is `STATE.md`)
+
+Done:
+- Found the pack: `elite-agent-pack.bundle` (FreeBuff, 2026-12-10), never pushed for lack of a GitHub credential.
+- Branch `claude/second-brain` from `origin/main`, merged `origin/claude/one-chain-of-command` (the approved `ops/CHAIN_OF_COMMAND.md`), then the bundle's `elite-agent-pack` (which carries merge `44682cb`, M-020). Both merges were clean.
+- Moved `command/` to `brain/` and repointed every live link. History entries below this one keep the old `command/` paths on purpose.
+- Added `brain/START_HERE.md`, `brain/roles/` (agent-one, agent-two, ultron, director, researcher, scout, editor, uploader), `scripts/brain_up.py`, `make brain-up`, `GEMINI.md`, `tests/test_brain.py`. Pointers added to `AGENTS.md` and `CLAUDE.md`.
+- Corrected `MEMORY.md` M-014: the top-right logo line is stale.
+
+Evidence:
+- `python -m pytest tests` (UTF-8 mode) → exit 0, "48 passed".
+- `python scripts/brain_up.py --role uploader` → exit 0, names the active agent from `ops/ACTIVE_AGENT.txt`.
+- Drift check from `README.md` → no output, exit 1 (clean).
+- Secret scan of every pushed brain file → no key, token, password or private key value.
+
+Verified:
+- Links in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `brain/**` resolve — `tests/test_brain.py`.
+
+NOT verified:
+- That every agent tool loads `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` on its own — each tool's behaviour, not checked here.
+- `tests/test_youtube_tools.py::test_video_packages_have_complete_seo_and_chain_contract` fails on Windows without UTF-8 mode, on clean `main` too. Pre-existing; not fixed here.
+
+Open risks:
+- Agents read `main`. Until the merge, they still see the old layout.
+
+Exact next step:
+- Omar: yes or no to merging `claude/second-brain` into `main`.
+
+Needs Omar:
+- Merge yes or no (gate 5).
+- Confirm Agent One = Claude and Agent Two = FreeBuff (read from H-003's "Agent #1").
+- Add Ultron (head of IT, Claude family, read-only on the channel) to `ROSTER.md`; only Omar edits that file.
+- CHAT 4 says 3 YouTube hashtags; your rule says 7–9. Which one wins?
+
+---
+
 ### H-006 — EAP-003 Arena view only; the safe `claude/*` branch merged
 
 - Date / time: 2026-12-10 20:38 UTC (15:38 EST)

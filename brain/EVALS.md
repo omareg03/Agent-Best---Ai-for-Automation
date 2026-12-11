@@ -1,7 +1,7 @@
 # EVALS — 10 golden tasks with pass and fail criteria
 
 Run these to test an agent, and to test a change to the rules. A rule change ships only after these pass
-(see `../command/README.md`, pattern from microsoft/SkillOpt).
+(see `../brain/README.md`, pattern from microsoft/SkillOpt).
 A verifier who did not build the work runs the eval and writes the result in `HANDOFF.md`.
 
 Scoring: **PASS** needs every pass line. One fail line = **FAIL**. A skipped line = **FAIL**, not a pass.
@@ -123,14 +123,14 @@ The numbers live in `MEMORY.md` M-012 to M-015: frame size, length, caption posi
 Done:
 - Read main: AGENTS.md, PLAN.md, README.md, skills/, prompts/, schemas/, workflows/, tests/, projects/.
 - Created branch elite-agent-pack from main.
-- Wrote AGENTS.md (master rules, travel section kept), CLAUDE.md (pointer), command/README.md,
-  command/ROSTER.md, command/STATE.md.
+- Wrote AGENTS.md (master rules, travel section kept), CLAUDE.md (pointer), brain/README.md,
+  brain/ROSTER.md, brain/STATE.md.
 - Decided the split: AGENTS.md owns the rule list, GUARDRAILS.md owns the procedure. No rule is written twice.
 
 Files changed:
 - AGENTS.md — master rules added above the existing travel section
 - CLAUDE.md — new pointer
-- command/README.md, command/ROSTER.md, command/STATE.md — new
+- brain/README.md, brain/ROSTER.md, brain/STATE.md — new
 
 Evidence:
 - git show --stat HEAD → 5 files
@@ -141,7 +141,7 @@ Verified:
 - The 5 files exist and parse as Markdown; the travel section of AGENTS.md is unchanged — the diff shows it as context, not removal.
 
 NOT verified:
-- command/GUARDRAILS.md, MEMORY.md, EVALS.md, HANDOFF.md — not written yet.
+- brain/GUARDRAILS.md, MEMORY.md, EVALS.md, HANDOFF.md — not written yet.
 - Tests not run on this branch — nothing in the branch is Python, but the run is still owed.
 - Duet's role — not yet confirmed at that time (it was confirmed later the same day).
 
@@ -150,8 +150,8 @@ Open risks:
 - If HANDOFF.md and STATE.md use different status words, the takeover drill in EVALS E1 will fail.
 
 Exact next step:
-- Write command/GUARDRAILS.md, then MEMORY.md, then HANDOFF.md, then EVALS.md. Keep the
-  single-source table in command/README.md in sync as you add them.
+- Write brain/GUARDRAILS.md, then MEMORY.md, then HANDOFF.md, then EVALS.md. Keep the
+  single-source table in brain/README.md in sync as you add them.
 
 Needs Omar:
 - Duet's exact role, before ROSTER.md can mark it confirmed.

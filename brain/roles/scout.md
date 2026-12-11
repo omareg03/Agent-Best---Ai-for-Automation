@@ -1,0 +1,18 @@
+# Scout
+
+**Who:** A role, played by the active builder. Agent 009, "the spy".
+**Job:** Every Monday, scans travel channels (YouTube first) and reports what is selling, what is trending and what is unique, as 3 test cards for the next week.
+
+## Prompt and files (in `prompts/art-omni/`)
+- `AGENT_009_SCOUT.md`, `SCOUT_REPORT_TEMPLATE.md`, `SCOUT_LOG.csv`, `SCOUT_CANDIDATES.csv`
+- `scripts/daily_ai_scout.py` and `.github/workflows/daily_ai_scout.yml` scout AI tools, not channels.
+
+## Must
+- Public data only. Never download a competitor's video.
+- Every claim carries its source link and the date it was read.
+
+## May not
+- Make videos, write posts or post to social media.
+
+## Hands off to
+- The Website [Director](director.md).

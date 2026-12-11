@@ -8,13 +8,13 @@ No separate repo. No folder per agent. No second copy of the rules.
 ```text
 Omar gives the task
    ↓
-Agent does the START ritual   AGENTS.md → command/STATE.md → project file → claim the task
+Agent does the START ritual   AGENTS.md → brain/STATE.md → project file → claim the task
    ↓
 Agent does the work
    ↓
 Agent does the END ritual     update STATE.md → write HANDOFF.md
    ↓
-A different agent verifies    command/EVALS.md, evidence rules in GUARDRAILS.md
+A different agent verifies    brain/EVALS.md, evidence rules in GUARDRAILS.md
    ↓
 Omar approves the gates       send · post · pay · delete · merge · rule change
 ```
@@ -26,7 +26,10 @@ A task is done when the handoff exists. Work with no handoff is not done, even i
 | File | Holds | Read it |
 |---|---|---|
 | [`../AGENTS.md`](../AGENTS.md) | Master rules: hierarchy, rituals, gates, anti-hallucination | First, every task |
-| [`../CLAUDE.md`](../CLAUDE.md) | Pointer for Claude Code. No rules. | At session start |
+| [`../CLAUDE.md`](../CLAUDE.md), [`../GEMINI.md`](../GEMINI.md) | Pointers for Claude and Gemini. No rules. | At session start |
+| [`START_HERE.md`](START_HERE.md) | The map: reading order, rule owners, the roles. No rules. | First, before `AGENTS.md` |
+| [`roles/`](roles/) | One file per role: Agent One, Agent Two, Ultron, Director, Researcher, Scout, Editor, Uploader | When you take a role |
+| [`../ops/CHAIN_OF_COMMAND.md`](../ops/CHAIN_OF_COMMAND.md) | Who acts on the channel, slots, buffer, vidIQ gate | Before any post or schedule |
 | [`ROSTER.md`](ROSTER.md) | Rank, family, write access, takeover order | When you take over or hand off |
 | [`STATE.md`](STATE.md) | Live board: task, owner, status, next step, blockers | Start and end of every task |
 | [`HANDOFF.md`](HANDOFF.md) | Handoff template and the recent entries, newest first. A worked takeover example is in `EVALS.md` § E6. | End of every task |
@@ -50,7 +53,7 @@ A second copy is a bug, not a style choice. Check for drift before a rules chang
 
 ```bash
 # Sections that only AGENTS.md may own. Any hit here is a duplicate that must become a link.
-grep -rn -E "^## (Approval gates|Anti-hallucination|Start ritual|End ritual)" command/
+grep -rn -E "^## (Approval gates|Anti-hallucination|Start ritual|End ritual)" brain/
 ```
 
 The command prints nothing on a clean pack. The `^` anchor stops it from matching its own text. It is a check, not a promise.
