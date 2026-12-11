@@ -1,5 +1,7 @@
 # A.R.T. ART OMNI — three web agents and two directors
 
+> First read `ops/CHAIN_OF_COMMAND.md` at the repo root. It wins over this file and over the video `CONTRACT.md`. The video `CONTRACT.md` is now `agents/CONTRACT.md` in this repo.
+
 Prepared: 10 December 2026, Orlando ET.
 Folder: `C:\Users\oegar\Downloads\ART OMNI AGENT PROMPTS`.
 GitHub copy: `omareg03/Agent-Best---Ai-for-Automation`, `prompts/art-omni/`.

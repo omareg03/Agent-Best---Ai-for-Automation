@@ -10,7 +10,8 @@ disagrees with this file, this file wins. Change a rule here and only here.
 |---|---|---|
 | 1 | Claude (Claude Code on the PC, and the Claude chat) | Always, unless it is out of credit |
 | 2 | Freebuff (on the PC) | Only while Claude is out of credit |
-| - | Every other agent (Muse/Everest, Arena builder, Ultron, Duet) | Read-only. They do not schedule, upload or delete posts |
+| - | Ultron (Telegram bot) | Watches and alerts the owner. Does not schedule, upload or delete posts |
+| - | Every other agent (Muse/Everest, Arena builder, Duet) | Read-only. They do not schedule, upload or delete posts |
 
 Handover rule:
 1. Before Freebuff touches anything it writes one line to
@@ -30,18 +31,36 @@ Each day has one morning, one evening and one night slot. Each is vidIQ's
 busiest hour inside that window for that weekday (morning 6-11 AM, evening
 12-5 PM, night 6-10 PM). Fridays and weekends have their own times.
 
-| Day | Morning | Evening | Night |
-|---|---|---|---|
-| Monday | 8:00 AM | 4:00 PM | 7:00 PM |
-| Tuesday | 9:00 AM | 1:00 PM | 7:00 PM |
-| Wednesday | 9:00 AM | 4:00 PM | 7:00 PM |
-| Thursday | 11:00 AM | 2:00 PM | 6:00 PM |
-| Friday | 10:00 AM | 4:00 PM | 9:00 PM |
-| Saturday | 9:00 AM | 12:00 PM | 6:00 PM |
-| Sunday | 11:00 AM | 1:00 PM | 7:00 PM |
+| Day | Slot | YouTube | Instagram | TikTok | Facebook |
+|---|---|---|---|---|---|
+| Monday | Morning | 8:00 AM | 9:10 AM | 10:20 AM | 10:30 AM |
+| Monday | Evening | 4:00 PM | 4:10 PM | 4:20 PM | 5:30 PM |
+| Monday | Night | 7:00 PM | 10:10 PM | 7:20 PM | 7:30 PM |
+| Tuesday | Morning | 9:00 AM | 11:10 AM | 10:20 AM | 10:30 AM |
+| Tuesday | Evening | 1:00 PM | 1:10 PM | 5:20 PM | 1:30 PM |
+| Tuesday | Night | 7:00 PM | 8:10 PM | 7:20 PM | 7:30 PM |
+| Wednesday | Morning | 9:00 AM | 10:10 AM | 10:20 AM | 10:30 AM |
+| Wednesday | Evening | 4:00 PM | 4:10 PM | 4:20 PM | 4:30 PM |
+| Wednesday | Night | 7:00 PM | 9:10 PM | 7:20 PM | 7:30 PM |
+| Thursday | Morning | 11:00 AM | 11:10 AM | 11:20 AM | 11:30 AM |
+| Thursday | Evening | 2:00 PM | 2:10 PM | 4:20 PM | 5:30 PM |
+| Thursday | Night | 6:00 PM | 10:10 PM | 6:20 PM | 6:30 PM |
+| Friday | Morning | 10:00 AM | 10:10 AM | 10:20 AM | 10:30 AM |
+| Friday | Evening | 4:00 PM | 4:10 PM | 4:20 PM | 4:30 PM |
+| Friday | Night | 9:00 PM | 9:10 PM | 9:20 PM | 9:30 PM |
+| Saturday | Morning | 9:00 AM | 9:10 AM | 10:20 AM | 10:30 AM |
+| Saturday | Evening | 12:00 PM | 2:10 PM | 12:20 PM | 12:30 PM |
+| Saturday | Night | 6:00 PM | 9:10 PM | 6:20 PM | 6:30 PM |
+| Sunday | Morning | 11:00 AM | 11:10 AM | 11:20 AM | 11:30 AM |
+| Sunday | Evening | 1:00 PM | 2:10 PM | 4:20 PM | 5:30 PM |
+| Sunday | Night | 7:00 PM | 10:10 PM | 7:20 PM | 7:30 PM |
 
-- TikTok, Instagram and Facebook post the same video after YouTube:
-  TikTok +10 min, Instagram +20 min, Facebook +30 min.
+- YouTube times: vidIQ subscriber activity for A.R.T. Instagram, TikTok and
+  Facebook times: Metricool best time to post, the best hour in the same
+  window that is not earlier than the YouTube post. Read 11 Dec 2026.
+- Minutes: YouTube :00, Instagram :10, TikTok :20, Facebook :30, so the four
+  posts of one video never land in the same minute.
+- Schedule YouTube first in Metricool, then Instagram, TikTok, Facebook.
 - Refresh the table from vidIQ on the first Monday of each month. Change it
   here only.
 - Volume: 3 videos a day x 4 platforms = 12 posts a day, 84 posts (21 videos)
@@ -77,14 +96,19 @@ If any check fails, fix it before scheduling. Do not schedule a post that fails.
 | This rule file | repo `omareg03/Agent-Best---Ai-for-Automation`, `ops/` |
 | Agent prompts | repo, `prompts/art-omni/` (the Downloads copy is not the source) |
 | Post record | repo, `prompts/art-omni/SOCIAL_LOG.csv` |
-| Finished videos | Google Drive, one folder: (OWNER: pick `4. Final` or `Videos for Upload - Claude`) |
+| Finished videos | Google Drive `A.R.T > 4. Final` |
 | Scheduler | Metricool brand Amazing.Random.Things, timezone America/New_York |
-| Video status | `STATUS_SHEET.csv` (OWNER: confirm its one location) |
+| Video status | Google Drive `1. Ideas > SYNC_MASTER > STATUS_SHEET.csv` (Uploader is the only writer) |
+| Weekly plan | Google Drive `1. Ideas > JOB_QUEUE.csv` (Director is the only writer) |
+| Research packs, music log | Google Drive `1. Ideas` |
+| Footage and music | Google Drive `A.R.T > 2. Envato` |
+| Role prompts | repo `agents/` |
+| Second brain | repo `brain/` |
 
 ## The post rules (from the owner)
 
 - One of the 3 playlists; not made for kids; no age restriction; no paid
   promotion; AI use No for real footage.
-- Music: licensed Envato music. No credit lines for music, stock or tools in
-  captions.
+- Music: licensed Envato music only, one track per video, never repeated.
+  A free CC BY track with a credit line needs the owner's OK for that video.
 - vidIQ green keywords for title, tags and description.

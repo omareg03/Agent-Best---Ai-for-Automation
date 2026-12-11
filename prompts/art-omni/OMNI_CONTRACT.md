@@ -4,9 +4,8 @@ Version: 10 December 2026, Orlando ET.
 
 Read this file first. Then read your assigned row (or the video status), then the
 source files for the job.
-The video `CONTRACT.md` still governs the channel. It is in the video project
-folder, not this one. If it is missing, this file stands alone. If this file and
-the video `CONTRACT.md` disagree, the video `CONTRACT.md` wins.
+`ops/CHAIN_OF_COMMAND.md` at the repo root governs the channel, then the video
+`agents/CONTRACT.md`. If this file disagrees with either, they win.
 
 ## What this is
 
