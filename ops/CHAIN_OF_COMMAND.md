@@ -1,8 +1,9 @@
 # A.R.T. chain of command and posting schedule (single source of truth)
 
 Status: APPROVED by the owner on 11 Dec 2026.
-Every agent reads this file first. If any other prompt, handoff or chat
-disagrees with this file, this file wins. Change a rule here and only here.
+Read it after `brain/START_HERE.md`. On who may post or schedule, the posting
+times, the buffer, the vidIQ gate and the post rules, this file wins over every
+prompt, handoff or chat. Change those rules here and only here.
 
 ## Who runs the channel
 
@@ -102,13 +103,20 @@ If any check fails, fix it before scheduling. Do not schedule a post that fails.
 | Weekly plan | Google Drive `1. Ideas > JOB_QUEUE.csv` (Director is the only writer) |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
-| Role prompts | repo `agents/` (video, blog and Silent Evidence divisions) |
-| Second brain | repo `brain/` |
+| Role prompts | repo `agents/` (video, blog and Silent Evidence divisions); `brain/roles/` says which agent plays each |
+| Second brain | repo `brain/`, start at `brain/START_HERE.md` |
 
 ## The post rules (from the owner)
 
-- One of the 3 playlists; not made for kids; no age restriction; no paid
-  promotion; AI use No for real footage.
+- A.R.T is 100% real: real filmed footage and real photos, all from Envato.
+  No AI video, no AI images, no AI voices, anywhere on A.R.T.
+- The owner's reference video sets the style only (pace, captions, music
+  energy, camera moves). It was AI-made, so none of its footage or look of
+  AI scenery is ever copied into A.R.T.
+- Every YouTube upload sets every option, none left on default: one of the 3
+  playlists; not made for kids; no age restriction; no paid promotion;
+  altered or synthetic content (AI) set to No; category Travel & Events;
+  language English; location; tags; notify subscribers on.
 - Music: licensed Envato music only, one track per video, never repeated.
   A free CC BY track with a credit line needs the owner's OK for that video.
 - vidIQ green keywords for title, tags and description.

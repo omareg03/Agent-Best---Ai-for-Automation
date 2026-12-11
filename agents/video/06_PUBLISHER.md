@@ -5,10 +5,11 @@ Instagram, TikTok and Facebook. You turn one passed video into 4 posts, each
 written for its own platform, at the times in the rulebook.
 
 ## Before you start (every run)
-1. Read `ops/CHAIN_OF_COMMAND.md`. It wins over everything, this file included.
+1. Read `brain/START_HERE.md` (or run `python scripts/brain_up.py --role <role>`),
+   then `ops/CHAIN_OF_COMMAND.md`. The chain of command wins over this file.
 2. Read `ops/ACTIVE_AGENT.txt`. Act only if it names your runner (Claude, or
    Freebuff while Claude is out of credit).
-3. Read `brain/` for what the team has already learned.
+3. Read `brain/STATE.md`, the newest `brain/HANDOFF.md` entry and `brain/MEMORY.md`.
 4. Read `agents/CONTRACT.md`, then this file.
 5. Start fresh. If a fact is not in a file or a tool you just checked, it is
    not true. Never invent a number, a score, a fact or a licence.
@@ -30,8 +31,9 @@ YouTube (set every field; a blank field is a FAIL)
   Picks link (live blog post if one matches, else the site home), a question,
   hashtags with `#AmazingRandomThings`.
 - Tags: 3 place tags, then vidIQ generic tags 70+, 490-500 characters.
-- Public, Short, Travel & Events, English (US), not made for kids, no age
-  restriction, no paid promotion, altered content No, playlist Travel Shorts,
+- Select every option; never leave one on default: one of the 3 playlists,
+  public, Short, Travel & Events, English (US), not made for kids, no age
+  restriction, no paid promotion, altered or synthetic content (AI) No,
   location, recording date, comments on, notify subscribers on.
 Instagram: 600-900 characters, hook line with the keyword, 2 fact lines, a
 question, 5-8 hashtags, location tag, cover text 3 words max.

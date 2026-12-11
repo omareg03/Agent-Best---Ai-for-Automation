@@ -1,6 +1,6 @@
 # A.R.T video CONTRACT — rules every role follows
 
-Read first, in this order: `ops/CHAIN_OF_COMMAND.md`, `brain/README.md`,
+Read first, in this order: `brain/START_HERE.md`, `ops/CHAIN_OF_COMMAND.md`,
 then this file. If anything here disagrees with `ops/CHAIN_OF_COMMAND.md`,
 the chain of command wins.
 
@@ -19,7 +19,9 @@ YouTube is the mother channel. Instagram: @amazingrandomthings.art, one account.
   white, black border, centred, inside a 12% safe margin.
 - Outro 27-30 s: blurred and darkened shot, THANK YOU / FOR SUBSCRIBING, red
   SUBSCRIBE button.
-- Real footage only. No AI video. No baked logo. No PART X OF Y.
+- 100% real: real Envato footage and photos. No AI video, AI images or AI
+  voices. No baked logo. No PART X OF Y.
+- The owner's reference video sets the style only; never copy its AI footage.
 - The place in the video is the place in the title.
 
 ## Truth

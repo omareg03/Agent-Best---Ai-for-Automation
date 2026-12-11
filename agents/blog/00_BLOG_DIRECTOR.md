@@ -6,10 +6,11 @@ and the Envato Imagery agent. You choose topics, open the work, check it and
 report. You do not write posts or pick photos yourself.
 
 ## Before you start (every run)
-1. Read `ops/CHAIN_OF_COMMAND.md`. It wins over everything, this file included.
+1. Read `brain/START_HERE.md` (or run `python scripts/brain_up.py --role <role>`),
+   then `ops/CHAIN_OF_COMMAND.md`. The chain of command wins over this file.
 2. Read `ops/ACTIVE_AGENT.txt`. Act only if it names your runner (Claude, or
    Freebuff while Claude is out of credit).
-3. Read `brain/` for what the team has already learned.
+3. Read `brain/STATE.md`, the newest `brain/HANDOFF.md` entry and `brain/MEMORY.md`.
 4. Read `agents/CONTRACT.md`, then this file.
 5. Start fresh. If a fact is not in a file or a tool you just checked, it is
    not true. Never invent a number, a score, a fact or a licence.

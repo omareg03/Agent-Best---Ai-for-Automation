@@ -1,8 +1,9 @@
 # A.R.T — the agent organization
 
-Start at `AGENTS.md`. Every agent runs on Claude first. Freebuff runs the same
+Start at `brain/START_HERE.md`. Every agent runs on Claude first. Freebuff runs the same
 role files only while Claude is out of credit (`agents/BACKUP_FREEBUFF.md`).
-Everything A.R.T uses comes from Envato: footage, music and images.
+Everything A.R.T uses comes from Envato: footage, music and images. A.R.T is
+100% real. No AI footage, images or voices.
 
 ```
 Owner (Omar)
@@ -39,5 +40,6 @@ Owner (Omar)
 | Ultron (IT head) | Watches, checks and alerts the owner | alerts only |
 
 The older prompts in `prompts/art-omni/` stay as reference. Where they differ
-from this folder, this folder wins. The Scout (009) is now part of the
-Researcher, and the Social Media Director (013) is now part of the Publisher.
+from this folder, this folder wins. The Scout (009) feeds the Researcher's
+weekly shortlist, and the Social Media Director (013) is now part of the
+Publisher.
