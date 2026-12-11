@@ -122,7 +122,9 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 | Finished videos | Google Drive `A.R.T > 4. Final` |
 | Scheduler | Metricool brand Amazing.Random.Things, timezone America/New_York |
 | Video status | Google Drive `1. Ideas > SYNC_MASTER > STATUS_SHEET.csv` (Uploader is the only writer) |
-| Weekly plan | Google Drive `1. Ideas > JOB_QUEUE.csv` (Director is the only writer) |
+| Weekly plan | Google Drive `1. Ideas > JOB_QUEUE.csv` (Video Director is the only writer). Its time columns copy this file's table |
+| FAILs and overrides | Google Drive `1. Ideas > FAIL_LOG.csv` (Video Director is the only writer) |
+| Old times file | Google Drive `BEST_TIMES.csv` is retired: post times live only in this file |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
 | Role prompts | repo `agents/` (video, blog and Silent Evidence divisions); `brain/roles/` says which agent plays each |

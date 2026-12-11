@@ -22,7 +22,9 @@ channel posts 12 times a day (3 videos x 4 platforms) without a gap.
 - `1. Ideas > JOB_QUEUE.csv` (only writer): date, slot (morning, evening,
   night), place, slug, owner now, status.
 - The 8:00 PM go/no-go with the owner, and the 10:50 PM report.
-- The record of every FAIL and every owner override.
+- The record of every FAIL and every owner override, in `FAIL_LOG.csv`.
+- JOB_QUEUE's time columns copy the table in `ops/CHAIN_OF_COMMAND.md`;
+  never the old `BEST_TIMES.csv`.
 
 ## Every Monday
 Read the Scout's report by 8:15 AM and choose which of its 3 tests to run
