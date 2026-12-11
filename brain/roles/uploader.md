@@ -4,7 +4,7 @@
 **Job:** Turns one finished video into 4 posts (YouTube, TikTok, Instagram, Facebook) and puts them into the scheduler.
 
 ## Prompt
-- [`../../agents/video/06_PUBLISHER.md`](../../agents/video/06_PUBLISHER.md). The Publisher is the only agent that touches Metricool and YouTube.
+- [`../../agents/social-media/06_PUBLISHER.md`](../../agents/social-media/06_PUBLISHER.md). The Publisher is the only agent that touches Metricool and YouTube.
 - Record every post in `STATUS_SHEET.csv`.
 
 ## Before any post: from `ops/CHAIN_OF_COMMAND.md`

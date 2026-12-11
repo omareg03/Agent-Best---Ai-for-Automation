@@ -7,21 +7,24 @@ Everything A.R.T uses comes from Envato: footage, music and images. A.R.T is
 
 ```
 Owner (Omar)
-├── IT head: Ultron ................ agents/IT_ULTRON.md
-├── A.R.T VIDEO DIVISION (YouTube is the mother channel)
-│   ├── 00 Video Director .......... agents/video/00_VIDEO_DIRECTOR.md
-│   ├── 01 Researcher .............. agents/video/01_RESEARCHER.md
-│   ├── 02 Elite Downloader ........ agents/video/02_ELITE_DOWNLOADER.md
-│   ├── 03 Music ................... agents/video/03_MUSIC.md
-│   ├── 04 Creator (editor) ........ agents/video/04_CREATOR.md
-│   ├── 05 Overseer Elite Pro (QA) . agents/video/05_OVERSEER_ELITE_PRO.md
-│   ├── 06 Publisher ............... agents/video/06_PUBLISHER.md
-│   └── 07 Scout (the spy) ......... agents/video/07_SCOUT.md
-├── A.R.T BLOG DIVISION
+├── SOCIAL MEDIA DEPARTMENT (YouTube, TikTok, Instagram, Facebook; YouTube is the mother channel)
+│   ├── 00 Video Director .......... agents/social-media/00_VIDEO_DIRECTOR.md
+│   ├── 01 Researcher .............. agents/social-media/01_RESEARCHER.md
+│   ├── 02 Elite Downloader ........ agents/social-media/02_ELITE_DOWNLOADER.md
+│   ├── 03 Music ................... agents/social-media/03_MUSIC.md
+│   ├── 04 Creator (editor) ........ agents/social-media/04_CREATOR.md
+│   ├── 05 Overseer Elite Pro (QA) . agents/social-media/05_OVERSEER_ELITE_PRO.md
+│   ├── 06 Publisher ............... agents/social-media/06_PUBLISHER.md
+│   └── 07 Scout (the spy) ......... agents/social-media/07_SCOUT.md
+├── A.R.T BLOG DEPARTMENT
 │   ├── 00 Blog Director ........... agents/blog/00_BLOG_DIRECTOR.md
 │   ├── 01 Blogger ................. agents/blog/01_BLOGGER.md
 │   └── 02 Envato Imagery .......... agents/blog/02_ENVATO_IMAGERY.md
-└── SILENT EVIDENCE DIVISION ....... agents/silent-evidence/README.md (paused, no prompts yet)
+├── IT DEPARTMENT
+│   ├── 00 Ultron (head, ethical hacker and programmer) . agents/it/00_ULTRON.md
+│   ├── 01 Website Builder ......... agents/it/01_WEBSITE_BUILDER.md
+│   └── 02 Systems and Integrations  agents/it/02_SYSTEMS_INTEGRATIONS.md
+└── SILENT EVIDENCE ................ agents/silent-evidence/README.md (paused, no prompts yet)
 ```
 
 ## One job each, one file each
@@ -39,9 +42,11 @@ Owner (Omar)
 | Blog Director | Picks 3 blog topics a week from the best Shorts | `BLOG_CALENDAR.csv` |
 | Blogger | Writes and publishes the blog post | the post + `BLOG_LOG.csv` |
 | Envato Imagery | 3-5 real Envato photos per post | `img/<slug>/` + `IMAGE_LOG.csv` |
-| Ultron (IT head) | Watches, checks and alerts the owner | alerts only |
+| Ultron (IT head) | Code, automation, defensive security, daily health report | code on its own branch |
+| Website Builder | The A.R.T site's code, speed, schema and deploys | the site repo |
+| Systems and Integrations | Keeps every tool connected and configured; proposes automations | the tool list in `brain/MEMORY.md` |
 
 The older prompts in `prompts/art-omni/` stay as reference. Where they differ
 from this folder, this folder wins. The old Scout (009) is now
-`agents/video/07_SCOUT.md`, and the Social Media Director (013) is now part of
+`agents/social-media/07_SCOUT.md`, and the Social Media Director (013) is now part of
 the Publisher.

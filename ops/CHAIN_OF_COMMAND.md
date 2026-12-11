@@ -127,7 +127,7 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 | Old times file | Google Drive `BEST_TIMES.csv` is retired: post times live only in this file |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
-| Role prompts | repo `agents/` (video, blog and Silent Evidence divisions); `brain/roles/` says which agent plays each |
+| Role prompts | repo `agents/` (Social Media, Blog and IT departments; Silent Evidence paused); `brain/roles/` says which agent plays each |
 | Second brain | repo `brain/`, start at `brain/START_HERE.md` |
 
 ## The post rules (from the owner)
