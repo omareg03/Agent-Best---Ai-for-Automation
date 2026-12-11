@@ -7,10 +7,13 @@ PROJECT ?= example
 
 export PYTHONPATH := .
 
-.PHONY: help install test selftest check plan render resume verify status registry graphs clean
+.PHONY: help brain-up install test selftest check plan render resume verify status registry graphs clean
 
 help:            ## show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+
+brain-up:        ## agent start briefing (ROLE=uploader etc.)
+	$(PY) scripts/brain_up.py $(if $(ROLE),--role $(ROLE),)
 
 install:         ## install runtime dependencies
 	$(PY) -m pip install -r requirements.txt

@@ -20,4 +20,4 @@ Place + Country | YT Angle | TikTok Angle | IG Angle | FB Angle | Killer Hook Fa
 
 After table, pick #1 for next video and say: ADD TO USED LIST.
 
-SYNC: Update Drive > 1. Ideas > SYNC_MASTER > STATUS_SHEET.csv with: Video | Place | Step Done: Researcher Done | Next Step: Creator | Agent: Freebuff Solo until Thursday.
+SYNC: Update Drive > 1. Ideas > SYNC_MASTER > STATUS_SHEET.csv with: Video | Place | Step Done: Researcher Done | Next Step: Creator | Agent: the active agent in ops/ACTIVE_AGENT.txt.
