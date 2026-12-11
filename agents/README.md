@@ -24,7 +24,7 @@ Owner (Omar)
 │   ├── 00 Ultron (head, ethical hacker and programmer) . agents/it/00_ULTRON.md
 │   ├── 01 Website Builder ......... agents/it/01_WEBSITE_BUILDER.md
 │   └── 02 Systems and Integrations  agents/it/02_SYSTEMS_INTEGRATIONS.md
-├── SILENT EVIDENCE channel ........ agents/silent-evidence/README.md (paused)
+├── SILENT EVIDENCE DEPARTMENT ..... agents/silent-evidence/README.md (9 agents, AI-made scenes)
 └── MY FRENCHIES N' FRIENDS channel  agents/my-frenchies-n-friends/README.md (paused)
 ```
 
@@ -33,7 +33,7 @@ Owner (Omar)
 | Channel | Status | Agents |
 |---|---|---|
 | Amazing Random Things (A.R.T) | Active, top priority | The three departments above |
-| Silent Evidence | Paused | `agents/silent-evidence/README.md` (no prompts yet) |
+| Silent Evidence | Restarting | `agents/silent-evidence/` (its own department and contract) |
 | My Frenchies N' Friends | Paused | `agents/my-frenchies-n-friends/README.md` (title only) |
 
 ## One job each, one file each

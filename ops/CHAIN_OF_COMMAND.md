@@ -132,6 +132,8 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 
 ## The post rules (from the owner)
 
+- These post rules are for A.R.T. Silent Evidence has its own rules in
+  `agents/silent-evidence/CONTRACT.md` (AI scenes allowed, AI disclosure on).
 - A.R.T is 100% real: real filmed footage and real photos, all from Envato.
   No AI video, no AI images, no AI voices, anywhere on A.R.T.
 - The owner's reference video sets the style only (pace, captions, music

@@ -23,7 +23,7 @@ python scripts/brain_up.py --list           # every role and its file
 | 4 | [`../ops/ACTIVE_AGENT.txt`](../ops/ACTIVE_AGENT.txt) | The last line names the one agent allowed to touch Metricool right now |
 | 5 | [`STATE.md`](STATE.md) | The live task board |
 | 6 | Your role file in [`roles/`](roles/) | What your role does, which prompt it runs, what it may and may not do |
-| 6b | Your prompt in [`../agents/`](../agents/README.md) | The full prompt, by department: Social Media, Blog, IT (Silent Evidence paused) |
+| 6b | Your prompt in [`../agents/`](../agents/README.md) | The full prompt, by department: Social Media, Blog, IT, Silent Evidence |
 | 7 | The newest entry in [`HANDOFF.md`](HANDOFF.md) | What was done last, what is verified and what is not |
 | 8 | [`MEMORY.md`](MEMORY.md) | Verified facts. Check here before you state one |
 
