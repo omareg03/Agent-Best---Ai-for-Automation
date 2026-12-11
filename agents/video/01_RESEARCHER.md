@@ -34,7 +34,9 @@ give the Video Director a shortlist of 10 new places that vidIQ rates green.
    characters, three paragraphs (hook, best fact with location, what the viewer
    sees). The Publisher adds the follow line, link and hashtags.
 5. Tags: tag and real vidIQ score, enough to fill the 500-character box. Place
-   tags first, then related ranking terms; every tag 70 or more. A country
+   tags first, then related ranking terms; every tag 70 or more, never red
+   or yellow. If the place has few green tags, add green niche tags (travel
+   4k, traveling). A country
    video gets the country plus several of its cities and places. List the tags
    you rejected and why.
 6. Four angles, one line each: YouTube (search), Instagram (save), TikTok

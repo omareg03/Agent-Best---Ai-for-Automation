@@ -86,8 +86,12 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 1. Title: vidIQ's best suggestion, green, score 90 or higher, keyword first.
 2. Description: vidIQ's suggested description. Add the Travel Picks link and
    hashtags with `#AmazingRandomThings`.
-3. Tags: fill the whole tag box (490-500 characters) with vidIQ's suggested
-   tags that are green, score 70 or higher, never lower.
+3. Tags: fill the whole tag box, as close to the 500-character limit as it
+   goes, never just a few tags. Use only vidIQ's suggested tags that are
+   green, score 70 or higher. Never a red or yellow tag, not even a place tag.
+   - When the place itself has few green tags (a less famous place), fill the
+     rest with green niche tags such as travel 4k, traveling, travel
+     destinations, amazing places.
    - A country video (for example "travel to Poland") targets the whole
      country: the country, then several of its cities and places.
    - A city or place video targets that place first, then related ranking

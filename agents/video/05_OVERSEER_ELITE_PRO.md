@@ -30,8 +30,10 @@ Video
 11. 12 clips in the folder, all in the clip log with Envato URLs.
 vidIQ and YouTube text
 12. Title is vidIQ's best suggestion, green, score 90 or higher.
-13. Every tag green, score 70 or higher; none lower.
-14. Tag box filled, 490-500 characters, place tags first, related ranking
+13. Every tag green, score 70 or higher; no red or yellow tag, not even a
+    place tag.
+14. Tag box filled to the limit (about 490-500 characters, never just a few
+    tags), place tags first, related ranking
     terms after, no duplicates.
 15. Description is vidIQ's suggestion, with the Travel Picks link and hashtags.
 16. Four different platform captions, each ending with `#AmazingRandomThings`.

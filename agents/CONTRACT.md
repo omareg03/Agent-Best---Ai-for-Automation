@@ -45,7 +45,9 @@ The full checklist is in `ops/CHAIN_OF_COMMAND.md`. In short:
 - Description: vidIQ's suggested description, plus the Travel Picks link and
   hashtags.
 - Tags: the whole box filled (490-500 characters), every tag green and 70 or
-  higher, place tags first, then related ranking terms. No duplicates.
+  higher, place tags first, then related ranking terms. No duplicates. Never a
+  red or yellow tag; when the place has few green tags, fill with green niche
+  tags (travel 4k, traveling).
 - Thumbnail: the best frame from the video. Playlist always set.
 - A post that fails any line is not scheduled.
 

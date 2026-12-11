@@ -26,8 +26,9 @@ table in `ops/CHAIN_OF_COMMAND.md` for that weekday and slot.
 
 YouTube: follow the "vidIQ gate and YouTube upload checklist" in
 `ops/CHAIN_OF_COMMAND.md`, line by line. In short: vidIQ's best title (green,
-90+), vidIQ's suggested description, the whole tag box filled with green tags
-70+ (country video: the country plus several of its cities; city video: the
+90+), vidIQ's suggested description, the whole tag box filled to the limit with green
+tags 70+ only (no red or yellow; green niche tags like travel 4k when the place
+has few) (country video: the country plus several of its cities; city video: the
 city plus related terms), the closest related video with strong views, the best frame as thumbnail, one playlist by type (Shorts: "Shorts You DO
 NOT want to MISS! 😮 #viral #travel #traveling"; fact Shorts: "FACTS! You NEED
 TO Know before YOU TRAVEL ✈️🌎"), not made for kids, no age
