@@ -91,8 +91,10 @@ Everything is green in vidIQ, and every option is set; none is left on default.
    (Venice: travel italy, things to do in venice, venice canals, italy
    architecture).
 4. Thumbnail: the best frame picked from the video itself.
-5. Playlist: always set. Shorts go in "Shorts you don't want to miss"; fact
-   videos go in the facts playlist. (Owner to confirm the exact playlist names.)
+5. Playlist: always exactly one, by type (names as on the channel, 11 Dec 2026):
+   - Shorts: "Shorts You DO NOT want to MISS! 😮 #viral #travel #traveling"
+   - Fact Shorts: "FACTS! You NEED TO Know before YOU TRAVEL ✈️🌎"
+   - Long 16:9 videos: "VIDEOS YOU CAN'T MISS 👀 To Know About!"
 6. Audience: No, not made for kids. Age restriction: none. Do not restrict.
 7. Altered or synthetic content (AI): No.
 8. Automatic chapters, automatic places and automatic concepts: on.

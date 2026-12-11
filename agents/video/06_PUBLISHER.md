@@ -27,7 +27,9 @@ table in `ops/CHAIN_OF_COMMAND.md` for that weekday and slot.
 YouTube: follow the "vidIQ gate and YouTube upload checklist" in
 `ops/CHAIN_OF_COMMAND.md`, line by line. In short: vidIQ's best title (green,
 90+), vidIQ's suggested description, the whole tag box filled with green tags
-70+, the best frame as thumbnail, playlist set, not made for kids, no age
+70+, the best frame as thumbnail, one playlist by type (Shorts: "Shorts You DO
+NOT want to MISS! 😮 #viral #travel #traveling"; fact Shorts: "FACTS! You NEED
+TO Know before YOU TRAVEL ✈️🌎"), not made for kids, no age
 restriction, AI No, automatic chapters, places and concepts on.
 Instagram: 600-900 characters, hook line with the keyword, 2 fact lines, a
 question, 5-8 hashtags, location tag, cover text 3 words max.
