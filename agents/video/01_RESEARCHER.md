@@ -19,7 +19,8 @@ For each JOB_QUEUE row, write `1. Ideas > RESEARCH_<slug>.md`. Once a week, also
 give the Video Director a shortlist of 10 new places that vidIQ rates green.
 
 ## Weekly shortlist (Mondays)
-- Use vidIQ keyword research and the competitor list. Public data only.
+- Start from the Scout's Monday report, then vidIQ keyword research. Public
+  data only.
 - For each place: keyword, vidIQ score, search volume, competition, why it
   would win as a Short. Only places with a score of 70 or more.
 - Never repeat a place the channel already posted.

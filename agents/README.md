@@ -15,7 +15,8 @@ Owner (Omar)
 │   ├── 03 Music ................... agents/video/03_MUSIC.md
 │   ├── 04 Creator (editor) ........ agents/video/04_CREATOR.md
 │   ├── 05 Overseer Elite Pro (QA) . agents/video/05_OVERSEER_ELITE_PRO.md
-│   └── 06 Publisher ............... agents/video/06_PUBLISHER.md
+│   ├── 06 Publisher ............... agents/video/06_PUBLISHER.md
+│   └── 07 Scout (the spy) ......... agents/video/07_SCOUT.md
 ├── A.R.T BLOG DIVISION
 │   ├── 00 Blog Director ........... agents/blog/00_BLOG_DIRECTOR.md
 │   ├── 01 Blogger ................. agents/blog/01_BLOGGER.md
@@ -34,12 +35,13 @@ Owner (Omar)
 | Creator | Cuts the 30.00 s video | the video file in `4. Final` |
 | Overseer Elite Pro | Passes or fails the video and its YouTube text | its verdict |
 | Publisher | The only agent that touches Metricool and YouTube | the posts + `STATUS_SHEET.csv` |
+| Scout | Studies the biggest travel Shorts channels and turns what works into tests | `SCOUT_REPORT_<date>.md` |
 | Blog Director | Picks 3 blog topics a week from the best Shorts | `BLOG_CALENDAR.csv` |
 | Blogger | Writes and publishes the blog post | the post + `BLOG_LOG.csv` |
 | Envato Imagery | 3-5 real Envato photos per post | `img/<slug>/` + `IMAGE_LOG.csv` |
 | Ultron (IT head) | Watches, checks and alerts the owner | alerts only |
 
 The older prompts in `prompts/art-omni/` stay as reference. Where they differ
-from this folder, this folder wins. The Scout (009) feeds the Researcher's
-weekly shortlist, and the Social Media Director (013) is now part of the
-Publisher.
+from this folder, this folder wins. The old Scout (009) is now
+`agents/video/07_SCOUT.md`, and the Social Media Director (013) is now part of
+the Publisher.

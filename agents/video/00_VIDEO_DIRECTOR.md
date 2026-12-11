@@ -24,6 +24,10 @@ channel posts 12 times a day (3 videos x 4 platforms) without a gap.
 - The 8:00 PM go/no-go with the owner, and the 10:50 PM report.
 - The record of every FAIL and every owner override.
 
+## Every Monday
+Read the Scout's report by 8:15 AM and choose which of its 3 tests to run
+this week.
+
 ## Every night, in order
 1. Count the days already scheduled in Metricool (ask the Publisher). Find the
    first day without 3 videos. That is tonight's build day.
