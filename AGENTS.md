@@ -6,8 +6,8 @@
    5-day buffer and the vidIQ gate. It wins over every other file.
 2. `ops/ACTIVE_AGENT.txt` — which agent is acting now.
 3. `brain/README.md` — the second brain.
-4. `agents/README.md` — find your role, then read `agents/CONTRACT.md` and your
-   role file.
+4. `agents/README.md` — the org chart. Find your division and role, then read
+   `agents/CONTRACT.md` and your role file.
 
 ## Travel video reference
 

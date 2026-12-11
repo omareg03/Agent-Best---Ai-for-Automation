@@ -1,8 +1,8 @@
 # A.R.T video CONTRACT — rules every role follows
 
 Read first, in this order: `ops/CHAIN_OF_COMMAND.md`, `brain/README.md`,
-`agents/CONTRACT.md`, then this file. If anything here disagrees with
-`ops/CHAIN_OF_COMMAND.md`, the chain of command wins.
+then this file. If anything here disagrees with `ops/CHAIN_OF_COMMAND.md`,
+the chain of command wins.
 
 Source: the owner's Drive `CONTRACT.md` (9 Dec 2026), merged with the rules
 the owner set on 11 Dec 2026. Where they differed, the 11 Dec rules are used.

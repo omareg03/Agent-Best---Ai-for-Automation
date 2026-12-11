@@ -1,21 +1,43 @@
-# A.R.T agents — who does what
+# A.R.T — the agent organization
 
-Any agent or new model starts with `AGENTS.md` at the repo root, then the
-files below. Each role has one job and one file it may write.
+Start at `AGENTS.md`. Every agent runs on Claude first. Freebuff runs the same
+role files only while Claude is out of credit (`agents/BACKUP_FREEBUFF.md`).
+Everything A.R.T uses comes from Envato: footage, music and images.
 
-| # | Role | File | Writes only |
-|---|---|---|---|
-| 00 | Director | `agents/00_DIRECTOR.md` | `JOB_QUEUE.csv` |
-| 01 | Researcher | `agents/01_RESEARCHER.md` | `RESEARCH_<slug>.md` |
-| 02 | Creator (editor) | `agents/02_CREATOR.md` | the video file |
-| 03 | Overseer (QA) | `agents/03_OVERSEER.md` | its verdict, in chat |
-| 04 | Publisher | `agents/04_PUBLISHER.md` | the Metricool posts |
-| 05 | Uploader (proof) | `agents/05_UPLOADER.md` | `STATUS_SHEET.csv` |
-| 07 | Downloader (footage) | `agents/07_DOWNLOADER.md` | clips in `2. Envato` |
-| 08 | Music | `agents/08_MUSIC.md` | `MUSIC_LOG.csv` |
-| 09-013 | Scout, Blogger, Imagery, Website and Social Directors | `prompts/art-omni/` | see `OMNI_CONTRACT.md` |
-| — | Ultron (Telegram) | `agents/ULTRON.md` | alerts only |
-| — | Freebuff (backup) | `agents/FREEBUFF.md` | only while Claude is out of credit |
+```
+Owner (Omar)
+├── IT head: Ultron ................ agents/IT_ULTRON.md
+├── A.R.T VIDEO DIVISION (YouTube is the mother channel)
+│   ├── 00 Video Director .......... agents/video/00_VIDEO_DIRECTOR.md
+│   ├── 01 Researcher .............. agents/video/01_RESEARCHER.md
+│   ├── 02 Elite Downloader ........ agents/video/02_ELITE_DOWNLOADER.md
+│   ├── 03 Music ................... agents/video/03_MUSIC.md
+│   ├── 04 Creator (editor) ........ agents/video/04_CREATOR.md
+│   ├── 05 Overseer Elite Pro (QA) . agents/video/05_OVERSEER_ELITE_PRO.md
+│   └── 06 Publisher ............... agents/video/06_PUBLISHER.md
+├── A.R.T BLOG DIVISION
+│   ├── 00 Blog Director ........... agents/blog/00_BLOG_DIRECTOR.md
+│   ├── 01 Blogger ................. agents/blog/01_BLOGGER.md
+│   └── 02 Envato Imagery .......... agents/blog/02_ENVATO_IMAGERY.md
+└── SILENT EVIDENCE DIVISION ....... agents/silent-evidence/README.md (paused, no prompts yet)
+```
 
-Every role runs as Claude unless `ops/ACTIVE_AGENT.txt` names Freebuff.
-Rules shared by all roles are in `agents/CONTRACT.md`.
+## One job each, one file each
+
+| Agent | Its one job | The only file it writes |
+|---|---|---|
+| Video Director | Plans 3 videos a day, 5 days ahead; runs the hand-offs | `JOB_QUEUE.csv` |
+| Researcher | One place becomes one verified research pack | `RESEARCH_<slug>.md` |
+| Elite Downloader | 12 real Envato clips per video, highest resolution | `2. Envato/<Place>/` + clip log |
+| Music | One Envato track per video | `MUSIC_LOG.csv` |
+| Creator | Cuts the 30.00 s video | the video file in `4. Final` |
+| Overseer Elite Pro | Passes or fails the video and its YouTube text | its verdict |
+| Publisher | The only agent that touches Metricool and YouTube | the posts + `STATUS_SHEET.csv` |
+| Blog Director | Picks 3 blog topics a week from the best Shorts | `BLOG_CALENDAR.csv` |
+| Blogger | Writes and publishes the blog post | the post + `BLOG_LOG.csv` |
+| Envato Imagery | 3-5 real Envato photos per post | `img/<slug>/` + `IMAGE_LOG.csv` |
+| Ultron (IT head) | Watches, checks and alerts the owner | alerts only |
+
+The older prompts in `prompts/art-omni/` stay as reference. Where they differ
+from this folder, this folder wins. The Scout (009) is now part of the
+Researcher, and the Social Media Director (013) is now part of the Publisher.

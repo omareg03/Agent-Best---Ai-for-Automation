@@ -10,7 +10,7 @@ disagrees with this file, this file wins. Change a rule here and only here.
 |---|---|---|
 | 1 | Claude (Claude Code on the PC, and the Claude chat) | Always, unless it is out of credit |
 | 2 | Freebuff (on the PC) | Only while Claude is out of credit |
-| - | Ultron (Telegram bot) | Watches and alerts the owner. Does not schedule, upload or delete posts |
+| - | Ultron (IT head, Telegram) | Watches accounts and the schedule, alerts the owner. Does not schedule, upload or delete posts |
 | - | Every other agent (Muse/Everest, Arena builder, Duet) | Read-only. They do not schedule, upload or delete posts |
 
 Handover rule:
@@ -102,7 +102,7 @@ If any check fails, fix it before scheduling. Do not schedule a post that fails.
 | Weekly plan | Google Drive `1. Ideas > JOB_QUEUE.csv` (Director is the only writer) |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
-| Role prompts | repo `agents/` |
+| Role prompts | repo `agents/` (video, blog and Silent Evidence divisions) |
 | Second brain | repo `brain/` |
 
 ## The post rules (from the owner)
