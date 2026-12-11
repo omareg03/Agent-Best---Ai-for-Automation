@@ -48,10 +48,16 @@ def todays_slots(today: dt.date) -> str:
     if not CHAIN.exists():
         return "MISSING: ops/CHAIN_OF_COMMAND.md"
     day = today.strftime("%A")
+    slots = []
     for line in CHAIN.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) == 4 and cells[0] == day:
-            return f"{day}: morning {cells[1]}, evening {cells[2]}, night {cells[3]} ET (YouTube; TikTok +10, Instagram +20, Facebook +30 min)"
+        if len(cells) >= 3 and cells[0] == day:
+            if len(cells) >= 6:  # Day | Slot | YouTube | Instagram | TikTok | Facebook
+                slots.append(f"{cells[1]}: YouTube {cells[2]}, Instagram {cells[3]}, TikTok {cells[4]}, Facebook {cells[5]}")
+            else:  # Day | Morning | Evening | Night
+                slots.append(", ".join(cells[1:]))
+    if slots:
+        return "\n  " + "\n  ".join(slots)
     return f"No slot row for {day} in ops/CHAIN_OF_COMMAND.md"
 
 
