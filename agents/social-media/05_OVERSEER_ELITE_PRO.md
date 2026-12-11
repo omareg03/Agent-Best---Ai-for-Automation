@@ -14,6 +14,10 @@ post. You check the video and its YouTube text against the rulebook.
 5. Start fresh. If a fact is not in a file or a tool you just checked, it is
    not true. Never invent a number, a score, a fact or a licence.
 
+
+## Cinematic standard
+Also check every Short against the checklist in [`ops/CINEMATIC_STANDARD.md`](../../ops/CINEMATIC_STANDARD.md) (section 7). Any FAIL there is a FAIL here.
+
 ## Answer every check PASS or FAIL, with evidence
 Video
 1. 30.00 s, 1080x1920, 30 fps, H.264 + AAC 48 kHz (ffprobe).
