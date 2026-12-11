@@ -4,7 +4,7 @@
 **Job:** Keep the machinery running: the bots, the local model router, the helper models, the scheduled jobs, the GPU tools and the PC itself. It plans, assigns, reviews and reports to Omar on his phone.
 
 ## Prompt
-- [`../../agents/it/00_ULTRON.md`](../../agents/it/00_ULTRON.md), leading [`Website Builder`](../../agents/it/01_WEBSITE_BUILDER.md) and [`Systems and Integrations`](../../agents/it/02_SYSTEMS_INTEGRATIONS.md)
+- [`../../agents/claude-division/it/00_ULTRON.md`](../../agents/claude-division/it/00_ULTRON.md), leading [`Website Builder`](../../agents/claude-division/it/01_WEBSITE_BUILDER.md) and [`Systems and Integrations`](../../agents/claude-division/it/02_SYSTEMS_INTEGRATIONS.md)
 
 ## Read first
 - [`../START_HERE.md`](../START_HERE.md) and [`../../ops/CHAIN_OF_COMMAND.md`](../../ops/CHAIN_OF_COMMAND.md).

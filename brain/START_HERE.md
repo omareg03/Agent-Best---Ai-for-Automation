@@ -23,7 +23,7 @@ python scripts/brain_up.py --list           # every role and its file
 | 4 | [`../ops/ACTIVE_AGENT.txt`](../ops/ACTIVE_AGENT.txt) | The last line names the one agent allowed to touch Metricool right now |
 | 5 | [`STATE.md`](STATE.md) | The live task board |
 | 6 | Your role file in [`roles/`](roles/) | What your role does, which prompt it runs, what it may and may not do |
-| 6b | Your prompt in [`../agents/`](../agents/README.md) | The full prompt, by department: Social Media, Blog, IT, Silent Evidence |
+| 6b | Your prompt in [`../agents/`](../agents/README.md) | The full prompt, by division (Claude first, Freebuff backup) and department |
 | 7 | The newest entry in [`HANDOFF.md`](HANDOFF.md) | What was done last, what is verified and what is not |
 | 8 | [`MEMORY.md`](MEMORY.md) | Verified facts. Check here before you state one |
 
@@ -48,7 +48,7 @@ The two top files cover different topics. If they ever seem to disagree, stop an
 | Agent Two | [`roles/agent-two.md`](roles/agent-two.md) | FreeBuff, rank 2 |
 | Ultron, head of IT | [`roles/ultron.md`](roles/ultron.md) | Ultron, the Telegram master bot |
 | Director | [`roles/director.md`](roles/director.md) | The active builder: Video Director or Blog Director |
-| Researcher | [`roles/researcher.md`](roles/researcher.md) | The active builder, using `agents/social-media/01_RESEARCHER.md` |
+| Researcher | [`roles/researcher.md`](roles/researcher.md) | The active builder, using `agents/claude-division/social-media/01_RESEARCHER.md` |
 | Scout | [`roles/scout.md`](roles/scout.md) | The active builder, using Agent 009 |
 | Editor | [`roles/editor.md`](roles/editor.md) | The active builder: Elite Downloader, Music and Creator, checked by Overseer Elite Pro |
 | Uploader | [`roles/uploader.md`](roles/uploader.md) | Only the agent named in `ops/ACTIVE_AGENT.txt` |

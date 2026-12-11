@@ -2,7 +2,7 @@
 
 **Start file:** [`brain/START_HERE.md`](brain/START_HERE.md) is the map. Run `python scripts/brain_up.py --role <role>` for the briefing.
 
-This file is the master rule set for the whole repository. It applies to Claude, FreeBuff, Duet, Everest, and any agent added later.
+This file is the master rule set for the whole repository. It applies to Claude, FreeBuff, Duet, Everest, and any agent added later. Only the Claude and Freebuff divisions may write.
 If another file disagrees with this file, this file wins. Report the conflict to Omar. Do not pick a side on your own.
 
 ## Where instructions come from (GitHub only)
@@ -18,6 +18,19 @@ If another file disagrees with this file, this file wins. Report the conflict to
 - The PC is only a workspace: downloads, editing and rendering.
 - Useful parts of the old Arena handbook can be moved into this repo later,
   through a reviewed pull request. Until then, nothing from it is used.
+
+## Who may change this repo
+- Only **Claude-division** and **Freebuff-division** agents may pull, write,
+  change files, commit, push or open pull requests here. Claude is rank 1;
+  Freebuff works only while `ops/ACTIVE_AGENT.txt` says `freebuff`.
+- Every other tool or agent (Arena AI, Gemini, Everest, Copilot and any tool
+  not named above) is **read-only**: it may read and report, nothing more.
+- When the channels start earning money, Claude becomes the full-time agent.
+- **Sign your work.** Every commit, log line and report says who did it:
+  `Claude` or `Freebuff`. Claude sessions are titled `Claude - <task>`;
+  Freebuff projects are named `Freebuff - <Department>`.
+- Prompts live in `agents/claude-division/` (edit here) and
+  `agents/freebuff-division/` (a synced copy).
 
 ## Hierarchy
 
@@ -80,7 +93,7 @@ To rebuild the Freebuff agents from scratch, follow [`FREEBUFF_SETUP.md`](FREEBU
 
 ## Prompts by department
 
-The full prompt for every A.R.T agent is in [`agents/README.md`](agents/README.md): the Social Media department, the Blog department, the IT department, and the Silent Evidence department in `agents/silent-evidence/`. Your role file in `brain/roles/` names the prompt you run.
+The full prompt for every A.R.T agent is in [`agents/README.md`](agents/README.md): the Claude division (`agents/claude-division/`) and the Freebuff division (`agents/freebuff-division/`, same prompts), each with the Social Media, Blog, IT and Silent Evidence departments. Your role file in `brain/roles/` names the prompt you run.
 
 ## Travel video reference
 

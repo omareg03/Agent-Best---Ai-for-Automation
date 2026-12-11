@@ -36,6 +36,19 @@ Handover rule:
 - Useful parts of the old Arena handbook can be moved into this repo later,
   through a reviewed pull request. Until then, nothing from it is used.
 
+## Who may change this repo
+- Only **Claude-division** and **Freebuff-division** agents may pull, write,
+  change files, commit, push or open pull requests here. Claude is rank 1;
+  Freebuff works only while `ops/ACTIVE_AGENT.txt` says `freebuff`.
+- Every other tool or agent (Arena AI, Gemini, Everest, Copilot and any tool
+  not named above) is **read-only**: it may read and report, nothing more.
+- When the channels start earning money, Claude becomes the full-time agent.
+- **Sign your work.** Every commit, log line and report says who did it:
+  `Claude` or `Freebuff`. Claude sessions are titled `Claude - <task>`;
+  Freebuff projects are named `Freebuff - <Department>`.
+- Prompts live in `agents/claude-division/` (edit here) and
+  `agents/freebuff-division/` (a synced copy).
+
 ## The one posting schedule (Orlando, America/New_York)
 
 YouTube is the mother channel. Its times come from vidIQ: the hours when the
@@ -141,13 +154,13 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 | Old times file | Google Drive `BEST_TIMES.csv` is retired: post times live only in this file |
 | Research packs, music log | Google Drive `1. Ideas` |
 | Footage and music | Google Drive `A.R.T > 2. Envato` |
-| Role prompts | repo `agents/` (Social Media, Blog and IT departments; Silent Evidence paused); `brain/roles/` says which agent plays each |
+| Role prompts | repo `agents/claude-division/` (Freebuff runs the synced copy in `agents/freebuff-division/`): Social Media, Blog, IT, Silent Evidence; `brain/roles/` says which agent plays each |
 | Second brain | repo `brain/`, start at `brain/START_HERE.md` |
 
 ## The post rules (from the owner)
 
 - These post rules are for A.R.T. Silent Evidence has its own rules in
-  `agents/silent-evidence/CONTRACT.md` (AI scenes allowed, AI disclosure on).
+  `agents/claude-division/silent-evidence/CONTRACT.md` (AI scenes allowed, AI disclosure on).
 - Every channel's Shorts carry that channel's watermark.
 - Every Short meets `ops/CINEMATIC_STANDARD.md`; the Overseer fails anything
   below it.
