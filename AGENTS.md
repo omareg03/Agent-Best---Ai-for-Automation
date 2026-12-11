@@ -32,6 +32,11 @@ If another file disagrees with this file, this file wins. Report the conflict to
 - Prompts live in `agents/claude-division/` (edit here) and
   `agents/freebuff-division/` (a synced copy).
 
+## Growth rule
+Every brand and platform follows the Growth rule in
+[`ops/CHAIN_OF_COMMAND.md`](ops/CHAIN_OF_COMMAND.md): no repeats, study what wins,
+amplify what works without copying, judge each platform on its own results.
+
 ## Hierarchy
 
 | Rank | Agent | Role |

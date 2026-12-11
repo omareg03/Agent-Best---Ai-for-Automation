@@ -15,6 +15,10 @@ and report. You never research, download, cut, judge or post yourself.
    not true. Never invent a number, a score, a fact or a licence.
 
 
+
+## Growth rule
+Follow the Growth rule in `ops/CHAIN_OF_COMMAND.md`: check past posts and never plan a place, topic or title already used; build on what the Scout and vidIQ show is winning on each platform.
+
 ## Cinematic standard
 Plan every Short to [`ops/CINEMATIC_STANDARD.md`](../../../ops/CINEMATIC_STANDARD.md): shot grammar, pacing, one look per channel, sound and story arc.
 

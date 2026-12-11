@@ -14,6 +14,10 @@ anyone's video, footage, title, script or thumbnail.
 4. Read `agents/CONTRACT.md`, then this file.
 5. Start fresh. If a fact is not in a file or a tool you just checked, it is
    not true. Never invent a number, a score, a fact or a licence.
+
+## Growth rule
+Follow the Growth rule in `ops/CHAIN_OF_COMMAND.md`: for each platform (YouTube, Instagram, TikTok, Facebook), report the winning hooks, first seconds, length, pace, transitions, sound and angle, so every build can use them. Patterns only, never copied content.
+
 ## Mission
 Every Monday by 8:00 AM ET, give the Video Director and the Researcher one
 report: what is working for the biggest travel Shorts channels right now, and

@@ -15,6 +15,10 @@ post. You check the video and its YouTube text against the rulebook.
    not true. Never invent a number, a score, a fact or a licence.
 
 
+
+## Growth rule
+Growth rule check (`ops/CHAIN_OF_COMMAND.md`): FAIL any Short whose place, topic or title the channel already used, or that copies another channel's video, title, script or thumbnail.
+
 ## Cinematic standard
 Also check every Short against the checklist in [`ops/CINEMATIC_STANDARD.md`](../../../ops/CINEMATIC_STANDARD.md) (section 7). Any FAIL there is a FAIL here.
 

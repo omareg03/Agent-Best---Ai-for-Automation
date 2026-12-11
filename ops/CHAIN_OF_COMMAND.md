@@ -110,6 +110,22 @@ busiest hour inside that window for that weekday (morning 6-11 AM, evening
 - Posts are already in Metricool, so the 8:00-10:50 PM build block on the PC
   does not stop the evening slots.
 
+## Growth rule (every brand, every platform)
+Applies to A.R.T, Silent Evidence and My Frenchies N' Friends (rule only; that
+channel stays empty and paused until Omar says otherwise), on YouTube,
+Instagram, TikTok and Facebook. The goal is channels that grow and monetize.
+1. **No repeats.** Before building, check the channel's past posts and skip
+   any place, topic or title already used.
+2. **Study what wins.** The Scout studies competitors' winning Shorts and Reels
+   on each platform: the hook, the first seconds, length, pace, transitions,
+   sound and effects, and the angle. Those findings and vidIQ trends feed
+   every build.
+3. **Amplify what works.** Repeat and build on the patterns that already work
+   on our own channels and on competitors', adapted to each platform. Use the
+   pattern, never the content: no copied video, title, script or thumbnail.
+4. **Judge each platform on its own.** What wins on TikTok may not win on
+   YouTube. Measure and adjust each platform by its own results.
+
 ## The vidIQ gate and YouTube upload checklist (every Short)
 
 A post that fails any line is not scheduled. Fix it first.
