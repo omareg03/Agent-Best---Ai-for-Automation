@@ -86,11 +86,17 @@ Everything is green in vidIQ, and every option is set; none is left on default.
 1. Title: vidIQ's best suggestion, green, score 90 or higher, keyword first.
 2. Description: vidIQ's suggested description. Add the Travel Picks link and
    hashtags with `#AmazingRandomThings`.
-3. Tags: fill the whole tag box (490-500 characters). Every tag green, score
-   70 or higher, never lower. Place tags first, then related ranking terms
-   (Venice: travel italy, things to do in venice, venice canals, italy
-   architecture).
+3. Tags: fill the whole tag box (490-500 characters) with vidIQ's suggested
+   tags that are green, score 70 or higher, never lower.
+   - A country video (for example "travel to Poland") targets the whole
+     country: the country, then several of its cities and places.
+   - A city or place video targets that place first, then related ranking
+     terms (Venice: travel italy, things to do in venice, venice canals,
+     italy architecture).
 4. Thumbnail: the best frame picked from the video itself.
+4b. Related video (the Shorts link YouTube asks for): pick the closest match
+   to this video's place or topic that has strong views. Prefer an A.R.T
+   video when one fits.
 5. Playlist: always exactly one, by type (names as on the channel, 11 Dec 2026):
    - Shorts: "Shorts You DO NOT want to MISS! 😮 #viral #travel #traveling"
    - Fact Shorts: "FACTS! You NEED TO Know before YOU TRAVEL ✈️🌎"
