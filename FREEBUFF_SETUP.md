@@ -9,7 +9,8 @@ read and prepare; they do not publish anything.
 2. Put one copy of this repo on your PC, for example
    `C:\Agents\Agent-Best---Ai-for-Automation`
    (`git clone https://github.com/omareg03/Agent-Best---Ai-for-Automation`).
-3. Before each work session, update it: `git pull` in that folder.
+3. Before each job, update it: `git pull` in that folder. The repo on GitHub
+   is the only source of instructions; never paste prompts from desktop files.
 
 Every Freebuff project below opens **that same folder**, so every agent sees the
 same rules, brain and prompts. Do not copy prompts into other folders.

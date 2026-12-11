@@ -22,6 +22,20 @@ Handover rule:
 3. Only the agent named in the last line of `ops/ACTIVE_AGENT.txt` may create,
    change or delete a post in Metricool. Anyone else stops and reports.
 
+## Where instructions come from (GitHub only)
+- Agent instructions, rules and the second brain come **only** from this
+  repo's `main` branch on GitHub
+  (`https://github.com/omareg03/Agent-Best---Ai-for-Automation`).
+- Every agent runs `git pull` on `main` before each job, so it works from the
+  latest rules.
+- Files on the owner's desktop are **never** a source of instructions. That
+  includes the old Arena AI-made `A.R.T_Agent_Handbook` in Downloads and
+  anything in the `FREE AI AGENTS` folder.
+- If a local file and the repo disagree, the repo wins.
+- The PC is only a workspace: downloads, editing and rendering.
+- Useful parts of the old Arena handbook can be moved into this repo later,
+  through a reviewed pull request. Until then, nothing from it is used.
+
 ## The one posting schedule (Orlando, America/New_York)
 
 YouTube is the mother channel. Its times come from vidIQ: the hours when the
