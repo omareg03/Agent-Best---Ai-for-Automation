@@ -51,6 +51,12 @@ Handover rule:
 
 ## The one posting schedule (Orlando, America/New_York)
 
+> **Dec 11, 2026: one-time manual override.** Tonight's 7:00 PM and 8:45 PM
+> A.R.T slots were set by Omar by hand, for today only. Starting **Dec 12**,
+> the fixed morning, evening and night vidIQ schedule below applies to both
+> A.R.T and Silent Evidence, once each channel is running correctly. Silent
+> Evidence's own times come from its vidIQ data when it starts.
+
 YouTube is the mother channel. Its times come from vidIQ: the hours when the
 A.R.T subscribers are most active, per day of the week (vidIQ subscriber
 activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).

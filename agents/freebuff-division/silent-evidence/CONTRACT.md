@@ -81,4 +81,6 @@ thumbnail, not made for kids). Differences for this channel:
 - Altered or synthetic content: YES. The scenes are AI-made, so the AI
   disclosure is always on (confirmed by the owner, Dec 11, 2026).
 - Playlists: the owner will name them.
-- Posting times and schedule: to be set by the owner. No Metricool yet.
+- Posting times: the fixed morning, evening and night schedule in
+  `ops/CHAIN_OF_COMMAND.md`, once the channel is running correctly, with its
+  own vidIQ times. No Metricool yet; the owner adds it.
