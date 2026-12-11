@@ -60,7 +60,7 @@ New agent? Do the start ritual. Do not add a new rule file: this one is the sour
 
 ---
 
-## Prompts by division
+## Prompts by department
 
 The full prompt for every A.R.T agent is in [`agents/README.md`](agents/README.md): the Social Media department, the Blog department, the IT department and the Silent Evidence placeholder. Your role file in `brain/roles/` names the prompt you run.
 
