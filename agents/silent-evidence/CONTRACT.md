@@ -54,7 +54,7 @@ every role first; Freebuff only while Claude is out of credit.
 Use the vidIQ gate and YouTube upload checklist in `ops/CHAIN_OF_COMMAND.md`
 (title 90+, vidIQ description, full box of green tags 70+, best-frame
 thumbnail, not made for kids). Differences for this channel:
-- Altered or synthetic content: PENDING the owner's answer. Until he decides,
-  the Publisher asks him for each upload and does not set it on its own.
+- Altered or synthetic content: YES. The scenes are AI-made, so the AI
+  disclosure is always on (confirmed by the owner, Dec 11, 2026).
 - Playlists: the owner will name them.
 - Posting times and schedule: to be set by the owner. No Metricool yet.
