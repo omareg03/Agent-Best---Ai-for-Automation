@@ -1,6 +1,6 @@
 # A.R.T. chain of command and posting schedule (single source of truth)
 
-Status: PROPOSED. Owner must confirm before any agent uses it.
+Status: APPROVED by the owner on 11 Dec 2026.
 Every agent reads this file first. If any other prompt, handoff or chat
 disagrees with this file, this file wins. Change a rule here and only here.
 
