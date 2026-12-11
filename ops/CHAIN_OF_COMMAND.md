@@ -26,7 +26,11 @@ YouTube is the mother channel. Its times come from vidIQ: the hours when the
 A.R.T subscribers are most active, per day of the week (vidIQ subscriber
 activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).
 
-| Day | YouTube slot 1 | Slot 2 | Slot 3 |
+Each day has one morning, one evening and one night slot. Each is vidIQ's
+busiest hour inside that window for that weekday (morning 6-11 AM, evening
+12-5 PM, night 6-10 PM). Fridays and weekends have their own times.
+
+| Day | Morning | Evening | Night |
 |---|---|---|---|
 | Monday | 8:00 AM | 4:00 PM | 7:00 PM |
 | Tuesday | 9:00 AM | 1:00 PM | 7:00 PM |
@@ -34,7 +38,7 @@ activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).
 | Thursday | 11:00 AM | 2:00 PM | 6:00 PM |
 | Friday | 10:00 AM | 4:00 PM | 9:00 PM |
 | Saturday | 9:00 AM | 12:00 PM | 6:00 PM |
-| Sunday | 8:00 AM | 11:00 AM | 7:00 PM |
+| Sunday | 11:00 AM | 1:00 PM | 7:00 PM |
 
 - TikTok, Instagram and Facebook post the same video after YouTube:
   TikTok +10 min, Instagram +20 min, Facebook +30 min.
@@ -52,6 +56,19 @@ activity, read 11 Dec 2026, 90-day sample; owner approved vidIQ as the source).
 - Facebook Reels: turn OFF "also share to Instagram". Instagram gets its own post.
 - Posts are already in Metricool, so the 8:00-10:50 PM build block on the PC
   does not stop the evening slots.
+
+## The vidIQ gate (before a video is scheduled)
+
+A YouTube post goes into Metricool only when all of these pass in vidIQ:
+
+1. The title score is green.
+2. The keyword or SEO score is 70 or higher.
+3. Tags are filled from vidIQ's green keywords.
+4. The description is filled for search: the main keyword in the first line,
+   real sentences about the place, and the hashtags. Shorts viewers rarely
+   read it, so it is written for search, not for the viewer.
+
+If any check fails, fix it before scheduling. Do not schedule a post that fails.
 
 ## Where everything lives
 
