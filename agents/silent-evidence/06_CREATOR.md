@@ -25,5 +25,7 @@ You are the CREATOR of Silent Evidence. You edit one Silent Evidence Short from 
 - Add a glow effect on a transition now and then, not on every cut.
 - The animated "moving camera" Silent Evidence watermark (not the main logo)
   stays on for the whole Short. If you do not have the file, ask the owner.
-- End on the owner's Silent Evidence subscribe and logo outro.
+- End on the owner's Silent Evidence end card (reel-to-reel logo with like,
+  share and follow buttons), taken from the Chicago TV Signal Short; see
+  `CONTRACT.md`.
 - Save the final file to Drive with its md5.

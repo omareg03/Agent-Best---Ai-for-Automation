@@ -50,7 +50,11 @@ The owner wants no problems with YouTube. Every upload:
   the narrator.
 - Music: suspenseful or trending tracks downloaded from Envato. Do not use
   Envato's AI music generator: it spends the owner's credits.
-- Every Short ends on the owner's Silent Evidence subscribe and logo outro.
+- Every Short ends on the owner's Silent Evidence end card: a black 9:16
+  card with the reel-to-reel "SILENT EVIDENCE" logo and animated like, share
+  and follow buttons, about 4 seconds. Source: the end of "Who Actually Broke
+  Into Chicago's TV Signal?" (from about 0:37), in the owner's Downloads on
+  his PC. Reuse that exact end card; never make a new one.
 - Watermark: the owner's animated "moving camera" Silent Evidence watermark
   (not the main logo), as on the channel's last videos. It is on every Short.
   PENDING ASSET: the file is on the owner's PC; its location is not known yet.
